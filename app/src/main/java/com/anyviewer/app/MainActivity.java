@@ -51,6 +51,9 @@ public class MainActivity extends Activity {
     private WebView web;
     private View home;
     private boolean openedFromOtherApp;
+    /** The file on screen, and the files to return to with Back (e.g. the ZIP a file was opened from). */
+    private Source current;
+    private final java.util.ArrayDeque<Source> history = new java.util.ArrayDeque<>();
     private ProgressBar progress;
     private Player player;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -109,12 +112,16 @@ public class MainActivity extends Activity {
         {"Documents", "PDF \u00b7 Word (.docx) \u00b7 OpenDocument (.odt)"},
         {"Spreadsheets", "Excel (.xlsx) \u00b7 OpenDocument (.ods) \u00b7 CSV \u00b7 TSV"},
         {"Presentations", "PowerPoint (.pptx) \u00b7 OpenDocument (.odp)"},
-        {"Images", "JPG \u00b7 PNG \u00b7 GIF \u00b7 WebP \u00b7 HEIC \u00b7 AVIF \u00b7 BMP \u00b7 SVG \u00b7 ICO"},
+        {"E-books & email", "EPUB \u00b7 Email (.eml) with attachments \u00b7 RTF \u00b7 Markdown"},
+        {"Images", "JPG \u00b7 PNG \u00b7 GIF \u00b7 WebP \u00b7 HEIC \u00b7 AVIF \u00b7 TIFF \u00b7 BMP \u00b7 SVG \u00b7 ICO"},
+        {"Design & photo", "Photoshop (.psd .psb) \u00b7 Illustrator (.ai) \u00b7 EPS preview \u00b7 Camera RAW (CR2, CR3, NEF, ARW, ORF, RW2, RAF, DNG\u2026) \u00b7 Krita \u00b7 OpenRaster \u00b7 Sketch \u00b7 Procreate"},
+        {"Apple files", "Pages \u00b7 Numbers \u00b7 Keynote (stored preview)"},
         {"Video", "MP4 \u00b7 WebM \u00b7 MKV \u00b7 MOV \u00b7 3GP \u00b7 TS"},
         {"Audio", "MP3 \u00b7 M4A \u00b7 AAC \u00b7 FLAC \u00b7 OGG \u00b7 Opus \u00b7 WAV \u00b7 MIDI \u00b7 AMR"},
         {"Web pages", "HTML, including buttons and scripts"},
-        {"Text & code", "TXT \u00b7 Markdown \u00b7 JSON \u00b7 XML \u00b7 logs \u00b7 source code"},
-        {"Archives", "ZIP (lists the files inside)"},
+        {"Text & code", "TXT \u00b7 JSON \u00b7 XML \u00b7 logs \u00b7 source code \u00b7 Jupyter notebooks"},
+        {"Archives", "ZIP \u00b7 TAR \u00b7 GZ \u00b7 TGZ (tap a file inside to open it)"},
+        {"And more", "Contacts (.vcf) \u00b7 Calendar (.ics) \u00b7 Fonts (TTF, OTF, WOFF) \u00b7 SQLite databases \u00b7 Android apps (.apk info) \u00b7 Certificates \u00b7 anything else as hex"},
     };
 
     private int dp(float v) {
@@ -209,7 +216,7 @@ public class MainActivity extends Activity {
         col.addView(card);
 
         TextView notYet = new TextView(this);
-        notYet.setText("Not yet supported: old Office files (.doc, .xls, .ppt), password-protected PDFs, e-books.");
+        notYet.setText("Not yet supported: old Office files (.doc, .xls, .ppt), 7z and RAR archives, password-protected PDFs and ZIPs, DRM-protected e-books.");
         notYet.setTextSize(13);
         notYet.setTextColor(muted);
         notYet.setPadding(dp(4), dp(14), dp(4), 0);
@@ -272,6 +279,8 @@ public class MainActivity extends Activity {
         doc = null;
         if (d != null) d.close();
         player.stop();
+        history.clear();
+        current = null;
         setTitle(getString(R.string.app_name), null);
         progress.setVisibility(View.GONE);
         web.setVisibility(View.GONE);
@@ -282,12 +291,29 @@ public class MainActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
+        // Back from a file inside a ZIP/email returns to that ZIP/email first.
+        if (home.getVisibility() != View.VISIBLE && !history.isEmpty()) { load(history.pop(), null); return; }
         // Back from a file goes to the home screen, unless another app sent the file.
         if (home.getVisibility() != View.VISIBLE && !openedFromOtherApp) showHome();
         else super.onBackPressed();
     }
 
     private void open(final Uri uri) {
+        history.clear();
+        load(null, uri);
+    }
+
+    /** Opens a file kept in the current document's memory and remembers where we came from. */
+    private void openInner(String key) {
+        Doc d = doc;
+        byte[] bytes = d == null ? null : d.res.get(key);
+        if (bytes == null) return;
+        if (current != null) history.push(current);
+        load(Source.fromBytes(this, key, bytes), null);
+    }
+
+    /** Loads either an in-memory Source or a file another app gave us (looked up on the worker thread). */
+    private void load(final Source given, final Uri uri) {
         final int token = ++loadToken;
         home.setVisibility(View.GONE);
         player.stop();
@@ -298,18 +324,22 @@ public class MainActivity extends Activity {
         progress.setVisibility(ProgressBar.VISIBLE);
         worker.execute(() -> {
             Doc d;
+            Source src = given;
             try {
-                d = DocLoader.load(this, uri, renderWidth);
+                if (src == null) src = Source.fromUri(this, uri);
+                d = DocLoader.load(src, renderWidth);
             } catch (Throwable t) {
-                Log.w(TAG, "Couldn't open " + uri, t);
+                Log.w(TAG, "Couldn't open " + (src != null ? src.name : uri), t);
                 d = Doc.message("Couldn't open file", Html.esc(friendly(t)));
             }
             final Doc ready = d;
+            final Source opened = src;
             runOnUiThread(() -> {
                 if (token != loadToken || isDestroyed()) {
                     ready.close();
                     return;
                 }
+                current = opened;
                 Doc old = doc;
                 doc = ready;
                 if (old != null) old.close();
@@ -420,7 +450,14 @@ public class MainActivity extends Activity {
                 pickFile();
                 return true;
             }
-            if (HOST.equals(u.getHost())) return false; // in-page jumps such as sheet tabs
+            if (HOST.equals(u.getHost())) {
+                String path = u.getPath();
+                if (path != null && path.startsWith("/open/")) {   // a file inside a ZIP or an email
+                    openInner(path.substring(6));
+                    return true;
+                }
+                return false;                                    // in-page jumps such as sheet tabs
+            }
             if (!req.hasGesture()) return true;          // scripts can't redirect on their own
             // Links inside documents open in the browser, only when the user taps them.
             try {

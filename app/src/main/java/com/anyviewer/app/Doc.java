@@ -11,6 +11,8 @@ final class Doc implements Closeable {
     String html = "";
     Map<String, byte[]> res = new HashMap<>();
     PdfPages pdf;
+    /** Temporary copies (e.g. a video inside a ZIP) deleted when the file is closed. */
+    final java.util.List<java.io.File> tempFiles = new java.util.ArrayList<>();
     /** Audio/video files are played natively instead of shown as a page. */
     android.net.Uri media;
     boolean audio;
@@ -28,5 +30,8 @@ final class Doc implements Closeable {
     public void close() {
         if (pdf != null) pdf.close();
         pdf = null;
+        for (java.io.File f : tempFiles) //noinspection ResultOfMethodCallIgnored
+            f.delete();
+        tempFiles.clear();
     }
 }

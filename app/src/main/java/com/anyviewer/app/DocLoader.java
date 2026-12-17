@@ -1,25 +1,17 @@
 package com.anyviewer.app;
 
-import android.content.ContentResolver;
 import android.content.Context;
-import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.ParcelFileDescriptor;
-import android.provider.OpenableColumns;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.Charset;
@@ -28,73 +20,88 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.TreeMap;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
 
 /** Works out what a file is and turns it into a Doc. Runs on a background thread. */
 final class DocLoader {
     private DocLoader() { }
 
-    private static final long MAX_BYTES = 150L * 1024 * 1024;
     private static final int MAX_TEXT_CHARS = 3_000_000;
 
-    static Doc load(Context ctx, Uri uri, int renderWidth) throws Exception {
-        ContentResolver cr = ctx.getContentResolver();
-        String name = null;
-        long size = -1;
-        try (Cursor c = cr.query(uri, new String[]{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE}, null, null, null)) {
-            if (c != null && c.moveToFirst()) {
-                if (!c.isNull(0)) name = c.getString(0);
-                if (!c.isNull(1)) size = c.getLong(1);
-            }
-        } catch (Exception ignored) { }
-        if (name == null) name = uri.getLastPathSegment();
-        if (name == null) name = "Document";
+    private static final java.util.Set<String> RAW = new java.util.HashSet<>(java.util.Arrays.asList(
+        "cr2", "cr3", "crw", "nef", "nrw", "arw", "srf", "sr2", "orf", "rw2", "raf", "pef", "dng", "srw", "3fr",
+        "iiq", "rwl", "x3f", "erf", "mrw", "kdc", "dcr", "mos", "mef", "raw", "gpr"));
 
-        String mime = null;
-        try { mime = cr.getType(uri); } catch (Exception ignored) { }
-        if (mime != null) mime = mime.toLowerCase(Locale.ROOT);
-        String ext = Html.ext(name);
-        byte[] head = readHead(cr, uri);
+    static Doc load(Source src, int renderWidth) throws Exception {
+        String name = src.name, mime = src.mime, ext = src.ext();
+        byte[] head = src.head(8192);
 
         Doc d = new Doc();
         d.title = name;
         d.renderWidth = renderWidth;
 
-        if (startsWith(head, "%PDF") || ext.equals("pdf") || "application/pdf".equals(mime)) {
-            openPdf(ctx, cr, uri, d);
+        // ---- Recognised by their first bytes ----
+        if (Formats.startsWith(head, "%PDF") || ext.equals("pdf") || "application/pdf".equals(mime)) {
+            openPdf(src, d);
+            if (ext.equals("ai")) d.subtitle = "Illustrator \u00b7 " + d.subtitle;
             return d;
         }
-        if (head.length >= 4 && head[0] == 'P' && head[1] == 'K' && head[2] == 3 && head[3] == 4) {
-            Map<String, byte[]> zip = unzip(readAll(cr, uri));
-            d.res = zip;
-            String body = Office.render(zip, d);
-            if (body == null) body = zipListing(zip);
-            d.html = Html.page(body, "");
+        if (Psd.isPsd(head)) { Pictures.psd(d, src.readAll()); return d; }
+        if (Formats.isSqlite(head)) {
+            File tmp = src.toTempFile("db-");
+            try { d.html = Html.page(Formats.sqlite(tmp, d), ""); }
+            finally { //noinspection ResultOfMethodCallIgnored
+                tmp.delete(); }
             return d;
         }
+        if (Archives.isZip(head)) return zipBased(src, d);
+        if (Archives.isGzip(head)) {
+            byte[] inner = Archives.gunzip(src.readAll());
+            if (Archives.isTar(inner)) return listing(d, Archives.untar(inner), "TAR archive (compressed)");
+            String innerName = name.replaceFirst("(?i)\\.t?gz$", ext.equals("tgz") ? ".tar" : "");
+            if (innerName.equals(name)) innerName = name + ".out";
+            Doc inner2 = load(Source.fromBytes(src.ctx, innerName, inner), renderWidth);
+            if (inner2.subtitle == null) inner2.subtitle = "Unpacked from " + name;
+            return inner2;
+        }
+        if (Archives.isTar(head) || ext.equals("tar")) return listing(d, Archives.untar(src.readAll()), "TAR archive");
         if (head.length >= 4 && (head[0] & 0xff) == 0xD0 && (head[1] & 0xff) == 0xCF
                 && (head[2] & 0xff) == 0x11 && (head[3] & 0xff) == 0xE0) {
             return Doc.message("Older Office format",
-                "This is an old binary Office file (.doc, .xls or .ppt). anyViewer can't read that format yet. "
+                "This is an old binary Office or Outlook file (.doc, .xls, .ppt or .msg). anyViewer can't read that format yet. "
                 + "If you can, save it as .docx, .xlsx or .pptx.");
         }
+        if (RAW.contains(ext)) { Pictures.raw(d, src.readAll()); return d; }
+        if (Tiff.isTiff(head) || ext.equals("tif") || ext.equals("tiff")) {
+            byte[] all = src.readAll();
+            if (Tiff.isTiff(all)) { Pictures.tiff(d, all); return d; }
+        }
+        if (head.length >= 4 && (head[0] & 0xff) == 0xC5 && (head[1] & 0xff) == 0xD0 && (head[2] & 0xff) == 0xD3 && (head[3] & 0xff) == 0xC6) {
+            return epsPreview(src.readAll(), d);
+        }
         String imgMime = imageMime(head, ext, mime);
-        if (imgMime != null) {
-            openImage(cr, uri, d, imgMime);
+        if (imgMime != null && !imgMime.equals("image/tiff")) {
+            openImage(src, d, imgMime);
             return d;
         }
         String media = mediaKind(head, ext, mime);
         if (media != null) {
-            d.media = uri;
+            if (src.uri != null) d.media = src.uri;
+            else {
+                File tmp = src.toTempFile("media-");
+                d.media = Uri.fromFile(tmp);
+                d.tempFiles.add(tmp);
+            }
             d.audio = media.equals("audio");
             d.subtitle = d.audio ? "Audio" : "Video";
             return d;
         }
+        if (Formats.isFont(head, ext)) { d.html = Html.page(Formats.font(src.readAll(), d), ""); return d; }
+        if (Formats.isRtf(head)) { d.subtitle = "Rich text"; d.html = Html.page(Formats.rtf(src.readAll()), ""); return d; }
+
+        // ---- Text-based formats, recognised by name or content ----
         if (ext.equals("csv") || ext.equals("tsv") || "text/csv".equals(mime)
                 || "text/tab-separated-values".equals(mime) || "text/comma-separated-values".equals(mime)) {
-            String text = decode(readAll(cr, uri));
+            String text = decode(src.readAll());
             char delim = ext.equals("tsv") ? '\t' : guessDelimiter(text);
             Grid g = csv(text, delim);
             StringBuilder sb = new StringBuilder();
@@ -103,8 +110,8 @@ final class DocLoader {
             return d;
         }
         if (ext.equals("html") || ext.equals("htm") || ext.equals("xhtml") || "text/html".equals(mime)) {
-            // Shown as a page; scripts are off and nothing can load from the internet.
-            String html = decode(readAll(cr, uri));
+            // Scripts run (internet stays blocked).
+            String html = decode(src.readAll());
             if (!html.toLowerCase(Locale.ROOT).contains("name=\"viewport\"")) {
                 html = "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" + html;
             }
@@ -112,8 +119,34 @@ final class DocLoader {
             d.scripts = true;
             return d;
         }
+        if (ext.equals("eml") || "message/rfc822".equals(mime) || (ext.isEmpty() || ext.equals("txt") || ext.equals("msg")) && Mail.looksLikeEmail(head)) {
+            d.html = Html.page(Mail.render(src.readAll(), d), "");
+            return d;
+        }
+        if (ext.equals("md") || ext.equals("markdown") || ext.equals("mdown") || ext.equals("mkd") || "text/markdown".equals(mime)) {
+            d.subtitle = "Markdown";
+            d.html = Html.page("<div class=\"doc md\">" + Markdown.toHtml(decode(src.readAll())) + "</div>", "");
+            return d;
+        }
+        String headText = new String(head, StandardCharsets.ISO_8859_1).trim();
+        if (ext.equals("vcf") || ext.equals("vcard") || headText.regionMatches(true, 0, "BEGIN:VCARD", 0, 11)) {
+            d.html = Html.page(Formats.vcard(decode(src.readAll()), d), "");
+            return d;
+        }
+        if (ext.equals("ics") || ext.equals("ical") || ext.equals("vcs") || headText.regionMatches(true, 0, "BEGIN:VCALENDAR", 0, 15)) {
+            d.html = Html.page(Formats.calendar(decode(src.readAll()), d), "");
+            return d;
+        }
+        if (ext.equals("ipynb")) {
+            try { d.html = Html.page(Formats.notebook(decode(src.readAll()), d), ""); return d; }
+            catch (org.json.JSONException ignored) { /* not a notebook after all: show as text */ }
+        }
+        if (Formats.looksLikeCert(head, ext)) {
+            try { d.html = Html.page(Formats.certificates(src.readAll(), d), ""); return d; }
+            catch (Exception ignored) { /* fall through to text/hex */ }
+        }
         if (looksLikeText(head)) {
-            String text = decode(readAll(cr, uri));
+            String text = decode(src.readAll());
             if (ext.equals("json") || "application/json".equals(mime)) text = prettyJson(text);
             String note = "";
             if (text.length() > MAX_TEXT_CHARS) {
@@ -123,45 +156,96 @@ final class DocLoader {
             d.html = Html.page("<div class=\"card\"><pre>" + Html.esc(text) + "</pre></div>" + note, "");
             return d;
         }
-        return Doc.message(name, "anyViewer can't show this kind of file yet.<br><span class=\"muted\">"
-            + Html.esc(mime != null ? mime : (ext.isEmpty() ? "unknown type" : "." + ext))
-            + " &middot; " + Html.size(size) + "</span>");
+        // Anything else: a hex view, so every file shows something.
+        d.subtitle = "Binary file \u00b7 " + Html.size(src.size >= 0 ? src.size : head.length);
+        d.html = Html.page("<div class=\"card\">anyViewer doesn't know this file type"
+            + (ext.isEmpty() ? "" : " (." + Html.esc(ext) + ")") + ", so here are its raw bytes.</div>"
+            + Formats.hex(src.head(64 * 1024), src.size), "");
+        return d;
+    }
+
+    /** Everything that is a ZIP inside: Office, OpenDocument, EPUB, APK, design files, plain archives. */
+    private static Doc zipBased(Source src, Doc d) throws Exception {
+        String ext = src.ext();
+        if (ext.equals("apk") || ext.equals("apks") || ext.equals("xapk")) {
+            File tmp = src.toTempFile("apk-");
+            try {
+                String body = ext.equals("apk") ? Formats.apk(src.ctx, tmp, d) : null;
+                if (body != null) { d.html = Html.page(body, ""); return d; }
+            } finally { //noinspection ResultOfMethodCallIgnored
+                tmp.delete(); }
+        }
+        Map<String, byte[]> zip = Archives.unzip(src.readAll());
+        d.res = zip;
+        if (Book.isEpub(zip)) {
+            d.html = Book.render(zip, d);
+            return d;
+        }
+        String kind = Pictures.previewKind(zip, ext);
+        if (kind != null) {
+            byte[] pdf = zip.get("QuickLook/Preview.pdf");
+            if (Pictures.zipPreview(d, zip, kind)) return d;
+            if (pdf != null) {
+                Doc p = load(Source.fromBytes(src.ctx, src.name + ".pdf", pdf), d.renderWidth);
+                p.title = src.name;
+                p.subtitle = kind + " \u00b7 stored preview";
+                return p;
+            }
+        }
+        if (Formats.looksLikeApk(zip)) {
+            File tmp = src.toTempFile("apk-");
+            try {
+                String body = Formats.apk(src.ctx, tmp, d);
+                if (body != null) { d.res = new HashMap<>(d.res); d.html = Html.page(body, ""); return d; }
+            } finally { //noinspection ResultOfMethodCallIgnored
+                tmp.delete(); }
+        }
+        String body = Office.render(zip, d);
+        if (body != null) { d.html = Html.page(body, ""); return d; }
+        return listing(d, zip, "ZIP archive");
+    }
+
+    private static Doc listing(Doc d, Map<String, byte[]> files, String what) {
+        d.res = files;
+        d.subtitle = what;
+        d.html = Html.page(Archives.listing(files), "");
+        return d;
+    }
+
+    /** EPS files with a binary header carry a TIFF preview picture. */
+    private static Doc epsPreview(byte[] b, Doc d) throws IOException {
+        long tiffOff = (b[20] & 0xff) | ((b[21] & 0xff) << 8) | ((b[22] & 0xff) << 16) | ((long) (b[23] & 0xff) << 24);
+        long tiffLen = (b[24] & 0xff) | ((b[25] & 0xff) << 8) | ((b[26] & 0xff) << 16) | ((long) (b[27] & 0xff) << 24);
+        if (tiffOff > 0 && tiffLen > 0 && tiffOff + tiffLen <= b.length) {
+            byte[] tiff = new byte[(int) tiffLen];
+            System.arraycopy(b, (int) tiffOff, tiff, 0, tiff.length);
+            Tiff.Image img = Tiff.decode(tiff, Pictures.MAX_SIDE);
+            d.subtitle = "EPS \u00b7 stored preview";
+            Pictures.showPixels(d, img.argb, img.width, img.height, "This is the preview picture stored in the EPS file.");
+            return d;
+        }
+        throw new IOException("This EPS file has no preview picture, and anyViewer can't draw PostScript.");
     }
 
     // ---------- PDF ----------
 
-    private static void openPdf(Context ctx, ContentResolver cr, Uri uri, Doc d) throws Exception {
-        ParcelFileDescriptor fd = null;
+    private static void openPdf(Source src, Doc d) throws Exception {
+        File[] temp = new File[1];
+        ParcelFileDescriptor fd = src.openFd(temp);
         try {
-            fd = cr.openFileDescriptor(uri, "r");
-            if (fd == null) throw new IOException("no descriptor");
-            d.pdf = new PdfPages(fd, null);
+            d.pdf = new PdfPages(fd, temp[0]);
         } catch (SecurityException e) {
-            closeQuietly(fd);
+            try { fd.close(); } catch (Exception ignored) { }
+            if (temp[0] != null) //noinspection ResultOfMethodCallIgnored
+                temp[0].delete();
             throw new IOException("This PDF is password-protected. anyViewer can't open protected PDFs yet.");
         } catch (Exception e) {
-            // Some apps hand over a stream that can't be read randomly: copy it to a private temp file.
-            closeQuietly(fd);
-            File tmp = new File(ctx.getCacheDir(), "pdf-" + System.nanoTime() + ".pdf");
-            try (InputStream in = open(cr, uri); OutputStream out = new FileOutputStream(tmp)) {
-                byte[] buf = new byte[65536];
-                int n;
-                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-            }
-            ParcelFileDescriptor tfd = ParcelFileDescriptor.open(tmp, ParcelFileDescriptor.MODE_READ_ONLY);
-            try {
-                d.pdf = new PdfPages(tfd, tmp);
-            } catch (SecurityException se) {
-                closeQuietly(tfd);
-                //noinspection ResultOfMethodCallIgnored
-                tmp.delete();
-                throw new IOException("This PDF is password-protected. anyViewer can't open protected PDFs yet.");
-            } catch (Exception other) {
-                closeQuietly(tfd);
-                //noinspection ResultOfMethodCallIgnored
-                tmp.delete();
-                throw new IOException("This PDF looks damaged or isn't a real PDF.");
-            }
+            try { fd.close(); } catch (Exception ignored) { }
+            if (temp[0] != null) //noinspection ResultOfMethodCallIgnored
+                temp[0].delete();
+            throw new IOException(src.ext().equals("ai")
+                ? "This Illustrator file wasn't saved with PDF compatibility, so anyViewer can't show it."
+                : "This PDF looks damaged or isn't a real PDF.");
         }
         PdfPages p = d.pdf;
         d.subtitle = p.count + (p.count == 1 ? " page" : " pages");
@@ -172,10 +256,6 @@ final class DocLoader {
               .append("<div class=\"pn\">").append(i + 1).append(" / ").append(p.count).append("</div>");
         }
         d.html = Html.page(sb.toString(), "pdf");
-    }
-
-    private static void closeQuietly(ParcelFileDescriptor fd) {
-        if (fd != null) try { fd.close(); } catch (Exception ignored) { }
     }
 
     // ---------- Images ----------
@@ -208,8 +288,8 @@ final class DocLoader {
         return null;
     }
 
-    private static void openImage(ContentResolver cr, Uri uri, Doc d, String mime) throws IOException {
-        byte[] data = readAll(cr, uri);
+    private static void openImage(Source src, Doc d, String mime) throws IOException {
+        byte[] data = src.readAll();
         String key;
         switch (mime) {
             case "image/png": key = "image.png"; break;
@@ -221,7 +301,7 @@ final class DocLoader {
             case "image/x-icon": case "image/vnd.microsoft.icon": key = "image.ico"; break;
             case "image/avif": key = "image.avif"; break;
             default: {
-                // HEIC, DNG etc.: let Android decode it, then hand the WebView a JPEG.
+                // HEIC and others: let Android decode it, then hand the WebView a JPEG.
                 data = toJpeg(data);
                 if (data == null) throw new IOException("This image format can't be shown on this device.");
                 key = "image.jpg";
@@ -370,76 +450,6 @@ final class DocLoader {
         String v = f.toString();
         f.setLength(0);
         g.put(row, col, v, v.trim().matches("[-+]?[\\d,]*\\.?\\d+([eE][-+]?\\d+)?%?"));
-    }
-
-    // ---------- ZIP ----------
-
-    private static Map<String, byte[]> unzip(byte[] data) throws IOException {
-        Map<String, byte[]> m = new HashMap<>();
-        long total = 0;
-        try (ZipInputStream z = new ZipInputStream(new ByteArrayInputStream(data))) {
-            ZipEntry e;
-            byte[] buf = new byte[65536];
-            while ((e = z.getNextEntry()) != null) {
-                if (e.isDirectory()) continue;
-                ByteArrayOutputStream out = new ByteArrayOutputStream();
-                int n;
-                while ((n = z.read(buf)) > 0) {
-                    total += n;
-                    if (total > 400L * 1024 * 1024) throw new IOException("This archive is too large to preview.");
-                    out.write(buf, 0, n);
-                }
-                m.put(e.getName(), out.toByteArray());
-            }
-        }
-        return m;
-    }
-
-    private static String zipListing(Map<String, byte[]> zip) {
-        TreeMap<String, byte[]> sorted = new TreeMap<>(zip);
-        StringBuilder sb = new StringBuilder("<div class=\"card\"><b>")
-            .append(sorted.size()).append(" files in this archive</b></div><div class=\"scroll\"><table class=\"sheet\">");
-        int shown = 0;
-        for (Map.Entry<String, byte[]> e : sorted.entrySet()) {
-            if (++shown > 5000) break;
-            sb.append("<tr><td>").append(Html.esc(e.getKey())).append("</td><td class=\"num\">")
-              .append(Html.size(e.getValue().length)).append("</td></tr>");
-        }
-        return sb.append("</table></div>").toString();
-    }
-
-    // ---------- I/O ----------
-
-    private static InputStream open(ContentResolver cr, Uri uri) throws IOException {
-        InputStream in = cr.openInputStream(uri);
-        if (in == null) throw new FileNotFoundException("Couldn't read this file.");
-        return in;
-    }
-
-    private static byte[] readHead(ContentResolver cr, Uri uri) throws IOException {
-        try (InputStream in = open(cr, uri)) {
-            byte[] buf = new byte[8192];
-            int n = 0, r;
-            while (n < buf.length && (r = in.read(buf, n, buf.length - n)) > 0) n += r;
-            byte[] out = new byte[n];
-            System.arraycopy(buf, 0, out, 0, n);
-            return out;
-        }
-    }
-
-    private static byte[] readAll(ContentResolver cr, Uri uri) throws IOException {
-        try (InputStream in = open(cr, uri)) {
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buf = new byte[65536];
-            long total = 0;
-            int n;
-            while ((n = in.read(buf)) > 0) {
-                total += n;
-                if (total > MAX_BYTES) throw new IOException("This file is too large to preview (limit 150 MB).");
-                out.write(buf, 0, n);
-            }
-            return out.toByteArray();
-        }
     }
 
     private static boolean startsWith(byte[] b, String prefix) {

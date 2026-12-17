@@ -5,6 +5,7 @@ PKG=com.anyviewer.app
 OUT=results
 mkdir -p $OUT
 adb install -r app/build/outputs/apk/debug/app-debug.apk
+cp app/build/outputs/apk/debug/app-debug.apk testdata/app.apk   # an APK to inspect
 adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
@@ -39,6 +40,9 @@ for f in testdata/*; do
       adb shell dumpsys audio | grep "AudioPlaybackConfiguration" | tail -4 > "$OUT/$n.playing.txt"
       shot "$n-b" 3
       ;;
+    *.nef|*.psd|*.epub|*.ipynb|*.apk)
+      shot "$n" 11
+      ;;
     *)
       shot "$n"
       ;;
@@ -53,6 +57,22 @@ adb shell input tap 255 730
 sleep 1
 adb shell input tap 255 730
 shot buttons.html-tapped 2
+
+# Files inside a ZIP: tap the second row (docs/multi.pdf), then Back to the list.
+open_uri "content://$PKG.testfiles/inner.zip"
+sleep 6
+adb shell input tap 540 590
+shot inner-zip-tapped 8
+adb shell input keyevent KEYCODE_BACK
+shot inner-zip-back 6
+
+# Email attachment: tap the first attachment (the PDF), then Back to the email.
+open_uri "content://$PKG.testfiles/meeting.eml"
+sleep 6
+adb shell input tap 540 750
+shot eml-attachment-tapped 8
+adb shell input keyevent KEYCODE_BACK
+shot eml-back 6
 
 # Leaving the player must stop the sound.
 open_uri "content://$PKG.testfiles/song.mp3"
