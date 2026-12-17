@@ -4,18 +4,26 @@ import android.app.ActionBar;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -38,6 +46,8 @@ public class MainActivity extends Activity {
     private static final int MENU_OPEN = 1;
 
     private WebView web;
+    private View home;
+    private boolean openedFromOtherApp;
     private ProgressBar progress;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Doc doc;
@@ -58,6 +68,9 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         root.addView(web, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        home = buildHome();
+        root.addView(home, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         progress = new ProgressBar(this);
         progress.setVisibility(ProgressBar.GONE);
         root.addView(progress, new FrameLayout.LayoutParams(
@@ -77,7 +90,119 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new LocalClient());
 
         Uri uri = uriFrom(getIntent());
+        openedFromOtherApp = uri != null;
         if (uri != null) open(uri); else showHome();
+    }
+
+    // ---------- Home screen ----------
+
+    private static final String[][] FORMATS = {
+        {"Documents", "PDF \u00b7 Word (.docx) \u00b7 OpenDocument (.odt)"},
+        {"Spreadsheets", "Excel (.xlsx) \u00b7 OpenDocument (.ods) \u00b7 CSV \u00b7 TSV"},
+        {"Presentations", "PowerPoint (.pptx) \u00b7 OpenDocument (.odp)"},
+        {"Images", "JPG \u00b7 PNG \u00b7 GIF \u00b7 WebP \u00b7 HEIC \u00b7 AVIF \u00b7 BMP \u00b7 SVG \u00b7 ICO"},
+        {"Text & code", "TXT \u00b7 Markdown \u00b7 JSON \u00b7 XML \u00b7 HTML \u00b7 logs \u00b7 source code"},
+        {"Archives", "ZIP (lists the files inside)"},
+    };
+
+    private int dp(float v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+
+    private boolean isDark() {
+        return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private View buildHome() {
+        boolean dark = isDark();
+        int text = dark ? 0xFFE6E6E6 : 0xFF1B1B1B;
+        int muted = dark ? 0xFF9A9A9A : 0xFF6E6E6E;
+        int accent = dark ? 0xFF7FB6DC : 0xFF1F5F8B;
+        int cardBg = dark ? 0xFF1E2022 : 0xFFFFFFFF;
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.setBackgroundColor(dark ? 0xFF141516 : 0xFFF3F3F1);
+        scroll.setFillViewport(true);
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(dp(20), dp(32), dp(20), dp(24));
+        scroll.addView(col);
+
+        TextView title = new TextView(this);
+        title.setText(R.string.app_name);
+        title.setTextSize(34);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextColor(text);
+        title.setGravity(Gravity.CENTER);
+        col.addView(title);
+
+        TextView tag = new TextView(this);
+        tag.setText("Open almost any file. No ads, no tracking, no internet access.");
+        tag.setTextSize(15);
+        tag.setTextColor(muted);
+        tag.setGravity(Gravity.CENTER);
+        tag.setPadding(0, dp(6), 0, dp(24));
+        col.addView(tag);
+
+        Button open = new Button(this);
+        open.setText("Open file");
+        open.setAllCaps(false);
+        open.setTextSize(18);
+        open.setTextColor(dark ? 0xFF0E1A22 : 0xFFFFFFFF);
+        open.setBackgroundTintList(ColorStateList.valueOf(accent));
+        open.setPadding(dp(16), dp(14), dp(16), dp(14));
+        open.setOnClickListener(v -> pickFile());
+        col.addView(open, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(60)));
+
+        TextView hint = new TextView(this);
+        hint.setText("Tip: in any app, use \u201cOpen with\u201d and choose anyViewer.");
+        hint.setTextSize(13);
+        hint.setTextColor(muted);
+        hint.setGravity(Gravity.CENTER);
+        hint.setPadding(0, dp(10), 0, dp(26));
+        col.addView(hint);
+
+        TextView supported = new TextView(this);
+        supported.setText("SUPPORTED FILES");
+        supported.setTextSize(12);
+        supported.setLetterSpacing(0.08f);
+        supported.setTypeface(Typeface.DEFAULT_BOLD);
+        supported.setTextColor(muted);
+        supported.setPadding(dp(4), 0, 0, dp(8));
+        col.addView(supported);
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(16), dp(6), dp(16), dp(6));
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(cardBg);
+        bg.setCornerRadius(dp(12));
+        card.setBackground(bg);
+        for (String[] f : FORMATS) {
+            TextView name = new TextView(this);
+            name.setText(f[0]);
+            name.setTextSize(16);
+            name.setTypeface(Typeface.DEFAULT_BOLD);
+            name.setTextColor(text);
+            name.setPadding(0, dp(10), 0, 0);
+            card.addView(name);
+            TextView list = new TextView(this);
+            list.setText(f[1]);
+            list.setTextSize(14);
+            list.setTextColor(muted);
+            list.setPadding(0, dp(2), 0, dp(10));
+            card.addView(list);
+        }
+        col.addView(card);
+
+        TextView notYet = new TextView(this);
+        notYet.setText("Not yet supported: old Office files (.doc, .xls, .ppt), password-protected PDFs, e-books, video and audio.");
+        notYet.setTextSize(13);
+        notYet.setTextColor(muted);
+        notYet.setPadding(dp(4), dp(14), dp(4), 0);
+        col.addView(notYet);
+        return scroll;
     }
 
     @Override
@@ -95,7 +220,9 @@ public class MainActivity extends Activity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        menu.add(0, MENU_OPEN, 0, "Open").setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        // The home screen has its own big button.
+        if (home == null || home.getVisibility() != View.VISIBLE)
+            menu.add(0, MENU_OPEN, 0, "Open").setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
         return true;
     }
 
@@ -128,12 +255,31 @@ public class MainActivity extends Activity {
     }
 
     private void showHome() {
+        loadToken++;                       // ignore any file still loading
+        Doc d = doc;
+        doc = null;
+        if (d != null) d.close();
         setTitle(getString(R.string.app_name), null);
-        show(Html.home());
+        progress.setVisibility(View.GONE);
+        web.setVisibility(View.GONE);
+        home.setVisibility(View.VISIBLE);
+        invalidateOptionsMenu();
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        // Back from a file goes to the home screen, unless another app sent the file.
+        if (home.getVisibility() != View.VISIBLE && !openedFromOtherApp) showHome();
+        else super.onBackPressed();
     }
 
     private void open(final Uri uri) {
         final int token = ++loadToken;
+        home.setVisibility(View.GONE);
+        web.setVisibility(View.VISIBLE);
+        invalidateOptionsMenu();
+        show(Html.page("", ""));            // clear the previous file while loading
         progress.setVisibility(ProgressBar.VISIBLE);
         worker.execute(() -> {
             Doc d;
