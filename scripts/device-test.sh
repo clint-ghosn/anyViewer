@@ -10,6 +10,8 @@ adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 adb shell settings put system screen_off_timeout 1800000
+adb shell settings put global hide_error_dialogs 1          # no ANR pop-ups from other apps over our screenshots
+adb shell settings put global anr_show_background 0
 adb shell getprop ro.build.version.release > $OUT/device.txt
 adb shell dumpsys webviewupdate | grep -i "current webview" >> $OUT/device.txt
 adb shell wm size >> $OUT/device.txt
@@ -22,7 +24,13 @@ done
 adb shell "run-as $PKG ls -la files/test" > $OUT/files.txt
 adb logcat -c
 
-shot() { sleep "${2:-7}"; adb exec-out screencap -p > "$OUT/$1.png"; }
+shot() {
+  sleep "${2:-7}"
+  # Close any system "isn't responding" dialog (the emulator's launcher sometimes stalls on CI).
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
+  sleep 0.5
+  adb exec-out screencap -p > "$OUT/$1.png"
+}
 open_uri() {
   adb shell am force-stop $PKG
   adb shell am start -W -a android.intent.action.VIEW -d "$1" -n $PKG/.MainActivity
