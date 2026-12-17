@@ -358,6 +358,7 @@ public class MainActivity extends Activity {
             if (!HOST.equals(u.getHost())) return empty(403);
             String path = u.getPath();
             if (path == null) return empty(404);
+            if (path.equals("/favicon.ico")) return empty(404);
             Log.i(TAG, "Request " + path);
             if (path.startsWith("/page/")) {
                 return new WebResourceResponse("text/html", "utf-8",

@@ -39,8 +39,8 @@ done
 # Multi-page PDF: scroll to later pages; then the same file as a non-seekable stream.
 open_uri "content://$PKG.testfiles/multi.pdf"
 sleep 6
-adb shell input swipe 540 1700 540 300 400
-adb shell input swipe 540 1700 540 300 400
+adb shell input swipe 540 2000 540 400 400
+adb shell input swipe 540 2000 540 400 400
 shot multi.pdf-scrolled 4
 open_uri "content://$PKG.testfiles/pipe/multi.pdf"
 shot multi.pdf-stream

@@ -97,7 +97,11 @@ final class DocLoader {
         }
         if (ext.equals("html") || ext.equals("htm") || ext.equals("xhtml") || "text/html".equals(mime)) {
             // Shown as a page; scripts are off and nothing can load from the internet.
-            d.html = decode(readAll(cr, uri));
+            String html = decode(readAll(cr, uri));
+            if (!html.toLowerCase(Locale.ROOT).contains("name=\"viewport\"")) {
+                html = "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" + html;
+            }
+            d.html = html;
             return d;
         }
         if (looksLikeText(head)) {
@@ -155,7 +159,7 @@ final class DocLoader {
         d.subtitle = p.count + (p.count == 1 ? " page" : " pages");
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < p.count; i++) {
-            sb.append("<img loading=\"lazy\" src=\"pdf/").append(i).append(".png\" width=\"").append(p.width[i])
+            sb.append("<img loading=\"lazy\" src=\"/pdf/").append(i).append(".png\" width=\"").append(p.width[i])
               .append("\" height=\"").append(p.height[i]).append("\" alt=\"Page ").append(i + 1).append("\">")
               .append("<div class=\"pn\">").append(i + 1).append(" / ").append(p.count).append("</div>");
         }

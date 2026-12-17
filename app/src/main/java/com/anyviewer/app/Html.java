@@ -81,7 +81,7 @@ final class Html {
 
     /** src="..." value for a resource kept in Doc.res under this key. */
     static String resUrl(String key) {
-        return "res/" + Uri.encode(key, "/");
+        return "/res/" + Uri.encode(key, "/");
     }
 
     static String ext(String name) {
