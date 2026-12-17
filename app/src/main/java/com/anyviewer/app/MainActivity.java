@@ -41,6 +41,8 @@ public class MainActivity extends Activity {
     private ProgressBar progress;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Doc doc;
+    private volatile String pageHtml = "";
+    private int pageNo;
     private int loadToken;
     private int renderWidth;
 
@@ -71,6 +73,7 @@ public class MainActivity extends Activity {
         s.setDisplayZoomControls(false);
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE);
         web.setWebViewClient(new LocalClient());
 
         Uri uri = uriFrom(getIntent());
@@ -161,8 +164,10 @@ public class MainActivity extends Activity {
         return m != null && !m.isEmpty() ? m : t.getClass().getSimpleName();
     }
 
+    /** The page itself is served by LocalClient, the same way as its pictures. */
     private void show(String html) {
-        web.loadDataWithBaseURL(BASE, html, "text/html", "utf-8", null);
+        pageHtml = html;
+        web.loadUrl(BASE + "page/" + (++pageNo) + ".html");
     }
 
     private void setTitle(String title, String subtitle) {
@@ -198,10 +203,18 @@ public class MainActivity extends Activity {
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
             Uri u = req.getUrl();
+            String scheme = u.getScheme();
+            // Leave WebView's own internal addresses (data:, about:, blob:) alone.
+            if (!"http".equals(scheme) && !"https".equals(scheme)) return null;
             if (!HOST.equals(u.getHost())) return empty(403);
-            Doc d = doc;
             String path = u.getPath();
-            if (d == null || path == null) return empty(404);
+            if (path == null) return empty(404);
+            if (path.startsWith("/page/")) {
+                return new WebResourceResponse("text/html", "utf-8",
+                        new ByteArrayInputStream(pageHtml.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+            }
+            Doc d = doc;
+            if (d == null) return empty(404);
             try {
                 if (path.startsWith("/pdf/") && d.pdf != null) {
                     int dot = path.indexOf('.', 5);
