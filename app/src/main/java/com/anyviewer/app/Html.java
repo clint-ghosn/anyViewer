@@ -74,6 +74,7 @@ final class Html {
         + "table.md th,table.md td{border-color:#4a3a26}table.md th{background:#33271a}"
         + "nav.tabs a{background:linear-gradient(#5a4320,#3f2f16);border-color:#b8862f;color:#f0d9a0}"
         + "pre.out.err{color:#ff8a80}"
+        + ".mailbody{background:#fffdf7;color:#2b1b0e;--link:#1f5f8b}.mailbody a{color:#1f5f8b}"
         + "}";
 
     static String page(String body, String bodyClass) {
