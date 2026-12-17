@@ -48,16 +48,10 @@ done
 # HTML scripts: tap the button twice.
 open_uri "content://$PKG.testfiles/buttons.html"
 sleep 6
-adb shell uiautomator dump /data/local/tmp/ui2.xml > /dev/null
-adb shell cat /data/local/tmp/ui2.xml > $OUT/buttons-ui.xml
-TB=$(grep -o '[^>]*text="Tap me"[^>]*' $OUT/buttons-ui.xml | head -1 | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/')
-echo "Tap me bounds: $TB" >> $OUT/device.txt
-if [ -n "$TB" ]; then
-  read x1 y1 x2 y2 <<< "$TB"
-  adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 ))
-  sleep 1
-  adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 ))
-fi
+# The web page isn't visible to uiautomator, so tap the button's position (Pixel 6 screen, 1080x2400).
+adb shell input tap 255 730
+sleep 1
+adb shell input tap 255 730
 shot buttons.html-tapped 2
 
 # Leaving the player must stop the sound.

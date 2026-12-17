@@ -77,8 +77,9 @@ final class Player {
         // Audio still needs a (tiny) surface for VideoView to start.
         FrameLayout.LayoutParams lp = isAudio
                 ? new FrameLayout.LayoutParams(1, 1, Gravity.CENTER)
-                : new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER);
+                // Fills the screen; VideoView keeps the video's shape inside that space.
+                : new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER);
         view.addView(video, 0, lp);
 
         controls = new MediaController(activity);
