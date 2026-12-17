@@ -33,8 +33,39 @@ shot 00-home 4
 for f in testdata/*; do
   n=$(basename "$f")
   open_uri "content://$PKG.testfiles/$n"
-  shot "$n"
+  case "$n" in
+    video.*|song.*)
+      shot "$n-a" 3
+      adb shell dumpsys audio | grep "AudioPlaybackConfiguration" | tail -4 > "$OUT/$n.playing.txt"
+      shot "$n-b" 3
+      ;;
+    *)
+      shot "$n"
+      ;;
+  esac
 done
+
+# HTML scripts: tap the button twice.
+open_uri "content://$PKG.testfiles/buttons.html"
+sleep 6
+adb shell uiautomator dump /data/local/tmp/ui2.xml > /dev/null
+adb shell cat /data/local/tmp/ui2.xml > $OUT/buttons-ui.xml
+TB=$(grep -o '[^>]*text="Tap me"[^>]*' $OUT/buttons-ui.xml | head -1 | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/')
+echo "Tap me bounds: $TB" >> $OUT/device.txt
+if [ -n "$TB" ]; then
+  read x1 y1 x2 y2 <<< "$TB"
+  adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 ))
+  sleep 1
+  adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 ))
+fi
+shot buttons.html-tapped 2
+
+# Leaving the player must stop the sound.
+open_uri "content://$PKG.testfiles/song.mp3"
+sleep 4
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+adb shell dumpsys audio | grep "AudioPlaybackConfiguration" | tail -4 > "$OUT/after-home.txt"
 
 # Multi-page PDF: scroll to later pages; then the same file as a non-seekable stream.
 open_uri "content://$PKG.testfiles/multi.pdf"

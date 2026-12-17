@@ -85,6 +85,13 @@ final class DocLoader {
             openImage(cr, uri, d, imgMime);
             return d;
         }
+        String media = mediaKind(head, ext, mime);
+        if (media != null) {
+            d.media = uri;
+            d.audio = media.equals("audio");
+            d.subtitle = d.audio ? "Audio" : "Video";
+            return d;
+        }
         if (ext.equals("csv") || ext.equals("tsv") || "text/csv".equals(mime)
                 || "text/tab-separated-values".equals(mime) || "text/comma-separated-values".equals(mime)) {
             String text = decode(readAll(cr, uri));
@@ -102,6 +109,7 @@ final class DocLoader {
                 html = "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" + html;
             }
             d.html = html;
+            d.scripts = true;
             return d;
         }
         if (looksLikeText(head)) {
@@ -239,6 +247,35 @@ final class DocLoader {
         bmp.compress(Bitmap.CompressFormat.JPEG, 92, out);
         bmp.recycle();
         return out.toByteArray();
+    }
+
+    // ---------- Audio / video ----------
+
+    private static String mediaKind(byte[] h, String ext, String mime) {
+        if (mime != null) {
+            if (mime.startsWith("video/")) return "video";
+            if (mime.startsWith("audio/") || mime.equals("application/ogg")) return "audio";
+        }
+        switch (ext) {
+            case "mp4": case "m4v": case "mov": case "3gp": case "3g2": case "mkv": case "webm": case "ts":
+            case "avi":
+                return "video";
+            case "mp3": case "m4a": case "aac": case "ogg": case "oga": case "opus": case "flac": case "wav":
+            case "amr": case "mid": case "midi": case "xmf": case "mxmf": case "rtttl": case "imy": case "ota":
+                return "audio";
+        }
+        if (h.length >= 12 && h[4] == 'f' && h[5] == 't' && h[6] == 'y' && h[7] == 'p') {
+            String brand = new String(h, 8, 4, StandardCharsets.US_ASCII);
+            return brand.startsWith("M4A") || brand.startsWith("M4B") ? "audio" : "video";
+        }
+        if (h.length >= 4 && (h[0] & 0xff) == 0x1A && (h[1] & 0xff) == 0x45 && (h[2] & 0xff) == 0xDF && (h[3] & 0xff) == 0xA3)
+            return "video";                                       // Matroska / WebM
+        if (startsWith(h, "ID3") || startsWith(h, "OggS") || startsWith(h, "fLaC") || startsWith(h, "MThd")
+                || startsWith(h, "#!AMR")) return "audio";
+        if (h.length >= 12 && startsWith(h, "RIFF") && h[8] == 'W' && h[9] == 'A' && h[10] == 'V' && h[11] == 'E')
+            return "audio";
+        if (h.length >= 2 && (h[0] & 0xff) == 0xFF && (h[1] & 0xE0) == 0xE0) return "audio";  // MP3/AAC frame
+        return null;
     }
 
     // ---------- Text ----------

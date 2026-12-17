@@ -15,6 +15,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -51,6 +52,7 @@ public class MainActivity extends Activity {
     private View home;
     private boolean openedFromOtherApp;
     private ProgressBar progress;
+    private Player player;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Doc doc;
     private volatile String pageHtml = "";
@@ -73,6 +75,9 @@ public class MainActivity extends Activity {
         home = buildHome();
         root.addView(home, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        player = new Player(this);
+        root.addView(player.view, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         progress = new ProgressBar(this);
         progress.setVisibility(ProgressBar.GONE);
         root.addView(progress, new FrameLayout.LayoutParams(
@@ -89,7 +94,9 @@ public class MainActivity extends Activity {
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
         s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        s.setDomStorageEnabled(true);           // for HTML files that use localStorage
         web.setWebViewClient(new LocalClient());
+        web.setWebChromeClient(new WebChromeClient());  // lets HTML files show alert()/confirm()
 
         Uri uri = uriFrom(getIntent());
         openedFromOtherApp = uri != null;
@@ -103,7 +110,10 @@ public class MainActivity extends Activity {
         {"Spreadsheets", "Excel (.xlsx) \u00b7 OpenDocument (.ods) \u00b7 CSV \u00b7 TSV"},
         {"Presentations", "PowerPoint (.pptx) \u00b7 OpenDocument (.odp)"},
         {"Images", "JPG \u00b7 PNG \u00b7 GIF \u00b7 WebP \u00b7 HEIC \u00b7 AVIF \u00b7 BMP \u00b7 SVG \u00b7 ICO"},
-        {"Text & code", "TXT \u00b7 Markdown \u00b7 JSON \u00b7 XML \u00b7 HTML \u00b7 logs \u00b7 source code"},
+        {"Video", "MP4 \u00b7 WebM \u00b7 MKV \u00b7 MOV \u00b7 3GP \u00b7 TS"},
+        {"Audio", "MP3 \u00b7 M4A \u00b7 AAC \u00b7 FLAC \u00b7 OGG \u00b7 Opus \u00b7 WAV \u00b7 MIDI \u00b7 AMR"},
+        {"Web pages", "HTML, including buttons and scripts"},
+        {"Text & code", "TXT \u00b7 Markdown \u00b7 JSON \u00b7 XML \u00b7 logs \u00b7 source code"},
         {"Archives", "ZIP (lists the files inside)"},
     };
 
@@ -199,7 +209,7 @@ public class MainActivity extends Activity {
         col.addView(card);
 
         TextView notYet = new TextView(this);
-        notYet.setText("Not yet supported: old Office files (.doc, .xls, .ppt), password-protected PDFs, e-books, video and audio.");
+        notYet.setText("Not yet supported: old Office files (.doc, .xls, .ppt), password-protected PDFs, e-books.");
         notYet.setTextSize(13);
         notYet.setTextColor(muted);
         notYet.setPadding(dp(4), dp(14), dp(4), 0);
@@ -261,6 +271,7 @@ public class MainActivity extends Activity {
         Doc d = doc;
         doc = null;
         if (d != null) d.close();
+        player.stop();
         setTitle(getString(R.string.app_name), null);
         progress.setVisibility(View.GONE);
         web.setVisibility(View.GONE);
@@ -279,8 +290,10 @@ public class MainActivity extends Activity {
     private void open(final Uri uri) {
         final int token = ++loadToken;
         home.setVisibility(View.GONE);
+        player.stop();
         web.setVisibility(View.VISIBLE);
         invalidateOptionsMenu();
+        web.getSettings().setJavaScriptEnabled(false);
         show(Html.page("", ""));            // clear the previous file while loading
         progress.setVisibility(ProgressBar.VISIBLE);
         worker.execute(() -> {
@@ -302,7 +315,14 @@ public class MainActivity extends Activity {
                 if (old != null) old.close();
                 progress.setVisibility(ProgressBar.GONE);
                 setTitle(ready.title, ready.subtitle);
-                show(ready.html);
+                if (ready.media != null) {
+                    web.setVisibility(View.GONE);
+                    player.play(ready.media, ready.audio, ready.title);
+                } else {
+                    // Scripts run only in HTML files the user opened; everything else stays script-free.
+                    web.getSettings().setJavaScriptEnabled(ready.scripts);
+                    show(ready.html);
+                }
             });
         });
     }
@@ -337,7 +357,14 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        super.onPause();
+        player.pause();
+    }
+
+    @Override
     protected void onDestroy() {
+        player.stop();
         worker.shutdownNow();
         Doc d = doc;
         doc = null;
@@ -394,6 +421,7 @@ public class MainActivity extends Activity {
                 return true;
             }
             if (HOST.equals(u.getHost())) return false; // in-page jumps such as sheet tabs
+            if (!req.hasGesture()) return true;          // scripts can't redirect on their own
             // Links inside documents open in the browser, only when the user taps them.
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, u));

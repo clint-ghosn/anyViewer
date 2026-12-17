@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><title>Script test</title>
+<style>body{font:20px sans-serif;padding:20px} button{font-size:24px;padding:14px 28px}</style></head>
+<body>
+<h1>Script test</h1>
+<p id="js">JavaScript is OFF</p>
+<button id="b" onclick="n++; document.getElementById('out').textContent = 'Tapped ' + n + ' time' + (n == 1 ? '' : 's');">Tap me</button>
+<p id="out">Not tapped yet</p>
+<p id="net">Internet check pending</p>
+<script>
+var n = 0;
+document.getElementById('js').textContent = 'JavaScript is ON';
+fetch('https://example.com/').then(function(){ document.getElementById('net').textContent = 'Internet: REACHED (bad)'; })
+  .catch(function(){ document.getElementById('net').textContent = 'Internet: blocked (good)'; });
+</script>
+</body></html>
