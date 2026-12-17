@@ -155,7 +155,12 @@ final class Formats {
                 case "FN": name = vvalue(p); break;
                 case "N": if (name == null) {
                     String[] n = vvalue(p).split(";", -1);
-                    name = (n.length > 1 ? n[1] + " " : "") + n[0];
+                    boolean cjk = n[0].codePoints().anyMatch(c -> Character.UnicodeScript.of(c) == Character.UnicodeScript.HAN
+                            || Character.UnicodeScript.of(c) == Character.UnicodeScript.HIRAGANA
+                            || Character.UnicodeScript.of(c) == Character.UnicodeScript.KATAKANA
+                            || Character.UnicodeScript.of(c) == Character.UnicodeScript.HANGUL);
+                    String given = n.length > 1 ? n[1] : "";
+                    name = cjk ? n[0] + " " + given : (given.isEmpty() ? "" : given + " ") + n[0];
                 } break;
                 case "TEL": rows.add(row(typeLabel(p[1], "Phone"), "<a href=\"tel:" + Html.esc(p[2].replaceAll("[^+\\d]", "")) + "\">" + Html.esc(vvalue(p)) + "</a>")); break;
                 case "EMAIL": rows.add(row(typeLabel(p[1], "Email"), "<a href=\"mailto:" + Html.esc(vvalue(p)) + "\">" + Html.esc(vvalue(p)) + "</a>")); break;
@@ -610,7 +615,7 @@ final class Formats {
                     case "ldblquote": if (st[0] == 0) out.append("\u201c"); break;
                     case "rdblquote": if (st[0] == 0) out.append("\u201d"); break;
                     case "uc": st[4] = Math.max(0, arg); break;
-                    case "u": if (st[0] == 0) out.appendCodePoint(arg < 0 ? arg + 65536 : arg); ucSkip = st[4]; break;
+                    case "u": if (st[0] == 0) out.appendCodePoint(symbolFix(arg < 0 ? arg + 65536 : arg)); ucSkip = st[4]; break;
                     case "b": setFmt(out, st, 1, arg != 0, "b"); break;
                     case "i": setFmt(out, st, 2, arg != 0, "i"); break;
                     case "ul": setFmt(out, st, 3, arg != 0, "u"); break;
@@ -627,6 +632,19 @@ final class Formats {
         }
         flushBytes(pending, charset, out, st);
         return out.append("</div></div>").toString().replace("<div class=\"p\"></div>", "<div class=\"p\">&nbsp;</div>");
+    }
+
+    /** Word stores Symbol-font characters (like list bullets) in a private range; map them to real ones. */
+    private static int symbolFix(int cp) {
+        if (cp < 0xF000 || cp > 0xF0FF) return cp;
+        int c = cp - 0xF000;
+        switch (c) {
+            case 0xB7: case 0xA7: return 0x2022;   // bullet
+            case 0xD8: return 0x27A2;              // arrow bullet
+            case 0xFC: return 0x2713;              // check mark
+            case 0x6F: case 0x71: return 0x25A0;   // square bullet
+            default: return c >= 0x20 ? c : 0x2022;
+        }
     }
 
     /** Ends the paragraph without letting bold/italic/underline tags cross it. */

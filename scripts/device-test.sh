@@ -61,7 +61,7 @@ shot buttons.html-tapped 2
 # Files inside a ZIP: tap the second row (docs/multi.pdf), then Back to the list.
 open_uri "content://$PKG.testfiles/inner.zip"
 sleep 6
-adb shell input tap 540 590
+adb shell input tap 540 660
 shot inner-zip-tapped 8
 adb shell input keyevent KEYCODE_BACK
 shot inner-zip-back 6
@@ -69,7 +69,7 @@ shot inner-zip-back 6
 # Email attachment: tap the first attachment (the PDF), then Back to the email.
 open_uri "content://$PKG.testfiles/meeting.eml"
 sleep 6
-adb shell input tap 540 750
+adb shell input tap 540 872
 shot eml-attachment-tapped 8
 adb shell input keyevent KEYCODE_BACK
 shot eml-back 6
