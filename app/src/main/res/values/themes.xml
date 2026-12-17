@@ -11,7 +11,7 @@
         <item name="android:actionMenuTextColor">@color/gold</item>
     </style>
 
-    <style name="InkBar" parent="android:Widget.Material.Light.ActionBar.Solid.Inverse">
+    <style name="InkBar" parent="android:Widget.Material.ActionBar.Solid">
         <item name="android:background">@drawable/ink_bar</item>
         <item name="android:titleTextStyle">@style/InkBarTitle</item>
         <item name="android:subtitleTextStyle">@style/InkBarSubtitle</item>

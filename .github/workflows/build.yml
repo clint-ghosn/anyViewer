@@ -16,7 +16,14 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - name: Build release APK
-        run: chmod +x gradlew && ./gradlew assembleRelease
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          if ! ./gradlew assembleRelease 2>&1 | tee build.log; then
+            # Surface the real error as public annotations
+            grep -E "error:|ERROR|What went wrong|AAPT|Exception" -A4 build.log | head -60 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: anyViewer-apk
