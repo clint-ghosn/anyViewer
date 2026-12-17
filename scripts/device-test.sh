@@ -1,0 +1,69 @@
+#!/bin/bash
+# Runs inside the emulator job: installs the debug app, opens every file in testdata/, takes screenshots.
+set -x
+PKG=com.anyviewer.app
+OUT=results
+mkdir -p $OUT
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell svc power stayon true
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
+adb shell settings put system screen_off_timeout 1800000
+adb shell getprop ro.build.version.release > $OUT/device.txt
+adb shell dumpsys webviewupdate | grep -i "current webview" >> $OUT/device.txt
+adb shell wm size >> $OUT/device.txt
+
+for f in testdata/*; do
+  n=$(basename "$f")
+  adb push "$f" "/data/local/tmp/$n" > /dev/null
+  adb shell "run-as $PKG sh -c 'mkdir -p files/test && cp /data/local/tmp/$n files/test/$n'"
+done
+adb shell "run-as $PKG ls -la files/test" > $OUT/files.txt
+adb logcat -c
+
+shot() { sleep "${2:-7}"; adb exec-out screencap -p > "$OUT/$1.png"; }
+open_uri() {
+  adb shell am force-stop $PKG
+  adb shell am start -W -a android.intent.action.VIEW -d "$1" -n $PKG/.MainActivity
+}
+
+adb shell am start -W -n $PKG/.MainActivity
+shot 00-home 4
+
+for f in testdata/*; do
+  n=$(basename "$f")
+  open_uri "content://$PKG.testfiles/$n"
+  shot "$n"
+done
+
+# Multi-page PDF: scroll to later pages; then the same file as a non-seekable stream.
+open_uri "content://$PKG.testfiles/multi.pdf"
+sleep 6
+adb shell input swipe 540 1700 540 300 400
+adb shell input swipe 540 1700 540 300 400
+shot multi.pdf-scrolled 4
+open_uri "content://$PKG.testfiles/pipe/multi.pdf"
+shot multi.pdf-stream
+
+# Home screen in dark mode, and tapping "Open file".
+adb shell cmd uimode night yes
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/.MainActivity
+shot 98-home-dark 4
+adb shell cmd uimode night no
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/.MainActivity
+sleep 3
+adb shell uiautomator dump /data/local/tmp/ui.xml > /dev/null
+adb shell cat /data/local/tmp/ui.xml > $OUT/home-ui.xml
+B=$(grep -o 'text="Open file"[^>]*' $OUT/home-ui.xml | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/')
+echo "Open file button bounds: $B" >> $OUT/device.txt
+if [ -n "$B" ]; then
+  read x1 y1 x2 y2 <<< "$B"
+  adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 ))
+fi
+shot 99-open-file-tapped 5
+
+adb logcat -d > $OUT/logcat-full.txt
+grep -E "anyViewer|AndroidRuntime|FATAL|PdfRenderer|chromium" $OUT/logcat-full.txt > $OUT/logcat.txt
+exit 0

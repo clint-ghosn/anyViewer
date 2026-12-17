@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: serves test files the way a file manager would (content:// links). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider
+            android:name=".TestFilesProvider"
+            android:authorities="com.anyviewer.app.testfiles"
+            android:exported="false" />
+    </application>
+</manifest>

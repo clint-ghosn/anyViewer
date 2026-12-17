@@ -9,6 +9,7 @@ import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -40,6 +41,7 @@ import java.util.concurrent.Executors;
  */
 public class MainActivity extends Activity {
 
+    static final String TAG = "anyViewer";
     static final String HOST = "anyviewer.local";
     static final String BASE = "https://" + HOST + "/";
     private static final int REQ_OPEN = 1;
@@ -286,6 +288,7 @@ public class MainActivity extends Activity {
             try {
                 d = DocLoader.load(this, uri, renderWidth);
             } catch (Throwable t) {
+                Log.w(TAG, "Couldn't open " + uri, t);
                 d = Doc.message("Couldn't open file", Html.esc(friendly(t)));
             }
             final Doc ready = d;
@@ -355,6 +358,7 @@ public class MainActivity extends Activity {
             if (!HOST.equals(u.getHost())) return empty(403);
             String path = u.getPath();
             if (path == null) return empty(404);
+            Log.i(TAG, "Request " + path);
             if (path.startsWith("/page/")) {
                 return new WebResourceResponse("text/html", "utf-8",
                         new ByteArrayInputStream(pageHtml.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
@@ -372,9 +376,12 @@ public class MainActivity extends Activity {
                     byte[] data = d.res.get(key);
                     if (data != null) return ok(Html.mimeFor(key), data);
                 }
-            } catch (Throwable ignored) {
+            } catch (Throwable t) {
                 // Document was closed or a page failed to render: show a broken image.
+                Log.w(TAG, "Couldn't serve " + path, t);
+                return empty(500);
             }
+            Log.w(TAG, "Not found: " + path);
             return empty(404);
         }
 

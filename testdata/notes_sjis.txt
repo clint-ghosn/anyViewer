@@ -1,0 +1,2 @@
+Shift_JIS のテキストファイルです。
+Second line.
