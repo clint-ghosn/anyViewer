@@ -82,6 +82,7 @@ public class MainActivity extends Activity {
         root.addView(player.view, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         progress = new ProgressBar(this);
+        progress.setIndeterminateTintList(ColorStateList.valueOf(0xFFB8862F));
         progress.setVisibility(ProgressBar.GONE);
         root.addView(progress, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
@@ -135,93 +136,156 @@ public class MainActivity extends Activity {
 
     private View buildHome() {
         boolean dark = isDark();
-        int text = dark ? 0xFFE6E6E6 : 0xFF1B1B1B;
-        int muted = dark ? 0xFF9A9A9A : 0xFF6E6E6E;
-        int accent = dark ? 0xFF7FB6DC : 0xFF1F5F8B;
-        int cardBg = dark ? 0xFF1E2022 : 0xFFFFFFFF;
+        int ink = dark ? 0xFFEBDDC2 : 0xFF2B1B0E;
+        int muted = dark ? 0xFFB09A76 : 0xFF6E5638;
+        int brass = 0xFFB8862F;
+        int border = dark ? 0x55D2AA64 : 0x598B6A3E;
+        int cardBg = dark ? 0xCC221A12 : 0xD9FFFAEE;
+        Typeface serif = Typeface.create("serif", Typeface.NORMAL);
+        Typeface serifBold = Typeface.create("serif", Typeface.BOLD);
+        Typeface serifItalic = Typeface.create("serif", Typeface.ITALIC);
 
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(dark ? 0xFF141516 : 0xFFF3F3F1);
-        scroll.setFillViewport(true);
+        scroll.setFillViewport(true);     // the window's parchment shows through
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(20), dp(32), dp(20), dp(24));
+        col.setPadding(dp(20), dp(18), dp(20), dp(28));
         scroll.addView(col);
+
+        android.widget.ImageView emblem = new android.widget.ImageView(this);
+        emblem.setImageResource(R.drawable.emblem);
+        emblem.setContentDescription("anyViewer");
+        LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(dp(190), dp(190));
+        elp.gravity = Gravity.CENTER_HORIZONTAL;
+        col.addView(emblem, elp);
 
         TextView title = new TextView(this);
         title.setText(R.string.app_name);
-        title.setTextSize(34);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextColor(text);
+        title.setTextSize(36);
+        title.setTypeface(serifBold);
+        title.setTextColor(ink);
         title.setGravity(Gravity.CENTER);
+        title.setShadowLayer(dp(1), 0, dp(1), dark ? 0x66000000 : 0x33FFFFFF);
         col.addView(title);
 
         TextView tag = new TextView(this);
-        tag.setText("Open almost any file. No ads, no tracking, no internet access.");
+        tag.setText("Behold almost any file.\nNo ads, no tracking, no internet access.");
         tag.setTextSize(15);
+        tag.setTypeface(serifItalic);
         tag.setTextColor(muted);
         tag.setGravity(Gravity.CENTER);
-        tag.setPadding(0, dp(6), 0, dp(24));
+        tag.setLineSpacing(0, 1.15f);
+        tag.setPadding(0, dp(4), 0, dp(8));
         col.addView(tag);
 
+        col.addView(ornament(brass));
+
         Button open = new Button(this);
-        open.setText("Open file");
+        open.setText("Open a file");
         open.setAllCaps(false);
-        open.setTextSize(18);
-        open.setTextColor(dark ? 0xFF0E1A22 : 0xFFFFFFFF);
-        open.setBackgroundTintList(ColorStateList.valueOf(accent));
-        open.setPadding(dp(16), dp(14), dp(16), dp(14));
+        open.setTextSize(19);
+        open.setTypeface(serifBold);
+        open.setTextColor(0xFF2B1B0E);
+        open.setStateListAnimator(null);
+        android.graphics.drawable.GradientDrawable btn = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0xFFF0D58E, 0xFFD4A64A, 0xFFB8862F});
+        btn.setCornerRadius(dp(12));
+        btn.setStroke(dp(2), 0xFF5A3D1A);
+        open.setBackground(new android.graphics.drawable.RippleDrawable(
+                ColorStateList.valueOf(0x553B2A1A), btn, null));
+        open.setElevation(dp(3));
         open.setOnClickListener(v -> pickFile());
-        col.addView(open, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(60)));
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(58));
+        blp.topMargin = dp(10);
+        col.addView(open, blp);
 
         TextView hint = new TextView(this);
-        hint.setText("Tip: in any app, use \u201cOpen with\u201d and choose anyViewer.");
+        hint.setText("Or choose anyViewer from \u201cOpen with\u201d in any app.");
         hint.setTextSize(13);
+        hint.setTypeface(serifItalic);
         hint.setTextColor(muted);
         hint.setGravity(Gravity.CENTER);
-        hint.setPadding(0, dp(10), 0, dp(26));
+        hint.setPadding(0, dp(10), 0, dp(22));
         col.addView(hint);
 
         TextView supported = new TextView(this);
-        supported.setText("SUPPORTED FILES");
+        supported.setText("\u2731  WHAT IT CAN SHOW  \u2731");
         supported.setTextSize(12);
-        supported.setLetterSpacing(0.08f);
-        supported.setTypeface(Typeface.DEFAULT_BOLD);
-        supported.setTextColor(muted);
-        supported.setPadding(dp(4), 0, 0, dp(8));
+        supported.setLetterSpacing(0.14f);
+        supported.setTypeface(serifBold);
+        supported.setTextColor(brass);
+        supported.setGravity(Gravity.CENTER);
+        supported.setPadding(0, 0, 0, dp(10));
         col.addView(supported);
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(16), dp(6), dp(16), dp(6));
+        card.setPadding(dp(16), dp(6), dp(16), dp(10));
         android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
         bg.setColor(cardBg);
-        bg.setCornerRadius(dp(12));
+        bg.setCornerRadius(dp(10));
+        bg.setStroke(dp(1), border);
         card.setBackground(bg);
-        for (String[] f : FORMATS) {
+        for (int i = 0; i < FORMATS.length; i++) {
+            String[] f = FORMATS[i];
             TextView name = new TextView(this);
-            name.setText(f[0]);
+            android.text.SpannableString label = new android.text.SpannableString("\u2731 " + f[0]);
+            label.setSpan(new android.text.style.ForegroundColorSpan(brass), 0, 1, 0);
+            name.setText(label);
             name.setTextSize(16);
-            name.setTypeface(Typeface.DEFAULT_BOLD);
-            name.setTextColor(text);
+            name.setTypeface(serifBold);
+            name.setTextColor(ink);
             name.setPadding(0, dp(10), 0, 0);
             card.addView(name);
             TextView list = new TextView(this);
             list.setText(f[1]);
             list.setTextSize(14);
+            list.setTypeface(serif);
             list.setTextColor(muted);
-            list.setPadding(0, dp(2), 0, dp(10));
+            list.setLineSpacing(0, 1.1f);
+            list.setPadding(dp(18), dp(2), 0, dp(10));
             card.addView(list);
+            if (i < FORMATS.length - 1) {
+                View rule = new View(this);
+                rule.setBackgroundColor(border);
+                card.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+            }
         }
         col.addView(card);
 
         TextView notYet = new TextView(this);
-        notYet.setText("Not yet supported: old Office files (.doc, .xls, .ppt), 7z and RAR archives, password-protected PDFs and ZIPs, DRM-protected e-books.");
+        notYet.setText("Not yet: old Office files (.doc, .xls, .ppt), 7z and RAR archives, password-protected PDFs and ZIPs, DRM-protected e-books.");
         notYet.setTextSize(13);
+        notYet.setTypeface(serifItalic);
         notYet.setTextColor(muted);
-        notYet.setPadding(dp(4), dp(14), dp(4), 0);
+        notYet.setGravity(Gravity.CENTER);
+        notYet.setPadding(dp(8), dp(16), dp(8), dp(4));
         col.addView(notYet);
+        col.addView(ornament(brass));
         return scroll;
+    }
+
+    /** A small engraved divider: a line, the asterisk, a line. */
+    private View ornament(int color) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER);
+        row.setPadding(0, dp(6), 0, dp(6));
+        for (int k = 0; k < 3; k++) {
+            if (k == 1) {
+                android.widget.ImageView star = new android.widget.ImageView(this);
+                star.setImageResource(R.drawable.asterisk);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(18), dp(18));
+                lp.leftMargin = dp(10);
+                lp.rightMargin = dp(10);
+                row.addView(star, lp);
+            } else {
+                View line = new View(this);
+                line.setBackgroundColor(color & 0x99FFFFFF);
+                row.addView(line, new LinearLayout.LayoutParams(dp(70), dp(1)));
+            }
+        }
+        return row;
     }
 
     @Override
@@ -416,6 +480,13 @@ public class MainActivity extends Activity {
             String path = u.getPath();
             if (path == null) return empty(404);
             if (path.equals("/favicon.ico")) return empty(404);
+            if (path.startsWith("/ui/")) {                      // parchment and ornaments for the page styles
+                try {
+                    return new WebResourceResponse(Html.mimeFor(path), null, getAssets().open("ui/" + path.substring(4)));
+                } catch (java.io.IOException e) {
+                    return empty(404);
+                }
+            }
             Log.i(TAG, "Request " + path);
             if (path.startsWith("/page/")) {
                 return new WebResourceResponse("text/html", "utf-8",

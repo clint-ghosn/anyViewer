@@ -1,7 +1,30 @@
 <resources>
+    <!-- Night parchment: dark leather tones with the same brass accents. -->
     <style name="AppTheme" parent="android:Theme.Material">
-        <item name="android:colorPrimary">#1B1F24</item>
-        <item name="android:colorPrimaryDark">#121518</item>
-        <item name="android:colorAccent">#7FB6DC</item>
+        <item name="android:colorPrimary">@color/ink_bar</item>
+        <item name="android:colorPrimaryDark">@color/ink_bar_dark</item>
+        <item name="android:colorAccent">@color/gold</item>
+        <item name="android:statusBarColor">@color/ink_bar_dark</item>
+        <item name="android:navigationBarColor">@color/ink_bar_dark</item>
+        <item name="android:windowBackground">@drawable/parchment_bg</item>
+        <item name="android:actionBarStyle">@style/InkBar</item>
+        <item name="android:actionMenuTextColor">@color/gold</item>
+    </style>
+
+    <style name="InkBar" parent="android:Widget.Material.ActionBar.Solid">
+        <item name="android:background">@drawable/ink_bar</item>
+        <item name="android:titleTextStyle">@style/InkBarTitle</item>
+        <item name="android:subtitleTextStyle">@style/InkBarSubtitle</item>
+        <item name="android:elevation">4dp</item>
+    </style>
+
+    <style name="InkBarTitle" parent="android:TextAppearance.Material.Widget.ActionBar.Title">
+        <item name="android:textColor">@color/bar_text</item>
+        <item name="android:fontFamily">serif</item>
+    </style>
+
+    <style name="InkBarSubtitle" parent="android:TextAppearance.Material.Widget.ActionBar.Subtitle">
+        <item name="android:textColor">#A8946E</item>
+        <item name="android:fontStyle">italic</item>
     </style>
 </resources>

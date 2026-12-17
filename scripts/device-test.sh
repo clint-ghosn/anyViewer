@@ -90,6 +90,14 @@ shot multi.pdf-scrolled 4
 open_uri "content://$PKG.testfiles/pipe/multi.pdf"
 shot multi.pdf-stream
 
+# A few files again in dark mode, to check the night colours.
+adb shell cmd uimode night yes
+for n in sample.xlsx readme.md meeting.eml inner.zip book.epub song.mp3 multi.pdf events.ics; do
+  open_uri "content://$PKG.testfiles/$n"
+  shot "dark-$n"
+done
+adb shell cmd uimode night no
+
 # Home screen in dark mode, and tapping "Open file".
 adb shell cmd uimode night yes
 adb shell am force-stop $PKG

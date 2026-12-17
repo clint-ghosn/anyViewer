@@ -1,7 +1,30 @@
 <resources>
+    <!-- Parchment, sepia ink and brass: the look of the app icon. -->
     <style name="AppTheme" parent="android:Theme.Material.Light.DarkActionBar">
-        <item name="android:colorPrimary">#1F5F8B</item>
-        <item name="android:colorPrimaryDark">#174A6C</item>
-        <item name="android:colorAccent">#1F5F8B</item>
+        <item name="android:colorPrimary">@color/ink_bar</item>
+        <item name="android:colorPrimaryDark">@color/ink_bar_dark</item>
+        <item name="android:colorAccent">@color/brass</item>
+        <item name="android:statusBarColor">@color/ink_bar_dark</item>
+        <item name="android:navigationBarColor">@color/ink_bar_dark</item>
+        <item name="android:windowBackground">@drawable/parchment_bg</item>
+        <item name="android:actionBarStyle">@style/InkBar</item>
+        <item name="android:actionMenuTextColor">@color/gold</item>
+    </style>
+
+    <style name="InkBar" parent="android:Widget.Material.Light.ActionBar.Solid.Inverse">
+        <item name="android:background">@drawable/ink_bar</item>
+        <item name="android:titleTextStyle">@style/InkBarTitle</item>
+        <item name="android:subtitleTextStyle">@style/InkBarSubtitle</item>
+        <item name="android:elevation">4dp</item>
+    </style>
+
+    <style name="InkBarTitle" parent="android:TextAppearance.Material.Widget.ActionBar.Title.Inverse">
+        <item name="android:textColor">@color/bar_text</item>
+        <item name="android:fontFamily">serif</item>
+    </style>
+
+    <style name="InkBarSubtitle" parent="android:TextAppearance.Material.Widget.ActionBar.Subtitle.Inverse">
+        <item name="android:textColor">#C9B48C</item>
+        <item name="android:fontStyle">italic</item>
     </style>
 </resources>

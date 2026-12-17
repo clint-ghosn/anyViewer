@@ -22,7 +22,7 @@ final class Doc implements Closeable {
 
     static Doc message(String heading, String escapedText) {
         Doc d = new Doc();
-        d.html = Html.page("<div class=\"card\"><h2>" + Html.esc(heading) + "</h2><p>" + escapedText + "</p></div>", "");
+        d.html = Html.page("<div class=\"card msg\"><h2><img src=\"/ui/asterisk.png\" alt=\"\">" + Html.esc(heading) + "</h2><p>" + escapedText + "</p></div>", "");
         return d;
     }
 

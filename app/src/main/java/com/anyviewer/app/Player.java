@@ -35,16 +35,13 @@ final class Player {
         audioInfo = new LinearLayout(a);
         audioInfo.setOrientation(LinearLayout.VERTICAL);
         audioInfo.setGravity(Gravity.CENTER_HORIZONTAL);
-        TextView note = new TextView(a);
-        note.setText("\u266B");
-        note.setTextSize(96);
-        note.setTextColor(0xFF7FB6DC);
-        note.setGravity(Gravity.CENTER);
-        audioInfo.addView(note);
+        android.widget.ImageView note = new android.widget.ImageView(a);   // the eye emblem
+        note.setImageResource(R.drawable.emblem);
+        audioInfo.addView(note, new LinearLayout.LayoutParams((int) (220 * d), (int) (220 * d)));
         audioName = new TextView(a);
         audioName.setTextSize(17);
-        audioName.setTextColor(0xFFE6E6E6);
-        audioName.setTypeface(Typeface.DEFAULT_BOLD);
+        audioName.setTextColor(0xFFF3E6C8);
+        audioName.setTypeface(Typeface.create("serif", Typeface.BOLD));
         audioName.setGravity(Gravity.CENTER);
         audioName.setPadding((int) (24 * d), (int) (8 * d), (int) (24 * d), (int) (120 * d));
         audioInfo.addView(audioName);
@@ -72,6 +69,16 @@ final class Player {
         message.setVisibility(View.GONE);
         audioName.setText(name);
         audioInfo.setVisibility(isAudio ? View.VISIBLE : View.GONE);
+        // Audio plays over dark parchment; video over black.
+        if (isAudio) {
+            android.graphics.drawable.BitmapDrawable tile = new android.graphics.drawable.BitmapDrawable(activity.getResources(),
+                    android.graphics.BitmapFactory.decodeResource(activity.getResources(), R.drawable.parchment));
+            tile.setTileModeXY(android.graphics.Shader.TileMode.REPEAT, android.graphics.Shader.TileMode.REPEAT);
+            tile.setColorFilter(new android.graphics.PorterDuffColorFilter(0xFF6A5A48, android.graphics.PorterDuff.Mode.MULTIPLY));
+            view.setBackground(tile);
+        } else {
+            view.setBackgroundColor(Color.BLACK);
+        }
 
         video = new VideoView(activity);
         // Audio still needs a (tiny) surface for VideoView to start.
