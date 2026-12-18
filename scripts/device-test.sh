@@ -126,8 +126,8 @@ adb shell am start -W -n $PKG/.MainActivity
 shot 10-home-recents 4
 adb shell input swipe 540 1800 540 700 300
 shot 11-home-recents-scrolled 2
-adb shell input swipe 540 700 540 2000 300
-sleep 1
+for i in 1 2 3 4; do adb shell input swipe 540 700 540 2000 200; done
+sleep 2
 hold_label "multi.pdf"
 shot 12-recent-menu 2
 tap_label "Pin to home"
