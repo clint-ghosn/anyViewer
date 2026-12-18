@@ -104,6 +104,8 @@ public class MainActivity extends Activity implements Home.Callbacks {
     private volatile Doc doc;
     private volatile String pageHtml = "";
     private int pageNo, loadToken, renderWidth;
+    /** True from the start of a load until its result is on screen; the loading screen only appears while it is. */
+    private boolean loadingNow;
     private boolean openedFromOtherApp, homeShowing, gridShowing, resultsShowing, chromeHidden;
 
     /** Where Back goes: the archive or email a file was opened from, and which folder/page it was on. */
@@ -343,7 +345,8 @@ public class MainActivity extends Activity implements Home.Callbacks {
         pendingDir = dir;
         final Source[] holder = {given};
         loadingHolder = holder;
-        ui.postDelayed(() -> { if (token == loadToken) showLoading(given == null ? null : given.name); }, 350);
+        loadingNow = true;
+        ui.postDelayed(() -> { if (token == loadToken && loadingNow) showLoading(given == null ? null : given.name); }, 350);
 
         worker.execute(() -> {
             Doc d;
@@ -363,6 +366,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
                     ready.close();
                     return;
                 }
+                loadingNow = false;
                 hideLoading();
                 showDoc(opened, ready);
             });
@@ -489,6 +493,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
 
     private void showHome() {
         loadToken++;                       // ignore any file still loading
+        loadingNow = false;
         hideLoading();
         Doc d = doc;
         doc = null;
@@ -1072,12 +1077,6 @@ public class MainActivity extends Activity implements Home.Callbacks {
         loadingTitle.setGravity(Gravity.CENTER);
         loadingTitle.setPadding(0, dp(20), 0, dp(6));
         col.addView(loadingTitle);
-        TextView sub = new TextView(this);
-        sub.setText("Big files take a moment. Everything stays on your phone.");
-        sub.setTextSize(14.5f);
-        sub.setTextColor(0xFF5A4022);
-        sub.setGravity(Gravity.CENTER);
-        col.addView(sub);
         loadingBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         loadingBar.setMax(1000);
         loadingBar.setProgressTintList(ColorStateList.valueOf(0xFFB8862F));
@@ -1146,6 +1145,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
         Source s = loadingHolder[0];
         if (s != null) s.cancelled = true;
         loadToken++;
+        loadingNow = false;
         hideLoading();
         if (!history.isEmpty()) {
             Item it = history.pop();

@@ -114,7 +114,7 @@ final class Home {
         }
 
         TextView formats = new TextView(a);
-        formats.setText("What can anyViewer open? 60+ kinds of file");
+        formats.setText("What can anyViewer open?");
         formats.setTypeface(serifItalic);
         formats.setTextSize(14);
         formats.setTextColor(dark ? 0xFF8CC0E3 : 0xFF1F5F8B);
@@ -142,13 +142,6 @@ final class Home {
         title.setTypeface(serifBold);
         title.setTextColor(ink);
         box.addView(title);
-        TextView tag = new TextView(a);
-        tag.setText("Behold almost any file.\nNo ads, no tracking, no internet access.");
-        tag.setTypeface(serifItalic);
-        tag.setTextSize(15);
-        tag.setTextColor(muted);
-        tag.setGravity(Gravity.CENTER);
-        box.addView(tag);
         return box;
     }
 
@@ -358,7 +351,7 @@ final class Home {
             return String.format(Locale.US, "%d:%02d left", left / 60, left % 60);
         }
         if (e.pages > 0) return e.pages + (e.pages == 1 ? " page" : " pages");
-        return e.kind.equals("FILE") ? "" : e.kind;
+        return "";
     }
 
     static String when(long t) {
