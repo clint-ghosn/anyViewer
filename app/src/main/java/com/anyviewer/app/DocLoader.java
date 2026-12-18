@@ -66,9 +66,9 @@ final class DocLoader {
         if (Archives.isTar(head) || ext.equals("tar")) return listing(d, Archives.untar(src.readAll()), "TAR archive");
         if (head.length >= 4 && (head[0] & 0xff) == 0xD0 && (head[1] & 0xff) == 0xCF
                 && (head[2] & 0xff) == 0x11 && (head[3] & 0xff) == 0xE0) {
-            return Doc.message("Older Office format",
-                "This is an old binary Office or Outlook file (.doc, .xls, .ppt or .msg). anyViewer can't read that format yet. "
-                + "If you can, save it as .docx, .xlsx or .pptx.");
+            return Doc.problem("anyViewer can't read this yet",
+                "This is an old binary Office or Outlook file (.doc, .xls, .ppt or .msg). Another app may open it, "
+                + "or save it as .docx, .xlsx or .pptx.", false);
         }
         if (RAW.contains(ext)) { Pictures.raw(d, src.readAll()); return d; }
         if (Tiff.isTiff(head) || ext.equals("tif") || ext.equals("tiff")) {
@@ -207,8 +207,13 @@ final class DocLoader {
 
     private static Doc listing(Doc d, Map<String, byte[]> files, String what) {
         d.res = files;
-        d.subtitle = what;
-        d.html = Html.page(Archives.listing(files), "");
+        d.archive = true;
+        d.archiveName = d.title;
+        d.dir = Archives.soleFolder(files);
+        int n = 0;
+        for (String k : files.keySet()) if (!k.startsWith("__MACOSX/") && !k.endsWith(".DS_Store")) n++;
+        d.subtitle = what + " \u00b7 " + n + (n == 1 ? " file" : " files");
+        d.html = Html.page(Archives.listing(files, d.dir, d.title), "");
         return d;
     }
 
@@ -251,11 +256,31 @@ final class DocLoader {
         d.subtitle = p.count + (p.count == 1 ? " page" : " pages");
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < p.count; i++) {
-            sb.append("<img loading=\"lazy\" src=\"/pdf/").append(i).append(".png\" width=\"").append(p.width[i])
+            sb.append("<img class=\"pg\" loading=\"lazy\" src=\"/pdf/").append(i).append(".png\" width=\"").append(p.width[i])
               .append("\" height=\"").append(p.height[i]).append("\" alt=\"Page ").append(i + 1).append("\">")
               .append("<div class=\"pn\">").append(i + 1).append(" / ").append(p.count).append("</div>");
         }
+        // Reports the page in view through the page title, and lets the app jump to a page. No bridge to the app.
+        sb.append("<script>var pages=document.querySelectorAll('img.pg'),last=-1;"
+            + "function upd(){var y=window.scrollY+window.innerHeight*0.35,n=0;"
+            + "for(var i=0;i<pages.length;i++){if(pages[i].offsetTop<=y)n=i;else break;}"
+            + "if(n!=last){last=n;document.title='page:'+n;}}"
+            + "function go(n){var e=pages[n];if(e){window.scrollTo(0,e.offsetTop-6);upd();}}"
+            + "window.addEventListener('scroll',upd,{passive:true});upd();</script>");
         d.html = Html.page(sb.toString(), "pdf");
+        d.scripts = true;
+    }
+
+    /** The page grid (design A2 "Pages"): small pictures of every page; tapping one jumps there. */
+    static String pageGrid(PdfPages p, int current) {
+        StringBuilder sb = new StringBuilder("<div class=\"pagegrid\">");
+        for (int i = 0; i < p.count; i++) {
+            sb.append("<a href=\"/goto/").append(i).append("\"").append(i == current ? " class=\"here\"" : "").append(">")
+              .append("<img loading=\"lazy\" src=\"/thumb/").append(i).append(".png\" width=\"").append(p.width[i])
+              .append("\" height=\"").append(p.height[i]).append("\" alt=\"Page ").append(i + 1).append("\"><span>")
+              .append(i + 1).append("</span></a>");
+        }
+        return Html.page(sb.append("</div>").toString(), "pdf grid");
     }
 
     // ---------- Images ----------
@@ -309,6 +334,7 @@ final class DocLoader {
         }
         d.res = new HashMap<>();
         d.res.put(key, data);
+        d.image = true;
         d.html = Html.page("<img src=\"" + Html.resUrl(key) + "\" alt=\"\">", "img");
     }
 

@@ -152,25 +152,98 @@ final class Archives {
         return path.startsWith("__MACOSX/") || path.endsWith(".DS_Store") || path.endsWith("/Thumbs.db");
     }
 
-    /** A tappable list of the files; tapping one opens it inside anyViewer. */
-    static String listing(Map<String, byte[]> files) {
-        List<String> names = new ArrayList<>();
-        for (String k : files.keySet()) if (!hidden(k)) names.add(k);
-        java.util.Collections.sort(names, String.CASE_INSENSITIVE_ORDER);
-        StringBuilder sb = new StringBuilder("<div class=\"card\"><b>").append(names.size())
-            .append(names.size() == 1 ? " file" : " files").append("</b> <span class=\"muted\">\u00b7 tap one to open it</span></div>")
-            .append("<div class=\"card list\">");
-        int shown = 0;
-        for (String path : names) {
-            if (++shown > 5000) { sb.append("<p class=\"muted\">\u2026and more</p>"); break; }
-            int slash = path.lastIndexOf('/');
-            String dir = slash >= 0 ? path.substring(0, slash + 1) : "";
-            String file = path.substring(slash + 1);
-            sb.append("<a class=\"row\" href=\"").append(Html.openUrl(path)).append("\"><span class=\"name\">");
-            if (!dir.isEmpty()) sb.append("<span class=\"muted\">").append(Html.esc(dir)).append("</span>");
-            sb.append(Html.esc(file)).append("</span><span class=\"muted size\">")
-              .append(Html.size(files.get(path).length)).append("</span></a>");
+    /** The one top folder, when everything in the archive sits inside a single folder (else ""). */
+    static String soleFolder(Map<String, byte[]> files) {
+        String top = null;
+        for (String k : files.keySet()) {
+            if (hidden(k)) continue;
+            int slash = k.indexOf('/');
+            if (slash < 0) return "";
+            String t = k.substring(0, slash + 1);
+            if (top == null) top = t; else if (!top.equals(t)) return "";
         }
-        return sb.append("</div>").toString();
+        return top == null ? "" : top;
     }
+
+    private static final String FOLDER_SVG = "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">"
+        + "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" fill=\"#d4a64a\" stroke=\"#5a3d1a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg>";
+
+    /**
+     * One folder of an archive (design A3): breadcrumb, sub-folders, a photo grid and the other files.
+     * Links: /dir/... changes folder, /open/... opens a file, /act/... shows that file's menu.
+     */
+    static String listing(Map<String, byte[]> files, String dir, String archiveName) {
+        java.util.TreeMap<String, long[]> folders = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        List<String> photos = new ArrayList<>(), others = new ArrayList<>();
+        int total = 0;
+        for (String k : files.keySet()) {
+            if (hidden(k)) continue;
+            total++;
+            if (!k.startsWith(dir)) continue;
+            String rest = k.substring(dir.length());
+            int slash = rest.indexOf('/');
+            if (slash >= 0) {
+                long[] info = folders.computeIfAbsent(rest.substring(0, slash), x -> new long[2]);
+                info[0]++;
+                info[1] += files.get(k).length;
+            } else if (Html.browserImage(k)) photos.add(k);
+            else others.add(k);
+        }
+        java.util.Collections.sort(photos, String.CASE_INSENSITIVE_ORDER);
+        java.util.Collections.sort(others, String.CASE_INSENSITIVE_ORDER);
+
+        StringBuilder sb = new StringBuilder("<nav class=\"crumbs\" aria-label=\"Location\">");
+        sb.append(dir.isEmpty() ? "<b>" + Html.esc(archiveName) + "</b>" : "<a href=\"/dir/\">" + Html.esc(archiveName) + "</a>");
+        String[] parts = dir.isEmpty() ? new String[0] : dir.substring(0, dir.length() - 1).split("/");
+        StringBuilder acc = new StringBuilder();
+        for (int i = 0; i < parts.length; i++) {
+            acc.append(parts[i]).append('/');
+            sb.append("<span class=\"sep\">\u203a</span>");
+            if (i == parts.length - 1) sb.append("<b>").append(Html.esc(parts[i])).append("</b>");
+            else sb.append("<a href=\"").append(dirUrl(acc.toString())).append("\">").append(Html.esc(parts[i])).append("</a>");
+        }
+        sb.append("</nav>");
+
+        if (!folders.isEmpty()) {
+            sb.append("<div class=\"card list\">");
+            for (Map.Entry<String, long[]> f : folders.entrySet()) {
+                sb.append("<a class=\"row folder\" href=\"").append(dirUrl(dir + f.getKey() + "/")).append("\">").append(FOLDER_SVG)
+                  .append("<span class=\"name\"><b>").append(Html.esc(f.getKey())).append("</b><br><span class=\"muted\">")
+                  .append(f.getValue()[0]).append(f.getValue()[0] == 1 ? " file" : " files").append(" \u00b7 ").append(Html.size(f.getValue()[1]))
+                  .append("</span></span><span class=\"chev\">\u203a</span></a>");
+            }
+            sb.append("</div>");
+        }
+        if (!photos.isEmpty()) {
+            sb.append("<h3>Photos <span class=\"muted\">").append(photos.size()).append("</span></h3><div class=\"thumbs\">");
+            int n = 0;
+            for (String p : photos) {
+                if (++n > 600) break;
+                sb.append("<a class=\"tile\" href=\"").append(Html.openUrl(p)).append("\"><img loading=\"lazy\" src=\"")
+                  .append(Html.resUrl(p)).append("\" alt=\"\"><span>").append(Html.esc(p.substring(p.lastIndexOf('/') + 1))).append("</span></a>");
+            }
+            sb.append("</div>");
+        }
+        if (!others.isEmpty()) {
+            sb.append("<h3>Files <span class=\"muted\">").append(others.size()).append("</span></h3><div class=\"card list\">");
+            int n = 0;
+            for (String p : others) {
+                if (++n > 5000) { sb.append("<p class=\"muted\">\u2026and more</p>"); break; }
+                String name = p.substring(p.lastIndexOf('/') + 1);
+                String kind = Kinds.ofExt(Html.ext(name));
+                sb.append("<div class=\"row file\"><a class=\"open\" href=\"").append(Html.openUrl(p)).append("\">")
+                  .append("<span class=\"seal\" style=\"background:#").append(String.format("%06X", Kinds.color(kind) & 0xFFFFFF)).append("\">")
+                  .append(Html.esc(kind)).append("</span><span class=\"name\">").append(Html.esc(name)).append("<br><span class=\"muted\">")
+                  .append(Html.size(files.get(p).length)).append("</span></span></a><a class=\"menu\" href=\"").append(actUrl(p))
+                  .append("\" aria-label=\"Share or save ").append(Html.esc(name)).append("\">\u22ee</a></div>");
+            }
+            sb.append("</div>");
+        }
+        if (folders.isEmpty() && photos.isEmpty() && others.isEmpty()) sb.append("<div class=\"card\">This folder is empty.</div>");
+        if (dir.isEmpty()) sb.append("<p class=\"muted center\">").append(total).append(total == 1 ? " file" : " files").append(" in this archive</p>");
+        return sb.toString();
+    }
+
+    static String dirUrl(String dir) { return "/dir/" + android.net.Uri.encode(dir, "/"); }
+    static String actUrl(String key) { return "/act/" + android.net.Uri.encode(key, "/"); }
 }

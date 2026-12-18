@@ -31,6 +31,20 @@ shot() {
   sleep 0.5
   adb exec-out screencap -p > "$OUT/$1.png"
 }
+ui_dump() { adb shell uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1; adb shell cat /data/local/tmp/ui.xml > /tmp/ui.xml; }
+tap_label() {
+  ui_dump
+  local P
+  if P=$(python3 scripts/tap.py /tmp/ui.xml "$1"); then adb shell input tap $P; else echo "NOT FOUND: $1" >> $OUT/device.txt; fi
+}
+hold_label() {
+  ui_dump
+  local P
+  if P=$(python3 scripts/tap.py /tmp/ui.xml "$1"); then
+    read hx hy <<< "$P"
+    adb shell input swipe $hx $hy $hx $hy 900
+  else echo "NOT FOUND (hold): $1" >> $OUT/device.txt; fi
+}
 open_uri() {
   adb shell am force-stop $PKG
   adb shell am start -W -a android.intent.action.VIEW -d "$1" -n $PKG/.MainActivity
@@ -98,6 +112,77 @@ shot multi.pdf-scrolled 4
 open_uri "content://$PKG.testfiles/pipe/multi.pdf"
 shot multi.pdf-stream
 
+
+# ================= New design: recents, PDF tools, archives, photos, find, errors, loading =================
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/.MainActivity
+shot 10-home-recents 4
+adb shell input swipe 540 1800 540 700 300
+shot 11-home-recents-scrolled 2
+adb shell input swipe 540 700 540 2000 300
+sleep 1
+hold_label "multi.pdf"
+shot 12-recent-menu 2
+tap_label "Pin to home"
+shot 13-home-pinned 3
+tap_label "multi.pdf"
+shot 14-pdf-tools 6
+tap_label "Go to"
+sleep 2
+adb shell input text 3
+tap_label "Go"
+shot 15-pdf-page3 4
+tap_label "Pages"
+shot 16-pdf-grid 5
+adb shell input keyevent KEYCODE_BACK
+shot 17-pdf-back-from-grid 4
+tap_label "Details"
+shot 18-pdf-details 3
+adb shell input keyevent KEYCODE_BACK
+sleep 1
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+tap_label "multi.pdf"
+shot 19-pdf-resumed 5
+
+open_uri "content://$PKG.testfiles/photos.zip"
+shot 20-zip-root 6
+adb shell input tap 540 438
+shot 21-zip-day1 5
+adb shell input tap 194 614
+shot 22-photo-1 5
+tap_label "Next picture"
+shot 23-photo-2 4
+adb shell input tap 540 1200
+shot 24-photo-immersive 3
+adb shell input tap 540 1200
+shot 25-photo-controls-back 3
+adb shell input keyevent KEYCODE_BACK
+shot 26-zip-back-to-day1 5
+adb shell input keyevent KEYCODE_BACK
+shot 27-zip-back-to-root 4
+adb shell input tap 984 921
+shot 28-zip-file-menu 3
+adb shell input keyevent KEYCODE_BACK
+
+open_uri "content://$PKG.testfiles/sample.docx"
+sleep 6
+tap_label "Find"
+sleep 1
+adb shell input text "bold"
+shot 30-find-docx 3
+
+open_uri "content://$PKG.testfiles/locked.pdf"
+shot 31-locked-pdf 6
+
+adb shell am force-stop $PKG
+adb shell am start -a android.intent.action.VIEW -d "content://$PKG.testfiles/pipe/space.nef" -n $PKG/.MainActivity
+sleep 1.2
+adb exec-out screencap -p > "$OUT/32-loading-a.png"
+sleep 0.7
+adb exec-out screencap -p > "$OUT/32-loading-b.png"
+shot 33-loaded-nef 8
+
 # A few files again in dark mode, to check the night colours.
 adb shell cmd uimode night yes
 for n in sample.xlsx readme.md meeting.eml inner.zip book.epub song.mp3 multi.pdf events.ics; do
@@ -117,7 +202,7 @@ adb shell am start -W -n $PKG/.MainActivity
 sleep 3
 adb shell uiautomator dump /data/local/tmp/ui.xml > /dev/null
 adb shell cat /data/local/tmp/ui.xml > $OUT/home-ui.xml
-B=$(grep -o 'text="Open file"[^>]*' $OUT/home-ui.xml | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/')
+B=$(grep -o 'text="Open a file"[^>]*' $OUT/home-ui.xml | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/')
 echo "Open file button bounds: $B" >> $OUT/device.txt
 if [ -n "$B" ]; then
   read x1 y1 x2 y2 <<< "$B"

@@ -30,6 +30,9 @@ final class Source {
     final long size;     // -1 if unknown
     final Uri uri;       // set for files from other apps
     final byte[] data;   // set for files inside other files
+    /** Bytes read so far, for the loading screen's progress bar. */
+    volatile long readSoFar;
+    volatile boolean cancelled;
 
     private Source(Context ctx, String name, String mime, long size, Uri uri, byte[] data) {
         this.ctx = ctx.getApplicationContext();
@@ -99,6 +102,8 @@ final class Source {
             int n;
             while ((n = in.read(buf)) > 0) {
                 total += n;
+                readSoFar = total;
+                if (cancelled) throw new IOException("Cancelled.");
                 if (total > MAX_BYTES) throw new IOException("This file is too large to preview (limit 250 MB).");
                 out.write(buf, 0, n);
             }
@@ -111,8 +116,14 @@ final class Source {
         File tmp = new File(ctx.getCacheDir(), prefix + System.nanoTime() + (ext().isEmpty() ? "" : "." + ext()));
         try (InputStream in = open(); OutputStream out = new FileOutputStream(tmp)) {
             byte[] buf = new byte[65536];
+            long total = 0;
             int n;
-            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+                total += n;
+                readSoFar = total;
+                if (cancelled) throw new IOException("Cancelled.");
+            }
         }
         return tmp;
     }

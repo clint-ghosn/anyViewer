@@ -1,92 +1,178 @@
 package com.anyviewer.app;
 
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.app.ActionBar;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ComponentName;
 import android.content.Intent;
+import android.content.pm.ProviderInfo;
 import android.content.res.ColorStateList;
-import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.media.MediaMetadataRetriever;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.ParcelFileDescriptor;
+import android.print.PageRange;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintDocumentInfo;
+import android.print.PrintManager;
+import android.provider.Settings;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextWatcher;
+import android.text.style.StyleSpan;
 import android.util.Log;
+import android.view.GestureDetector;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.Button;
+import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * The only screen. Every file type is turned into a small HTML page and shown in a
- * WebView, which gives smooth scrolling and pinch-zoom for free. Images, PDF pages and
- * embedded pictures are served to the WebView from memory through a fake local address
- * (https://anyviewer.local/...). Nothing ever goes to the network.
+ * The only screen. Home (recent and pinned files) or a file. Every file is turned into a small HTML
+ * page shown in a WebView, which gives smooth scrolling and pinch-zoom for free; audio and video use
+ * Android's player. Pictures and PDF pages are served to the WebView from memory through a fake local
+ * address (https://anyviewer.local/...). Nothing ever goes to the network.
  */
-public class MainActivity extends Activity {
+public class MainActivity extends Activity implements Home.Callbacks {
 
     static final String TAG = "anyViewer";
     static final String HOST = "anyviewer.local";
     static final String BASE = "https://" + HOST + "/";
-    private static final int REQ_OPEN = 1;
-    private static final int MENU_OPEN = 1;
+    private static final int REQ_OPEN = 1, REQ_SAVE = 2;
+    private static final int M_FIND = 1, M_SHARE = 2, M_MORE = 3;
 
     private WebView web;
-    private View home;
-    private boolean openedFromOtherApp;
-    /** The file on screen, and the files to return to with Back (e.g. the ZIP a file was opened from). */
-    private Source current;
-    private final java.util.ArrayDeque<Source> history = new java.util.ArrayDeque<>();
-    private ProgressBar progress;
+    private Home home;
     private Player player;
+    private View loading;
+    private ProgressBar loadingBar;
+    private TextView loadingTitle, loadingStatus;
+    private ObjectAnimator haloSpin;
+    private LinearLayout pdfBar, findBar, imagePill;
+    private TextView pagePill, findCount;
+    private EditText findInput;
+    private View pillPrev, pillNext;
+
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private Recents recents;
     private volatile Doc doc;
     private volatile String pageHtml = "";
-    private int pageNo;
-    private int loadToken;
-    private int renderWidth;
+    private int pageNo, loadToken, renderWidth;
+    private boolean openedFromOtherApp, homeShowing, gridShowing, resultsShowing, chromeHidden;
+
+    /** Where Back goes: the archive or email a file was opened from, and which folder/page it was on. */
+    private static final class Item {
+        final Source src; final String dir; final int page;
+        Item(Source src, String dir, int page) { this.src = src; this.dir = dir; this.page = page; }
+    }
+    private final ArrayDeque<Item> history = new ArrayDeque<>();
+    private Source current;
+    private Recents.Entry entry;          // the recent-list entry of the file on screen, if any
+    private int currentPage, pendingPage = -1;
+    private String pendingDir;
+    /** Pictures next to the one on screen inside the same archive folder, for previous/next. */
+    private List<String> siblings;
+    private Map<String, byte[]> siblingFiles;
+    private int siblingIndex;
+    private byte[] pendingSave;
+
+    // ---------- Setup ----------
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         clearOldCache();
-
+        recents = new Recents(this);
         int screen = getResources().getDisplayMetrics().widthPixels;
         renderWidth = Math.max(1080, Math.min(2200, (int) (screen * 1.6f)));
 
         FrameLayout root = new FrameLayout(this);
+        LinearLayout column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        root.addView(column, match());
+
+        findBar = buildFindBar();
+        column.addView(findBar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(60)));
+
+        FrameLayout stage = new FrameLayout(this);
+        column.addView(stage, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         web = new WebView(this);
-        root.addView(web, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        home = buildHome();
-        root.addView(home, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        stage.addView(web, match());
+        home = new Home(this, recents, this);
+        stage.addView(home.view, match());
         player = new Player(this);
-        root.addView(player.view, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        progress = new ProgressBar(this);
-        progress.setIndeterminateTintList(ColorStateList.valueOf(0xFFB8862F));
-        progress.setVisibility(ProgressBar.GONE);
-        root.addView(progress, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        stage.addView(player.view, match());
+
+        pagePill = new TextView(this);
+        pagePill.setTextColor(0xFFF3E6C8);
+        pagePill.setTextSize(14);
+        pagePill.setPadding(dp(12), dp(6), dp(12), dp(6));
+        pagePill.setBackground(pill(0xE01E140A));
+        pagePill.setVisibility(View.GONE);
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.END);
+        plp.setMargins(0, dp(12), dp(12), 0);
+        stage.addView(pagePill, plp);
+
+        imagePill = buildImagePill();
+        FrameLayout.LayoutParams ilp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        ilp.bottomMargin = dp(28);
+        stage.addView(imagePill, ilp);
+
+        pdfBar = buildPdfBar();
+        column.addView(pdfBar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(66)));
+
+        loading = buildLoading();
+        root.addView(loading, match());
         setContentView(root);
+
+        ActionBar bar = getActionBar();
+        if (bar != null) bar.setHomeAsUpIndicator(R.drawable.ic_back);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(false);
@@ -100,193 +186,56 @@ public class MainActivity extends Activity {
         s.setCacheMode(WebSettings.LOAD_NO_CACHE);
         s.setDomStorageEnabled(true);           // for HTML files that use localStorage
         web.setWebViewClient(new LocalClient());
-        web.setWebChromeClient(new WebChromeClient());  // lets HTML files show alert()/confirm()
+        web.setWebChromeClient(new WebChromeClient() {   // also lets HTML files show alert()/confirm()
+            @Override public void onReceivedTitle(WebView view, String title) {
+                if (title != null && title.startsWith("page:")) {
+                    try { onPage(Integer.parseInt(title.substring(5))); } catch (NumberFormatException ignored) { }
+                }
+            }
+        });
+        web.setFindListener((active, count, done) -> {
+            if (!done) return;
+            findCount.setText(count == 0 ? "No matches" : (active + 1) + " of " + count);
+        });
+        GestureDetector taps = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+            @Override public boolean onSingleTapConfirmed(MotionEvent e) {
+                Doc d = doc;
+                if (d != null && d.image && !homeShowing) setChromeHidden(!chromeHidden);
+                return false;
+            }
+        });
+        web.setOnTouchListener((v, e) -> { taps.onTouchEvent(e); return false; });
 
         Uri uri = uriFrom(getIntent());
         openedFromOtherApp = uri != null;
         if (uri != null) open(uri); else showHome();
     }
 
-    // ---------- Home screen ----------
-
-    private static final String[][] FORMATS = {
-        {"Documents", "PDF \u00b7 Word (.docx) \u00b7 OpenDocument (.odt)"},
-        {"Spreadsheets", "Excel (.xlsx) \u00b7 OpenDocument (.ods) \u00b7 CSV \u00b7 TSV"},
-        {"Presentations", "PowerPoint (.pptx) \u00b7 OpenDocument (.odp)"},
-        {"E-books & email", "EPUB \u00b7 Email (.eml) with attachments \u00b7 RTF \u00b7 Markdown"},
-        {"Images", "JPG \u00b7 PNG \u00b7 GIF \u00b7 WebP \u00b7 HEIC \u00b7 AVIF \u00b7 TIFF \u00b7 BMP \u00b7 SVG \u00b7 ICO"},
-        {"Design & photo", "Photoshop (.psd .psb) \u00b7 Illustrator (.ai) \u00b7 EPS preview \u00b7 Camera RAW (CR2, CR3, NEF, ARW, ORF, RW2, RAF, DNG\u2026) \u00b7 Krita \u00b7 OpenRaster \u00b7 Sketch \u00b7 Procreate"},
-        {"Apple files", "Pages \u00b7 Numbers \u00b7 Keynote (stored preview)"},
-        {"Video", "MP4 \u00b7 WebM \u00b7 MKV \u00b7 MOV \u00b7 3GP \u00b7 TS"},
-        {"Audio", "MP3 \u00b7 M4A \u00b7 AAC \u00b7 FLAC \u00b7 OGG \u00b7 Opus \u00b7 WAV \u00b7 MIDI \u00b7 AMR"},
-        {"Web pages", "HTML, including buttons and scripts"},
-        {"Text & code", "TXT \u00b7 JSON \u00b7 XML \u00b7 logs \u00b7 source code \u00b7 Jupyter notebooks"},
-        {"Archives", "ZIP \u00b7 TAR \u00b7 GZ \u00b7 TGZ (tap a file inside to open it)"},
-        {"And more", "Contacts (.vcf) \u00b7 Calendar (.ics) \u00b7 Fonts (TTF, OTF, WOFF) \u00b7 SQLite databases \u00b7 Android apps (.apk info) \u00b7 Certificates \u00b7 anything else as hex"},
-    };
-
-    private int dp(float v) {
-        return Math.round(v * getResources().getDisplayMetrics().density);
+    private FrameLayout.LayoutParams match() {
+        return new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
     }
 
-    private boolean isDark() {
-        return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES;
+    private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+    private GradientDrawable pill(int color) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(dp(30));
+        g.setStroke(dp(1), 0xB3B8862F);
+        return g;
     }
 
-    private View buildHome() {
-        boolean dark = isDark();
-        int ink = dark ? 0xFFEBDDC2 : 0xFF2B1B0E;
-        int muted = dark ? 0xFFB09A76 : 0xFF6E5638;
-        int brass = 0xFFB8862F;
-        int border = dark ? 0x55D2AA64 : 0x598B6A3E;
-        int cardBg = dark ? 0xCC221A12 : 0xD9FFFAEE;
-        Typeface serif = Typeface.create("serif", Typeface.NORMAL);
-        Typeface serifBold = Typeface.create("serif", Typeface.BOLD);
-        Typeface serifItalic = Typeface.create("serif", Typeface.ITALIC);
-
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);     // the window's parchment shows through
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(20), dp(18), dp(20), dp(28));
-        scroll.addView(col);
-
-        android.widget.ImageView emblem = new android.widget.ImageView(this);
-        emblem.setImageResource(R.drawable.emblem);
-        emblem.setContentDescription("anyViewer");
-        LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(dp(190), dp(190));
-        elp.gravity = Gravity.CENTER_HORIZONTAL;
-        col.addView(emblem, elp);
-
-        TextView title = new TextView(this);
-        title.setText(R.string.app_name);
-        title.setTextSize(36);
-        title.setTypeface(serifBold);
-        title.setTextColor(ink);
-        title.setGravity(Gravity.CENTER);
-        title.setShadowLayer(dp(1), 0, dp(1), dark ? 0x66000000 : 0x33FFFFFF);
-        col.addView(title);
-
-        TextView tag = new TextView(this);
-        tag.setText("Behold almost any file.\nNo ads, no tracking, no internet access.");
-        tag.setTextSize(15);
-        tag.setTypeface(serifItalic);
-        tag.setTextColor(muted);
-        tag.setGravity(Gravity.CENTER);
-        tag.setLineSpacing(0, 1.15f);
-        tag.setPadding(0, dp(4), 0, dp(8));
-        col.addView(tag);
-
-        col.addView(ornament(brass));
-
-        Button open = new Button(this);
-        open.setText("Open a file");
-        open.setAllCaps(false);
-        open.setTextSize(19);
-        open.setTypeface(serifBold);
-        open.setTextColor(0xFF2B1B0E);
-        open.setStateListAnimator(null);
-        android.graphics.drawable.GradientDrawable btn = new android.graphics.drawable.GradientDrawable(
-                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0xFFF0D58E, 0xFFD4A64A, 0xFFB8862F});
-        btn.setCornerRadius(dp(12));
-        btn.setStroke(dp(2), 0xFF5A3D1A);
-        open.setBackground(new android.graphics.drawable.RippleDrawable(
-                ColorStateList.valueOf(0x553B2A1A), btn, null));
-        open.setElevation(dp(3));
-        open.setOnClickListener(v -> pickFile());
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(58));
-        blp.topMargin = dp(10);
-        col.addView(open, blp);
-
-        TextView hint = new TextView(this);
-        hint.setText("Or choose anyViewer from \u201cOpen with\u201d in any app.");
-        hint.setTextSize(13);
-        hint.setTypeface(serifItalic);
-        hint.setTextColor(muted);
-        hint.setGravity(Gravity.CENTER);
-        hint.setPadding(0, dp(10), 0, dp(22));
-        col.addView(hint);
-
-        TextView supported = new TextView(this);
-        supported.setText("\u2731  WHAT IT CAN SHOW  \u2731");
-        supported.setTextSize(12);
-        supported.setLetterSpacing(0.14f);
-        supported.setTypeface(serifBold);
-        supported.setTextColor(brass);
-        supported.setGravity(Gravity.CENTER);
-        supported.setPadding(0, 0, 0, dp(10));
-        col.addView(supported);
-
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(16), dp(6), dp(16), dp(10));
-        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-        bg.setColor(cardBg);
-        bg.setCornerRadius(dp(10));
-        bg.setStroke(dp(1), border);
-        card.setBackground(bg);
-        for (int i = 0; i < FORMATS.length; i++) {
-            String[] f = FORMATS[i];
-            TextView name = new TextView(this);
-            android.text.SpannableString label = new android.text.SpannableString("\u2731 " + f[0]);
-            label.setSpan(new android.text.style.ForegroundColorSpan(brass), 0, 1, 0);
-            name.setText(label);
-            name.setTextSize(16);
-            name.setTypeface(serifBold);
-            name.setTextColor(ink);
-            name.setPadding(0, dp(10), 0, 0);
-            card.addView(name);
-            TextView list = new TextView(this);
-            list.setText(f[1]);
-            list.setTextSize(14);
-            list.setTypeface(serif);
-            list.setTextColor(muted);
-            list.setLineSpacing(0, 1.1f);
-            list.setPadding(dp(18), dp(2), 0, dp(10));
-            card.addView(list);
-            if (i < FORMATS.length - 1) {
-                View rule = new View(this);
-                rule.setBackgroundColor(border);
-                card.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
-            }
-        }
-        col.addView(card);
-
-        TextView notYet = new TextView(this);
-        notYet.setText("Not yet: old Office files (.doc, .xls, .ppt), 7z and RAR archives, password-protected PDFs and ZIPs, DRM-protected e-books.");
-        notYet.setTextSize(13);
-        notYet.setTypeface(serifItalic);
-        notYet.setTextColor(muted);
-        notYet.setGravity(Gravity.CENTER);
-        notYet.setPadding(dp(8), dp(16), dp(8), dp(4));
-        col.addView(notYet);
-        col.addView(ornament(brass));
-        return scroll;
+    private ImageButton iconButton(int icon, String label, View.OnClickListener click) {
+        ImageButton b = new ImageButton(this);
+        b.setImageResource(icon);
+        b.setContentDescription(label);
+        b.setBackground(new android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(0x40E9C46A), null, null));
+        b.setOnClickListener(click);
+        b.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
+        return b;
     }
 
-    /** A small engraved divider: a line, the asterisk, a line. */
-    private View ornament(int color) {
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER);
-        row.setPadding(0, dp(6), 0, dp(6));
-        for (int k = 0; k < 3; k++) {
-            if (k == 1) {
-                android.widget.ImageView star = new android.widget.ImageView(this);
-                star.setImageResource(R.drawable.asterisk);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(18), dp(18));
-                lp.leftMargin = dp(10);
-                lp.rightMargin = dp(10);
-                row.addView(star, lp);
-            } else {
-                View line = new View(this);
-                line.setBackgroundColor(color & 0x99FFFFFF);
-                row.addView(line, new LinearLayout.LayoutParams(dp(70), dp(1)));
-            }
-        }
-        return row;
-    }
+    // ---------- Opening files ----------
 
     @Override
     protected void onNewIntent(Intent intent) {
@@ -302,26 +251,12 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        // The home screen has its own big button.
-        if (home == null || home.getVisibility() != View.VISIBLE)
-            menu.add(0, MENU_OPEN, 0, "Open").setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == MENU_OPEN) {
-            pickFile();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
-    }
-
-    private void pickFile() {
+    public void pick(String[] mimeTypes) {
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("*/*");
+        if (mimeTypes != null) i.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
         try {
             startActivityForResult(i, REQ_OPEN);
         } catch (ActivityNotFoundException e) {
@@ -332,39 +267,34 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQ_OPEN && resultCode == RESULT_OK && data != null && data.getData() != null) {
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
+        if (requestCode == REQ_OPEN) {
             open(data.getData());
+        } else if (requestCode == REQ_SAVE && pendingSave != null) {
+            byte[] bytes = pendingSave;
+            pendingSave = null;
+            Uri target = data.getData();
+            worker.execute(() -> {
+                try (OutputStream out = getContentResolver().openOutputStream(target)) {
+                    if (out == null) throw new java.io.IOException();
+                    out.write(bytes);
+                    ui.post(() -> Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show());
+                } catch (Exception e) {
+                    ui.post(() -> Toast.makeText(this, "Couldn't save the file", Toast.LENGTH_LONG).show());
+                }
+            });
         }
     }
 
-    private void showHome() {
-        loadToken++;                       // ignore any file still loading
-        Doc d = doc;
-        doc = null;
-        if (d != null) d.close();
-        player.stop();
-        history.clear();
-        current = null;
-        setTitle(getString(R.string.app_name), null);
-        progress.setVisibility(View.GONE);
-        web.setVisibility(View.GONE);
-        home.setVisibility(View.VISIBLE);
-        invalidateOptionsMenu();
-    }
-
     @Override
-    @SuppressWarnings("deprecation")
-    public void onBackPressed() {
-        // Back from a file inside a ZIP/email returns to that ZIP/email first.
-        if (home.getVisibility() != View.VISIBLE && !history.isEmpty()) { load(history.pop(), null); return; }
-        // Back from a file goes to the home screen, unless another app sent the file.
-        if (home.getVisibility() != View.VISIBLE && !openedFromOtherApp) showHome();
-        else super.onBackPressed();
+    public void openRecent(Recents.Entry e) {
+        open(Uri.parse(e.uri));
     }
 
     private void open(final Uri uri) {
         history.clear();
-        load(null, uri);
+        siblings = null;
+        load(null, uri, null);
     }
 
     /** Opens a file kept in the current document's memory and remembers where we came from. */
@@ -372,62 +302,175 @@ public class MainActivity extends Activity {
         Doc d = doc;
         byte[] bytes = d == null ? null : d.res.get(key);
         if (bytes == null) return;
-        if (current != null) history.push(current);
-        load(Source.fromBytes(this, key, bytes), null);
+        if (current != null) history.push(new Item(current, d.dir, currentPage));
+        siblings = null;
+        if (d.archive && Html.browserImage(key)) {
+            String folder = key.substring(0, key.lastIndexOf('/') + 1);
+            siblings = new ArrayList<>();
+            for (String k : d.res.keySet())
+                if (k.startsWith(folder) && k.indexOf('/', folder.length()) < 0 && Html.browserImage(k) && !k.startsWith("__MACOSX/")) siblings.add(k);
+            java.util.Collections.sort(siblings, String.CASE_INSENSITIVE_ORDER);
+            siblingFiles = d.res;
+            siblingIndex = siblings.indexOf(key);
+        }
+        load(Source.fromBytes(this, key, bytes), null, null);
     }
 
-    /** Loads either an in-memory Source or a file another app gave us (looked up on the worker thread). */
-    private void load(final Source given, final Uri uri) {
+    private void stepSibling(int delta) {
+        if (siblings == null) return;
+        int i = siblingIndex + delta;
+        if (i < 0 || i >= siblings.size()) return;
+        siblingIndex = i;
+        String key = siblings.get(i);
+        load(Source.fromBytes(this, key, siblingFiles.get(key)), null, null);
+    }
+
+    /** Loads an in-memory Source or a file another app gave us (looked up on the worker thread). */
+    private void load(final Source given, final Uri uri, final String dir) {
         final int token = ++loadToken;
-        home.setVisibility(View.GONE);
+        homeShowing = false;
+        home.view.setVisibility(View.GONE);
         player.stop();
+        setChromeHidden(false);
+        hideFind();
+        gridShowing = resultsShowing = false;
+        pdfBar.setVisibility(View.GONE);
+        pagePill.setVisibility(View.GONE);
+        imagePill.setVisibility(View.GONE);
         web.setVisibility(View.VISIBLE);
-        invalidateOptionsMenu();
         web.getSettings().setJavaScriptEnabled(false);
         show(Html.page("", ""));            // clear the previous file while loading
-        progress.setVisibility(ProgressBar.VISIBLE);
+        pendingDir = dir;
+        final Source[] holder = {given};
+        loadingHolder = holder;
+        ui.postDelayed(() -> { if (token == loadToken) showLoading(given == null ? null : given.name); }, 350);
+
         worker.execute(() -> {
             Doc d;
             Source src = given;
             try {
-                if (src == null) src = Source.fromUri(this, uri);
+                if (src == null) { src = Source.fromUri(this, uri); holder[0] = src; }
                 d = DocLoader.load(src, renderWidth);
             } catch (Throwable t) {
                 Log.w(TAG, "Couldn't open " + (src != null ? src.name : uri), t);
-                d = Doc.message("Couldn't open file", Html.esc(friendly(t)));
+                d = problemFor(t, src);
             }
+            if (d.title == null || d.problem) d.title = src != null ? src.name : "anyViewer";
             final Doc ready = d;
             final Source opened = src;
-            runOnUiThread(() -> {
+            ui.post(() -> {
                 if (token != loadToken || isDestroyed()) {
                     ready.close();
                     return;
                 }
-                current = opened;
-                Doc old = doc;
-                doc = ready;
-                if (old != null) old.close();
-                progress.setVisibility(ProgressBar.GONE);
-                setTitle(ready.title, ready.subtitle);
-                if (ready.media != null) {
-                    web.setVisibility(View.GONE);
-                    player.play(ready.media, ready.audio, ready.title);
-                } else {
-                    // Scripts run only in HTML files the user opened; everything else stays script-free.
-                    web.getSettings().setJavaScriptEnabled(ready.scripts);
-                    show(ready.html);
-                }
+                hideLoading();
+                showDoc(opened, ready);
             });
         });
     }
 
-    private static String friendly(Throwable t) {
-        if (t instanceof OutOfMemoryError) return "This file is too big to show on this device.";
-        String m = t.getMessage();
-        return m != null && !m.isEmpty() ? m : t.getClass().getSimpleName();
+    private Doc problemFor(Throwable t, Source src) {
+        String m = t.getMessage() == null ? "" : t.getMessage();
+        String low = m.toLowerCase(java.util.Locale.ROOT);
+        if (t instanceof OutOfMemoryError || low.contains("too large"))
+            return Doc.problem("This file is too big to preview", Html.esc(m.isEmpty() ? "It doesn't fit in this phone's memory." : m), false);
+        if (low.contains("password") || low.contains("drm") || low.contains("copy-protected"))
+            return Doc.problem("This file is locked", Html.esc(m), true);
+        if (t instanceof SecurityException || (src == null && (t instanceof java.io.FileNotFoundException || low.contains("permission"))))
+            return Doc.problem("anyViewer can't reach this file any more",
+                "It came from another app, which only allowed access while it was open. Open it again from that app, or choose it with Open a file.", false);
+        if (low.contains("damaged"))
+            return Doc.problem("This file looks damaged", Html.esc(m), false);
+        if (low.contains("can't") || low.contains("not supported") || low.contains("isn't supported") || low.contains("doesn't know"))
+            return Doc.problem("anyViewer can't show this yet", Html.esc(m), false);
+        if (low.equals("cancelled."))
+            return Doc.problem("Opening was cancelled", "Nothing was changed.", false);
+        return Doc.problem("This file couldn't be opened", Html.esc(m.isEmpty() ? t.getClass().getSimpleName() : m), false);
     }
 
-    /** The page itself is served by LocalClient, the same way as its pictures. */
+    private void showDoc(Source src, Doc ready) {
+        Doc old = doc;
+        doc = ready;
+        if (old != null) old.close();
+        current = src;
+        ready.findable = !ready.problem && ready.pdf == null && !ready.image && ready.media == null && !ready.archive;
+        entry = null;
+        String ext = src != null ? src.ext() : "";
+        if (src != null && src.uri != null && !ready.problem) {
+            entry = recents.opened(src, Kinds.of(ready, ext));
+            if (ready.pdf != null) { entry.pages = ready.pdf.count; recents.setPage(entry.uri, Math.max(0, entry.page), entry.pages); }
+            makeThumbnail(src, ready, entry.uri);
+        }
+        String subtitle = ready.subtitle;
+        if (siblings != null && ready.image) subtitle = (siblingIndex + 1) + " of " + siblings.size() + " in this folder";
+        setTitle(ready.title, subtitle);
+        invalidateOptionsMenu();
+
+        if (ready.media != null) {
+            web.setVisibility(View.GONE);
+            if (entry != null && entry.position > 0) player.startAt = (int) entry.position;
+            player.play(ready.media, ready.audio, ready.title);
+            return;
+        }
+        web.getSettings().setJavaScriptEnabled(ready.scripts);
+        if (ready.archive && pendingDir != null) ready.dir = pendingDir;
+        if (ready.archive) {
+            show(Html.page(Archives.listing(ready.res, ready.dir, ready.archiveName), ""));
+        } else {
+            show(ready.html);
+        }
+        if (ready.pdf != null) {
+            pdfBar.setVisibility(View.VISIBLE);
+            currentPage = 0;
+            int resume = entry != null ? entry.page : -1;
+            Item back = history.peek();
+            pendingPage = resume > 0 ? resume : -1;
+            if (back == null && resume > 0) Toast.makeText(this, "Back on page " + (resume + 1), Toast.LENGTH_SHORT).show();
+            updatePill();
+        }
+        if (ready.image) {
+            boolean nav = siblings != null && siblings.size() > 1;
+            pillPrev.setVisibility(nav ? View.VISIBLE : View.GONE);
+            pillNext.setVisibility(nav ? View.VISIBLE : View.GONE);
+            pillPrev.setAlpha(nav && siblingIndex > 0 ? 1f : 0.35f);
+            pillNext.setAlpha(nav && siblingIndex < siblings.size() - 1 ? 1f : 0.35f);
+            imagePill.setVisibility(View.VISIBLE);
+        }
+    }
+
+    /** Saves a small picture of the file for the recent list (PDF first page, photo, video frame). */
+    private void makeThumbnail(Source src, Doc d, String key) {
+        worker.execute(() -> {
+            Bitmap bmp = null;
+            try {
+                if (d.pdf != null) bmp = d.pdf.thumbnail(0, 200);
+                else if (d.image && !d.res.isEmpty()) {
+                    byte[] b = d.res.values().iterator().next();
+                    BitmapFactory.Options o = new BitmapFactory.Options();
+                    o.inJustDecodeBounds = true;
+                    BitmapFactory.decodeByteArray(b, 0, b.length, o);
+                    int sample = 1;
+                    while (o.outWidth / sample > 400) sample *= 2;
+                    BitmapFactory.Options o2 = new BitmapFactory.Options();
+                    o2.inSampleSize = sample;
+                    bmp = BitmapFactory.decodeByteArray(b, 0, b.length, o2);
+                } else if (d.media != null && !d.audio) {
+                    MediaMetadataRetriever r = new MediaMetadataRetriever();
+                    try {
+                        r.setDataSource(this, d.media);
+                        Bitmap frame = r.getFrameAtTime(1_000_000);
+                        if (frame != null) bmp = Bitmap.createScaledBitmap(frame, 240, Math.max(1, 240 * frame.getHeight() / Math.max(1, frame.getWidth())), true);
+                    } finally {
+                        try { r.release(); } catch (Exception ignored) { }
+                    }
+                }
+            } catch (Throwable t) {
+                Log.w(TAG, "No thumbnail for " + src.name, t);
+            }
+            if (bmp != null) recents.saveThumb(key, bmp);
+        });
+    }
+
     private void show(String html) {
         pageHtml = html;
         web.loadUrl(BASE + "page/" + (++pageNo) + ".html");
@@ -438,14 +481,691 @@ public class MainActivity extends Activity {
         if (bar != null) {
             bar.setTitle(title);
             bar.setSubtitle(subtitle);
+            bar.setDisplayHomeAsUpEnabled(!homeShowing);
         }
     }
+
+    // ---------- Home ----------
+
+    private void showHome() {
+        loadToken++;                       // ignore any file still loading
+        hideLoading();
+        Doc d = doc;
+        doc = null;
+        if (d != null) d.close();
+        player.stop();
+        history.clear();
+        current = null;
+        entry = null;
+        siblings = null;
+        homeShowing = true;
+        setChromeHidden(false);
+        hideFind();
+        pdfBar.setVisibility(View.GONE);
+        pagePill.setVisibility(View.GONE);
+        imagePill.setVisibility(View.GONE);
+        web.setVisibility(View.GONE);
+        home.refresh();
+        home.view.setVisibility(View.VISIBLE);
+        setTitle(getString(R.string.app_name), null);
+        invalidateOptionsMenu();
+    }
+
+    private static final String[][] FORMATS = {
+        {"Documents", "PDF \u00b7 Word (.docx) \u00b7 OpenDocument (.odt) \u00b7 RTF \u00b7 Markdown"},
+        {"Spreadsheets", "Excel (.xlsx) \u00b7 OpenDocument (.ods) \u00b7 CSV \u00b7 TSV \u00b7 SQLite databases"},
+        {"Presentations", "PowerPoint (.pptx) \u00b7 OpenDocument (.odp)"},
+        {"E-books & email", "EPUB \u00b7 Email (.eml) with attachments"},
+        {"Images", "JPG \u00b7 PNG \u00b7 GIF \u00b7 WebP \u00b7 HEIC \u00b7 AVIF \u00b7 TIFF \u00b7 BMP \u00b7 SVG \u00b7 ICO"},
+        {"Design & photo", "Photoshop (.psd .psb) \u00b7 Illustrator (.ai) \u00b7 EPS preview \u00b7 Camera RAW \u00b7 Krita \u00b7 OpenRaster \u00b7 Sketch \u00b7 Procreate \u00b7 Pages, Numbers, Keynote previews"},
+        {"Video & audio", "MP4 \u00b7 WebM \u00b7 MKV \u00b7 MOV \u00b7 MP3 \u00b7 M4A \u00b7 FLAC \u00b7 OGG \u00b7 Opus \u00b7 WAV \u00b7 MIDI"},
+        {"Web & code", "HTML (with scripts) \u00b7 TXT \u00b7 JSON \u00b7 XML \u00b7 source code \u00b7 Jupyter notebooks"},
+        {"Archives", "ZIP \u00b7 TAR \u00b7 GZ \u00b7 TGZ, with folders; open any file inside"},
+        {"And more", "Contacts (.vcf) \u00b7 Calendar (.ics) \u00b7 Fonts \u00b7 Android apps (.apk) \u00b7 Certificates \u00b7 anything else as hex"},
+    };
+
+    @Override
+    public void showFormats() {
+        SpannableStringBuilder sb = new SpannableStringBuilder();
+        for (String[] f : FORMATS) {
+            int start = sb.length();
+            sb.append("\u2731 ").append(f[0]).append('\n');
+            sb.setSpan(new StyleSpan(Typeface.BOLD), start, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.append(f[1]).append("\n\n");
+        }
+        sb.append("Not yet: old Office files (.doc, .xls, .ppt), 7z and RAR, password-protected PDFs and ZIPs, DRM-protected e-books.");
+        Sheets.info(this, "What anyViewer can open", sb, null, null);
+    }
+
+    @Override
+    public void recentMenu(Recents.Entry e) {
+        List<Sheets.Action> acts = new ArrayList<>();
+        acts.add(new Sheets.Action("Open", R.drawable.ic_s_open, () -> openRecent(e)));
+        acts.add(new Sheets.Action(e.pinned ? "Unpin from home" : "Pin to home", R.drawable.ic_s_pin, () -> {
+            recents.setPinned(e.uri, !e.pinned);
+            home.refresh();
+        }));
+        acts.add(new Sheets.Action("Remove from recent files", R.drawable.ic_s_remove, () -> {
+            recents.remove(e.uri);
+            home.refresh();
+        }));
+        Sheets.menu(this, e.kind, e.name, Home.when(e.opened) + (e.size >= 0 ? " \u00b7 " + Html.size(e.size) : ""), acts);
+    }
+
+    @Override
+    public void clearRecents() {
+        Sheets.info(this, "Clear recent files?", "This only clears anyViewer's list. Your files stay where they are, and pinned files stay on the home screen.",
+                "Clear the list", () -> { recents.clearUnpinned(); home.refresh(); });
+    }
+
+    // ---------- Toolbar ----------
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        Doc d = doc;
+        if (homeShowing || d == null) return true;
+        if (d.findable) menu.add(0, M_FIND, 0, "Find").setIcon(R.drawable.ic_search).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        if (!d.problem) menu.add(0, M_SHARE, 0, "Share").setIcon(R.drawable.ic_share).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        menu.add(0, M_MORE, 0, "Details and more").setIcon(R.drawable.ic_more).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case android.R.id.home: onBackPressed(); return true;
+            case M_FIND: showFind(); return true;
+            case M_SHARE: share(); return true;
+            case M_MORE: showDetails(); return true;
+            default: return super.onOptionsItemSelected(item);
+        }
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        Doc d = doc;
+        if (findBar.getVisibility() == View.VISIBLE) { hideFind(); return; }
+        if (chromeHidden) { setChromeHidden(false); return; }
+        if (d != null && (gridShowing || resultsShowing)) { backToPages(currentPage); return; }
+        if (d != null && d.archive && d.dir.length() > Archives.soleFolder(d.res).length()) {
+            String up = d.dir.substring(0, d.dir.length() - 1);
+            showFolder(up.contains("/") ? up.substring(0, up.lastIndexOf('/') + 1) : "");
+            return;
+        }
+        if (!homeShowing && !history.isEmpty()) {
+            Item it = history.pop();
+            siblings = null;
+            load(it.src, null, it.dir);
+            return;
+        }
+        if (!homeShowing && !openedFromOtherApp) { showHome(); return; }
+        super.onBackPressed();
+    }
+
+    private void showFolder(String dir) {
+        Doc d = doc;
+        if (d == null || !d.archive) return;
+        d.dir = dir;
+        show(Html.page(Archives.listing(d.res, dir, d.archiveName), ""));
+    }
+
+    // ---------- Details, sharing, printing ----------
+
+    private String kindLabel(String kind) {
+        switch (kind) {
+            case "PDF": return "PDF document";
+            case "IMG": return "Picture";
+            case "VID": return "Video";
+            case "AUD": return "Audio";
+            case "DOC": return "Document";
+            case "XLS": return "Spreadsheet";
+            case "PPT": return "Presentation";
+            case "ZIP": return "Archive";
+            case "BOOK": return "E-book";
+            case "MAIL": return "Email";
+            case "WEB": return "Web page";
+            default: return kind.equals("FILE") ? "File" : kind + " file";
+        }
+    }
+
+    private String sourceApp(Uri uri) {
+        if (uri == null || uri.getAuthority() == null) return null;
+        try {
+            ProviderInfo p = getPackageManager().resolveContentProvider(uri.getAuthority(), 0);
+            if (p != null) return String.valueOf(p.applicationInfo.loadLabel(getPackageManager()));
+        } catch (Exception ignored) { }
+        return null;
+    }
+
+    private void showDetails() {
+        Doc d = doc;
+        Source src = current;
+        if (d == null || src == null) return;
+        String kind = Kinds.of(d, src.ext());
+        List<String[]> facts = new ArrayList<>();
+        facts.add(new String[]{"Type", kindLabel(kind)});
+        if (d.pdf != null) facts.add(new String[]{"Pages", String.valueOf(d.pdf.count)});
+        long size = src.size >= 0 ? src.size : src.data != null ? src.data.length : -1;
+        if (size >= 0) facts.add(new String[]{"Size", Html.size(size)});
+        String from = src.uri != null ? sourceApp(src.uri) : (!history.isEmpty() ? "Inside " + history.peek().src.name : null);
+        if (from != null) facts.add(new String[]{"From", from});
+        if (entry != null) facts.add(new String[]{"Last opened", Home.when(entry.opened)});
+        if (d.subtitle != null && d.pdf == null) facts.add(new String[]{"Contents", d.subtitle});
+
+        List<Sheets.Action> acts = new ArrayList<>();
+        if (!d.problem) acts.add(new Sheets.Action("Share", R.drawable.ic_s_share, this::share));
+        acts.add(new Sheets.Action("Open with another app", R.drawable.ic_s_openwith, this::openWithOther));
+        if (src.data != null) acts.add(new Sheets.Action("Save a copy to your phone", R.drawable.ic_s_save, () -> saveCopy(src.name, src.data)));
+        if (entry != null) {
+            final Recents.Entry e = entry;
+            acts.add(new Sheets.Action(e.pinned ? "Unpin from home" : "Pin to home", R.drawable.ic_s_pin, () -> {
+                e.pinned = !e.pinned;
+                recents.setPinned(e.uri, e.pinned);
+                Toast.makeText(this, e.pinned ? "Pinned to home" : "Unpinned", Toast.LENGTH_SHORT).show();
+            }));
+        }
+        if (!d.problem && d.media == null && !d.archive) acts.add(new Sheets.Action("Print", R.drawable.ic_s_print, this::print));
+        if (d.findable || d.pdf != null) acts.add(new Sheets.Action("Find in this file", R.drawable.ic_s_find, this::showFind));
+
+        String subtitle = d.pdf != null ? "You're on page " + (currentPage + 1) + " of " + d.pdf.count : d.subtitle;
+        String footer = src.uri != null && !d.problem ? "Always open " + plural(kindLabel(kind)) + " in anyViewer" : null;
+        Sheets.details(this, kind, src.name, subtitle, facts, acts, footer, () -> defaultHelp(plural(kindLabel(kind))));
+    }
+
+    private static String plural(String s) {
+        if (s.endsWith("y")) return s.substring(0, s.length() - 1) + "ies";
+        if (s.equals("Audio")) return "audio files";
+        return s.endsWith("s") ? s : s + "s";
+    }
+
+    private void defaultHelp(String what) {
+        Sheets.info(this, "Always open " + what + " in anyViewer",
+                "1.  Open one from your Files app, a download or an email.\n"
+                + "2.  When Android asks which app to use, choose anyViewer.\n"
+                + "3.  Tap Always.\n\n"
+                + "If another app already opens them automatically, open that app's settings, tap \u201cOpen by default\u201d and clear its defaults first.",
+                "Open anyViewer's settings", () -> {
+                    try {
+                        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+                    } catch (ActivityNotFoundException ignored) { }
+                });
+    }
+
+    /** A content:// link other apps can read: the original file, or a private copy of an inner file. */
+    private Uri shareableUri(Source src) throws java.io.IOException {
+        if (src.uri != null) return src.uri;
+        return ShareProvider.publish(this, src.name, src.data);
+    }
+
+    private String mimeOf(Source src) {
+        return src.mime != null && !src.mime.equals("application/octet-stream") ? src.mime : ShareProvider.mimeOf(src.name);
+    }
+
+    private void share() {
+        Source src = current;
+        if (src == null) return;
+        try {
+            Uri uri = shareableUri(src);
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType(mimeOf(src));
+            send.putExtra(Intent.EXTRA_STREAM, uri);
+            send.setClipData(ClipData.newRawUri(src.name, uri));
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(send, "Share " + src.name));
+        } catch (Exception e) {
+            Toast.makeText(this, "Couldn't share this file", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void openWithOther() {
+        Source src = current;
+        if (src == null) return;
+        try {
+            Uri uri = shareableUri(src);
+            Intent view = new Intent(Intent.ACTION_VIEW);
+            view.setDataAndType(uri, mimeOf(src));
+            view.setClipData(ClipData.newRawUri(src.name, uri));
+            view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent chooser = Intent.createChooser(view, "Open with");
+            chooser.putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, new ComponentName[]{new ComponentName(this, MainActivity.class)});
+            startActivity(chooser);
+        } catch (Exception e) {
+            Toast.makeText(this, "No other app can open this file", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void saveCopy(String name, byte[] bytes) {
+        pendingSave = bytes;
+        Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType(ShareProvider.mimeOf(name));
+        i.putExtra(Intent.EXTRA_TITLE, name.substring(name.lastIndexOf('/') + 1));
+        try {
+            startActivityForResult(i, REQ_SAVE);
+        } catch (ActivityNotFoundException e) {
+            pendingSave = null;
+            Toast.makeText(this, "No app can save files here", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void print() {
+        Doc d = doc;
+        Source src = current;
+        if (d == null || src == null) return;
+        PrintManager pm = (PrintManager) getSystemService(PRINT_SERVICE);
+        if (pm == null) return;
+        String job = src.name;
+        if (d.pdf != null) {
+            final int pages = d.pdf.count;
+            pm.print(job, new PrintDocumentAdapter() {
+                @Override public void onLayout(PrintAttributes o, PrintAttributes n, CancellationSignal c, LayoutResultCallback cb, Bundle extras) {
+                    cb.onLayoutFinished(new PrintDocumentInfo.Builder(job).setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT).setPageCount(pages).build(), true);
+                }
+                @Override public void onWrite(PageRange[] ranges, ParcelFileDescriptor dest, CancellationSignal c, WriteResultCallback cb) {
+                    new Thread(() -> {
+                        try (InputStream in = src.open(); OutputStream out = new FileOutputStream(dest.getFileDescriptor())) {
+                            byte[] buf = new byte[65536];
+                            int n;
+                            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                            ui.post(() -> cb.onWriteFinished(new PageRange[]{PageRange.ALL_PAGES}));
+                        } catch (Exception e) {
+                            ui.post(() -> cb.onWriteFailed(e.getMessage()));
+                        }
+                    }).start();
+                }
+            }, null);
+        } else {
+            pm.print(job, web.createPrintDocumentAdapter(job), null);
+        }
+    }
+
+    /** The menu for one file inside an archive (the ⋮ in design A3). */
+    private void fileMenu(String key) {
+        Doc d = doc;
+        byte[] bytes = d == null ? null : d.res.get(key);
+        if (bytes == null) return;
+        String name = key.substring(key.lastIndexOf('/') + 1);
+        Source inner = Source.fromBytes(this, key, bytes);
+        List<Sheets.Action> acts = new ArrayList<>();
+        acts.add(new Sheets.Action("Open", R.drawable.ic_s_open, () -> openInner(key)));
+        acts.add(new Sheets.Action("Share", R.drawable.ic_s_share, () -> {
+            Source keep = current;
+            current = inner;
+            share();
+            current = keep;
+        }));
+        acts.add(new Sheets.Action("Open with another app", R.drawable.ic_s_openwith, () -> {
+            Source keep = current;
+            current = inner;
+            openWithOther();
+            current = keep;
+        }));
+        acts.add(new Sheets.Action("Save a copy to your phone", R.drawable.ic_s_save, () -> saveCopy(name, bytes)));
+        Sheets.menu(this, Kinds.ofExt(Html.ext(name)), name, Html.size(bytes.length), acts);
+    }
+
+    // ---------- PDF tools (design A2) ----------
+
+    private LinearLayout buildPdfBar() {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setBackgroundResource(R.drawable.ink_bar_top);
+        bar.setGravity(Gravity.CENTER);
+        bar.setVisibility(View.GONE);
+        Object[][] tools = {
+            {"Pages", R.drawable.ic_pages, (Runnable) this::showPageGrid},
+            {"Go to", R.drawable.ic_goto, (Runnable) () -> { Doc d = doc; if (d != null && d.pdf != null) Sheets.goTo(this, currentPage, d.pdf.count, this::goToPage); }},
+            {"Find", R.drawable.ic_search, (Runnable) this::showFind},
+            {"Fit width", R.drawable.ic_fit, (Runnable) () -> { int guard = 0; while (web.zoomOut() && guard++ < 30) { /* back to whole page width */ } }},
+            {"Details", R.drawable.ic_info, (Runnable) this::showDetails},
+        };
+        for (Object[] t : tools) {
+            LinearLayout b = new LinearLayout(this);
+            b.setOrientation(LinearLayout.VERTICAL);
+            b.setGravity(Gravity.CENTER);
+            b.setBackground(new android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(0x40E9C46A), null, null));
+            b.setContentDescription((String) t[0]);
+            ImageView ic = new ImageView(this);
+            ic.setImageResource((Integer) t[1]);
+            b.addView(ic, new LinearLayout.LayoutParams(dp(22), dp(22)));
+            TextView label = new TextView(this);
+            label.setText((String) t[0]);
+            label.setTextSize(11.5f);
+            label.setTextColor(0xFFF3E6C8);
+            label.setPadding(0, dp(3), 0, 0);
+            b.addView(label);
+            final Runnable run = (Runnable) t[2];
+            b.setOnClickListener(v -> run.run());
+            bar.addView(b, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        }
+        return bar;
+    }
+
+    private void onPage(int n) {
+        Doc d = doc;
+        if (d == null || d.pdf == null || gridShowing || resultsShowing) return;
+        currentPage = n;
+        updatePill();
+        if (entry != null) recents.setPage(entry.uri, n, d.pdf.count);
+    }
+
+    private void updatePill() {
+        Doc d = doc;
+        if (d == null || d.pdf == null) { pagePill.setVisibility(View.GONE); return; }
+        pagePill.setText((currentPage + 1) + " / " + d.pdf.count);
+        pagePill.setContentDescription("Page " + (currentPage + 1) + " of " + d.pdf.count);
+        pagePill.setVisibility(gridShowing || resultsShowing ? View.GONE : View.VISIBLE);
+    }
+
+    private void goToPage(int n) {
+        if (gridShowing || resultsShowing) { backToPages(n); return; }
+        web.evaluateJavascript("go(" + n + ")", null);
+    }
+
+    private void showPageGrid() {
+        Doc d = doc;
+        if (d == null || d.pdf == null) return;
+        gridShowing = true;
+        hideFind();
+        pagePill.setVisibility(View.GONE);
+        web.getSettings().setJavaScriptEnabled(false);
+        show(DocLoader.pageGrid(d.pdf, currentPage));
+        setTitle(d.title, "Tap a page to go there");
+    }
+
+    private void backToPages(int page) {
+        Doc d = doc;
+        if (d == null) return;
+        gridShowing = resultsShowing = false;
+        pendingPage = page;
+        web.getSettings().setJavaScriptEnabled(d.scripts);
+        show(d.html);
+        setTitle(d.title, d.subtitle);
+        updatePill();
+    }
+
+    // ---------- Find (design B3) ----------
+
+    private LinearLayout buildFindBar() {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setBackgroundResource(R.drawable.ink_bar);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(dp(4), 0, dp(4), dp(2));
+        bar.setVisibility(View.GONE);
+        bar.addView(iconButton(R.drawable.ic_close, "Close find", v -> hideFind()));
+        findInput = new EditText(this);
+        findInput.setSingleLine(true);
+        findInput.setHint("Find in this file");
+        findInput.setHintTextColor(0xFFA8946E);
+        findInput.setTextColor(0xFFF3E6C8);
+        findInput.setTextSize(16);
+        findInput.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        GradientDrawable field = new GradientDrawable();
+        field.setColor(0xB3140E08);
+        field.setCornerRadius(dp(22));
+        field.setStroke(dp(1), 0xFFB8862F);
+        findInput.setBackground(field);
+        findInput.setPadding(dp(16), 0, dp(16), 0);
+        bar.addView(findInput, new LinearLayout.LayoutParams(0, dp(44), 1f));
+        findCount = new TextView(this);
+        findCount.setTextColor(0xFFC9B48C);
+        findCount.setTextSize(12.5f);
+        findCount.setPadding(dp(8), 0, dp(2), 0);
+        bar.addView(findCount);
+        bar.addView(iconButton(R.drawable.ic_up, "Previous match", v -> web.findNext(false)));
+        bar.addView(iconButton(R.drawable.ic_down, "Next match", v -> web.findNext(true)));
+        findInput.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void afterTextChanged(Editable s) {
+                Doc d = doc;
+                if (d != null && d.pdf == null) {
+                    if (s.length() == 0) { web.clearMatches(); findCount.setText(""); }
+                    else web.findAllAsync(s.toString());
+                }
+            }
+        });
+        findInput.setOnEditorActionListener((v, id, e) -> {
+            Doc d = doc;
+            if (d != null && d.pdf != null) searchPdf(findInput.getText().toString().trim());
+            else web.findNext(true);
+            return true;
+        });
+        return bar;
+    }
+
+    private void showFind() {
+        Doc d = doc;
+        if (d == null) return;
+        if (d.pdf != null && Build.VERSION.SDK_INT < 35) {
+            Sheets.info(this, "Find isn't available for PDFs here",
+                    "Searching inside PDFs needs Android 15 or newer, which can read the text in a PDF. Find works in Word, text, e-books, email and other documents on every phone.",
+                    null, null);
+            return;
+        }
+        ActionBar bar = getActionBar();
+        if (bar != null) bar.hide();
+        findBar.setVisibility(View.VISIBLE);
+        findInput.setText("");
+        findCount.setText("");
+        boolean pdf = d.pdf != null;
+        findBar.getChildAt(3).setVisibility(pdf ? View.GONE : View.VISIBLE);
+        findBar.getChildAt(4).setVisibility(pdf ? View.GONE : View.VISIBLE);
+        findInput.requestFocus();
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null) imm.showSoftInput(findInput, InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    private void hideFind() {
+        if (findBar == null || findBar.getVisibility() != View.VISIBLE) return;
+        findBar.setVisibility(View.GONE);
+        web.clearMatches();
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null) imm.hideSoftInputFromWindow(findInput.getWindowToken(), 0);
+        ActionBar bar = getActionBar();
+        if (bar != null && !chromeHidden) bar.show();
+        if (resultsShowing) backToPages(currentPage);
+    }
+
+    private void searchPdf(String q) {
+        Doc d = doc;
+        if (d == null || d.pdf == null || q.isEmpty()) return;
+        findCount.setText("Searching\u2026");
+        final PdfPages pages = d.pdf;
+        worker.execute(() -> {
+            List<PdfPages.Hit> hits = pages.search(q);
+            ui.post(() -> {
+                if (doc != d) return;
+                if (hits == null) { findCount.setText("Needs Android 15"); return; }
+                int total = 0;
+                for (PdfPages.Hit h : hits) total += h.count;
+                findCount.setText(total == 0 ? "No matches" : total + (total == 1 ? " match" : " matches"));
+                StringBuilder sb = new StringBuilder("<p class=\"muted\"><b>").append(total).append(total == 1 ? " match" : " matches")
+                    .append("</b> on ").append(hits.size()).append(hits.size() == 1 ? " page" : " pages").append(" for \u201c").append(Html.esc(q)).append("\u201d</p>");
+                for (PdfPages.Hit h : hits) {
+                    String s = h.snippet;
+                    int a = Math.max(0, Math.min(h.at, s.length())), b = Math.min(s.length(), a + h.len);
+                    sb.append("<a class=\"card hit\" href=\"/goto/").append(h.page).append("\"><b class=\"pgno\">PAGE ").append(h.page + 1)
+                      .append(" \u00b7 ").append(h.count).append(h.count == 1 ? " match" : " matches").append("</b><br>")
+                      .append(Html.esc(s.substring(0, a))).append("<mark>").append(Html.esc(s.substring(a, b))).append("</mark>")
+                      .append(Html.esc(s.substring(b))).append("</a>");
+                }
+                if (hits.isEmpty()) sb.append("<div class=\"card\">No pages contain \u201c").append(Html.esc(q)).append("\u201d.</div>");
+                resultsShowing = true;
+                pagePill.setVisibility(View.GONE);
+                web.getSettings().setJavaScriptEnabled(false);
+                show(Html.page(sb.toString(), ""));
+            });
+        });
+    }
+
+    // ---------- Immersive pictures (design B2) ----------
+
+    private LinearLayout buildImagePill() {
+        LinearLayout p = new LinearLayout(this);
+        p.setGravity(Gravity.CENTER);
+        p.setPadding(dp(6), dp(4), dp(6), dp(4));
+        p.setBackground(pill(0xC71E140A));
+        p.setElevation(dp(6));
+        p.setVisibility(View.GONE);
+        pillPrev = iconButton(R.drawable.ic_prev, "Previous picture", v -> stepSibling(-1));
+        p.addView(pillPrev);
+        p.addView(iconButton(R.drawable.ic_info, "Details", v -> showDetails()));
+        p.addView(iconButton(R.drawable.ic_share, "Share", v -> share()));
+        pillNext = iconButton(R.drawable.ic_next, "Next picture", v -> stepSibling(1));
+        p.addView(pillNext);
+        return p;
+    }
+
+    @SuppressWarnings("deprecation")
+    private void setChromeHidden(boolean hide) {
+        if (chromeHidden == hide) return;
+        chromeHidden = hide;
+        ActionBar bar = getActionBar();
+        if (bar != null) { if (hide) bar.hide(); else bar.show(); }
+        Doc d = doc;
+        imagePill.setVisibility(!hide && d != null && d.image && !homeShowing ? View.VISIBLE : View.GONE);
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c != null) {
+                if (hide) {
+                    c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                    c.hide(WindowInsets.Type.systemBars());
+                } else c.show(WindowInsets.Type.systemBars());
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(hide
+                    ? View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    : 0);
+        }
+    }
+
+    // ---------- Loading (design C1) ----------
+
+    private View buildLoading() {
+        FrameLayout box = new FrameLayout(this);
+        box.setBackgroundResource(R.drawable.parchment_bg);
+        box.setVisibility(View.GONE);
+        box.setClickable(true);   // block taps on what's underneath
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setGravity(Gravity.CENTER_HORIZONTAL);
+        col.setPadding(dp(32), 0, dp(32), 0);
+        FrameLayout eye = new FrameLayout(this);
+        ImageView halo = new ImageView(this);
+        halo.setImageResource(R.drawable.halo);
+        eye.addView(halo, new FrameLayout.LayoutParams(dp(200), dp(200)));
+        ImageView emblem = new ImageView(this);
+        emblem.setImageResource(R.drawable.emblem);
+        FrameLayout.LayoutParams elp = new FrameLayout.LayoutParams(dp(168), dp(168), Gravity.CENTER);
+        eye.addView(emblem, elp);
+        col.addView(eye, new LinearLayout.LayoutParams(dp(200), dp(200)));
+        haloSpin = ObjectAnimator.ofFloat(halo, View.ROTATION, 0f, 360f);
+        haloSpin.setDuration(6000);
+        haloSpin.setRepeatCount(ValueAnimator.INFINITE);
+        haloSpin.setInterpolator(new android.view.animation.LinearInterpolator());
+
+        loadingTitle = new TextView(this);
+        loadingTitle.setTextSize(22);
+        loadingTitle.setTypeface(Typeface.create("serif", Typeface.BOLD));
+        loadingTitle.setTextColor(0xFF2B1B0E);
+        loadingTitle.setGravity(Gravity.CENTER);
+        loadingTitle.setPadding(0, dp(20), 0, dp(6));
+        col.addView(loadingTitle);
+        TextView sub = new TextView(this);
+        sub.setText("Big files take a moment. Everything stays on your phone.");
+        sub.setTextSize(14.5f);
+        sub.setTextColor(0xFF5A4022);
+        sub.setGravity(Gravity.CENTER);
+        col.addView(sub);
+        loadingBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        loadingBar.setMax(1000);
+        loadingBar.setProgressTintList(ColorStateList.valueOf(0xFFB8862F));
+        loadingBar.setIndeterminateTintList(ColorStateList.valueOf(0xFFB8862F));
+        loadingBar.setProgressBackgroundTintList(ColorStateList.valueOf(0xFFD9C59C));
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(10));
+        blp.topMargin = dp(22);
+        col.addView(loadingBar, blp);
+        loadingStatus = new TextView(this);
+        loadingStatus.setTextSize(13);
+        loadingStatus.setTextColor(0xFF5A4022);
+        loadingStatus.setGravity(Gravity.CENTER);
+        loadingStatus.setPadding(0, dp(8), 0, dp(18));
+        col.addView(loadingStatus);
+        TextView cancel = new TextView(this);
+        cancel.setText("Cancel");
+        cancel.setTextSize(15);
+        cancel.setTextColor(0xFF3B2A1A);
+        cancel.setGravity(Gravity.CENTER);
+        GradientDrawable cb = new GradientDrawable();
+        cb.setColor(0xB3FFFAEE);
+        cb.setCornerRadius(dp(23));
+        cb.setStroke(dp(1.5f), 0xFF5A3D1A);
+        cancel.setBackground(new android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(0x40B8862F), cb, null));
+        cancel.setOnClickListener(v -> cancelLoading());
+        col.addView(cancel, new LinearLayout.LayoutParams(dp(140), dp(46)));
+        box.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        return box;
+    }
+
+    /** The file being read; filled in by the worker once a file from another app has been looked up. */
+    private Source[] loadingHolder = new Source[1];
+
+    private void showLoading(String name) {
+        loadingTitle.setText(name != null ? "Opening " + name + "\u2026" : "Opening your file\u2026");
+        loadingBar.setIndeterminate(true);
+        loadingStatus.setText("");
+        loading.setVisibility(View.VISIBLE);
+        if (ValueAnimator.areAnimatorsEnabled()) haloSpin.start();
+        pollLoading();
+    }
+
+    private void pollLoading() {
+        if (loading.getVisibility() != View.VISIBLE) return;
+        Source s = loadingHolder[0];
+        if (s != null) {
+            if (loadingTitle.getText().toString().startsWith("Opening your")) loadingTitle.setText("Opening " + s.name + "\u2026");
+            long done = s.readSoFar;
+            if (s.size > 0 && done > 0) {
+                loadingBar.setIndeterminate(false);
+                loadingBar.setProgress((int) Math.min(1000, done * 1000 / s.size));
+                loadingStatus.setText("Read " + Html.size(done) + " of " + Html.size(s.size));
+            } else if (done > 0) {
+                loadingStatus.setText("Read " + Html.size(done));
+            }
+        }
+        ui.postDelayed(this::pollLoading, 150);
+    }
+
+    private void hideLoading() {
+        loading.setVisibility(View.GONE);
+        haloSpin.cancel();
+    }
+
+    private void cancelLoading() {
+        Source s = loadingHolder[0];
+        if (s != null) s.cancelled = true;
+        loadToken++;
+        hideLoading();
+        if (!history.isEmpty()) {
+            Item it = history.pop();
+            load(it.src, null, it.dir);
+        } else if (openedFromOtherApp && current == null) {
+            finish();
+        } else {
+            showHome();
+        }
+    }
+
+    // ---------- Lifecycle ----------
 
     private void clearOldCache() {
         File[] files = getCacheDir().listFiles();
         if (files == null) return;
         for (File f : files) {
-            if (f.getName().startsWith("pdf-")) //noinspection ResultOfMethodCallIgnored
+            String n = f.getName();
+            if (n.startsWith("pdf-") || n.startsWith("tmp-") || n.startsWith("media-") || n.startsWith("db-") || n.startsWith("apk-"))
+                //noinspection ResultOfMethodCallIgnored
                 f.delete();
         }
     }
@@ -453,6 +1173,11 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        Doc d = doc;
+        if (d != null && d.media != null && entry != null) {
+            int dur = player.duration();
+            if (dur > 0) recents.setPosition(entry.uri, player.position(), dur);
+        }
         player.pause();
     }
 
@@ -466,6 +1191,8 @@ public class MainActivity extends Activity {
         web.destroy();
         super.onDestroy();
     }
+
+    // ---------- The local address the pages load from ----------
 
     /** Serves the current document's pages and pictures; blocks everything else. */
     private class LocalClient extends WebViewClient {
@@ -495,10 +1222,12 @@ public class MainActivity extends Activity {
             Doc d = doc;
             if (d == null) return empty(404);
             try {
-                if (path.startsWith("/pdf/") && d.pdf != null) {
-                    int dot = path.indexOf('.', 5);
-                    int page = Integer.parseInt(path.substring(5, dot < 0 ? path.length() : dot));
-                    return ok("image/png", d.pdf.renderPng(page, d.renderWidth));
+                if ((path.startsWith("/pdf/") || path.startsWith("/thumb/")) && d.pdf != null) {
+                    boolean thumb = path.startsWith("/thumb/");
+                    int from = thumb ? 7 : 5;
+                    int dot = path.indexOf('.', from);
+                    int page = Integer.parseInt(path.substring(from, dot < 0 ? path.length() : dot));
+                    return ok("image/png", d.pdf.renderPng(page, thumb ? 360 : d.renderWidth));
                 }
                 if (path.startsWith("/res/")) {
                     String key = path.substring(5);
@@ -515,18 +1244,33 @@ public class MainActivity extends Activity {
         }
 
         @Override
+        public void onPageFinished(WebView view, String url) {
+            if (pendingPage >= 0) {
+                int p = pendingPage;
+                pendingPage = -1;
+                view.evaluateJavascript("go(" + p + ")", null);
+            }
+        }
+
+        @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
             Uri u = req.getUrl();
             if ("anyviewer".equals(u.getScheme())) {
-                pickFile();
+                pick(null);
                 return true;
             }
             if (HOST.equals(u.getHost())) {
                 String path = u.getPath();
-                if (path != null && path.startsWith("/open/")) {   // a file inside a ZIP or an email
-                    openInner(path.substring(6));
+                if (path == null) return false;
+                if (path.startsWith("/open/")) { openInner(path.substring(6)); return true; }   // a file inside a ZIP or email
+                if (path.startsWith("/dir/")) { showFolder(path.substring(5)); return true; }    // a folder inside an archive
+                if (path.startsWith("/act/")) { fileMenu(path.substring(5)); return true; }      // a file's ⋮ menu
+                if (path.startsWith("/goto/")) {                                                 // page grid / find results
+                    try { backToPages(Integer.parseInt(path.substring(6))); } catch (NumberFormatException ignored) { }
+                    hideFind();
                     return true;
                 }
+                if (path.equals("/do/openwith")) { openWithOther(); return true; }
                 return false;                                    // in-page jumps such as sheet tabs
             }
             if (!req.hasGesture()) return true;          // scripts can't redirect on their own

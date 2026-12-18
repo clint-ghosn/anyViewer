@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ink-brown tool row with a thin brass rule on top. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="#B8862F" /></shape></item>
+    <item android:top="2dp"><shape><solid android:color="@color/ink_bar" /></shape></item>
+</layer-list>

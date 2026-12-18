@@ -62,6 +62,13 @@ final class Player {
         view.setOnClickListener(v -> { if (controls != null) controls.show(audio ? 0 : 3000); });
     }
 
+    /** Where to start, in ms (resume from the recent list); 0 = from the beginning. */
+    int startAt;
+
+    int duration() {
+        try { return video == null ? -1 : video.getDuration(); } catch (Exception e) { return -1; }
+    }
+
     void play(Uri uri, boolean isAudio, String name) {
         stop();
         audio = isAudio;
@@ -96,6 +103,9 @@ final class Player {
         final MediaController c = controls;
         video.setOnPreparedListener(mp -> {
             if (v != video) return;
+            int d = mp.getDuration();
+            if (startAt > 5000 && (d <= 0 || startAt < d - 5000)) v.seekTo(startAt);
+            startAt = 0;
             v.start();
             c.show(audio ? 0 : 3000);
         });

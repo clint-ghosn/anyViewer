@@ -22,6 +22,7 @@ final class Pictures {
         String key = "image." + ext;
         d.res = new HashMap<>();
         d.res.put(key, bytes);
+        d.image = true;
         String cap = noteHtml == null ? "" : "<div class=\"cap\">" + noteHtml + "</div>";
         d.html = Html.page("<img src=\"" + Html.resUrl(key) + "\" alt=\"\">" + cap, "img");
     }
