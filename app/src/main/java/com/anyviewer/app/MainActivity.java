@@ -116,7 +116,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
     private final ArrayDeque<Item> history = new ArrayDeque<>();
     private Source current;
     private Recents.Entry entry;          // the recent-list entry of the file on screen, if any
-    private int currentPage, pendingPage = -1;
+    private int currentPage, pendingPage = -1, pendingPageFor = -1;
     private String pendingDir;
     /** Pictures next to the one on screen inside the same archive folder, for previous/next. */
     private List<String> siblings;
@@ -200,9 +200,11 @@ public class MainActivity extends Activity implements Home.Callbacks {
             findCount.setText(count == 0 ? "No matches" : (active + 1) + " of " + count);
         });
         GestureDetector taps = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+            private Doc touched;
+            @Override public boolean onDown(MotionEvent e) { touched = doc; return false; }
             @Override public boolean onSingleTapConfirmed(MotionEvent e) {
                 Doc d = doc;
-                if (d != null && d.image && !homeShowing) setChromeHidden(!chromeHidden);
+                if (d != null && d == touched && d.image && !homeShowing) setChromeHidden(!chromeHidden);
                 return false;
             }
         });
@@ -418,6 +420,15 @@ public class MainActivity extends Activity implements Home.Callbacks {
         }
         web.getSettings().setJavaScriptEnabled(ready.scripts);
         if (ready.archive && pendingDir != null) ready.dir = pendingDir;
+        pendingPage = -1;
+        if (ready.pdf != null) {
+            currentPage = 0;
+            int resume = entry != null ? entry.page : -1;
+            if (resume > 0) {
+                pendingPage = resume;
+                if (history.isEmpty()) Toast.makeText(this, "Back on page " + (resume + 1), Toast.LENGTH_SHORT).show();
+            }
+        }
         if (ready.archive) {
             show(Html.page(Archives.listing(ready.res, ready.dir, ready.archiveName), ""));
         } else {
@@ -425,11 +436,6 @@ public class MainActivity extends Activity implements Home.Callbacks {
         }
         if (ready.pdf != null) {
             pdfBar.setVisibility(View.VISIBLE);
-            currentPage = 0;
-            int resume = entry != null ? entry.page : -1;
-            Item back = history.peek();
-            pendingPage = resume > 0 ? resume : -1;
-            if (back == null && resume > 0) Toast.makeText(this, "Back on page " + (resume + 1), Toast.LENGTH_SHORT).show();
             updatePill();
         }
         if (ready.image) {
@@ -478,6 +484,8 @@ public class MainActivity extends Activity implements Home.Callbacks {
     private void show(String html) {
         pageHtml = html;
         web.loadUrl(BASE + "page/" + (++pageNo) + ".html");
+        // A page jump set before this call belongs to this page, not to one still finishing.
+        if (pendingPage >= 0) pendingPageFor = pageNo;
     }
 
     private void setTitle(String title, String subtitle) {
@@ -851,7 +859,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
         if (d == null || d.pdf == null || gridShowing || resultsShowing) return;
         currentPage = n;
         updatePill();
-        if (entry != null) recents.setPage(entry.uri, n, d.pdf.count);
+        if (entry != null && pendingPage < 0) recents.setPage(entry.uri, n, d.pdf.count);
     }
 
     private void updatePill() {
@@ -1245,7 +1253,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
 
         @Override
         public void onPageFinished(WebView view, String url) {
-            if (pendingPage >= 0) {
+            if (pendingPage >= 0 && url != null && url.endsWith("/page/" + pendingPageFor + ".html")) {
                 int p = pendingPage;
                 pendingPage = -1;
                 view.evaluateJavascript("go(" + p + ")", null);

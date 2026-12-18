@@ -176,7 +176,9 @@ open_uri "content://$PKG.testfiles/locked.pdf"
 shot 31-locked-pdf 6
 
 adb shell am force-stop $PKG
-adb shell am start -a android.intent.action.VIEW -d "content://$PKG.testfiles/pipe/space.nef" -n $PKG/.MainActivity
+# A 60 MB file read through a slow stream, so the loading screen has time to show.
+adb shell "run-as $PKG sh -c 'cd files/test && cat space.nef space.nef space.nef space.nef space.nef space.nef > big.nef'"
+adb shell am start -a android.intent.action.VIEW -d "content://$PKG.testfiles/pipe/big.nef" -n $PKG/.MainActivity
 sleep 1.2
 adb exec-out screencap -p > "$OUT/32-loading-a.png"
 sleep 0.7
