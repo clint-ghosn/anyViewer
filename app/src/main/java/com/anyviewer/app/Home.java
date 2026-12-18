@@ -114,7 +114,7 @@ final class Home {
         }
 
         TextView formats = new TextView(a);
-        formats.setText("What can anyViewer open?");
+        formats.setText("What files can you view?");
         formats.setTypeface(serifItalic);
         formats.setTextSize(14);
         formats.setTextColor(dark ? 0xFF8CC0E3 : 0xFF1F5F8B);

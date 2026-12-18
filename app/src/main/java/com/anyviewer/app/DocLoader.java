@@ -66,9 +66,9 @@ final class DocLoader {
         if (Archives.isTar(head) || ext.equals("tar")) return listing(d, Archives.untar(src.readAll()), "TAR archive");
         if (head.length >= 4 && (head[0] & 0xff) == 0xD0 && (head[1] & 0xff) == 0xCF
                 && (head[2] & 0xff) == 0x11 && (head[3] & 0xff) == 0xE0) {
-            return Doc.problem("anyViewer can't read this yet",
-                "This is an old binary Office or Outlook file (.doc, .xls, .ppt or .msg). Another app may open it, "
-                + "or save it as .docx, .xlsx or .pptx.", false);
+            return Doc.problem("This file type can't be shown yet",
+                "This is an old Office or Outlook file (.doc, .xls, .ppt or .msg). Support is coming soon. Until then, "
+                + "another app may open it, or it can be saved as .docx, .xlsx or .pptx.", false);
         }
         if (RAW.contains(ext)) { Pictures.raw(d, src.readAll()); return d; }
         if (Tiff.isTiff(head) || ext.equals("tif") || ext.equals("tiff")) {
@@ -158,7 +158,7 @@ final class DocLoader {
         }
         // Anything else: a hex view, so every file shows something.
         d.subtitle = "Binary file \u00b7 " + Html.size(src.size >= 0 ? src.size : head.length);
-        d.html = Html.page("<div class=\"card\">anyViewer doesn't know this file type"
+        d.html = Html.page("<div class=\"card\">This file type isn't recognised"
             + (ext.isEmpty() ? "" : " (." + Html.esc(ext) + ")") + ", so here are its raw bytes.</div>"
             + Formats.hex(src.head(64 * 1024), src.size), "");
         return d;
@@ -229,7 +229,7 @@ final class DocLoader {
             Pictures.showPixels(d, img.argb, img.width, img.height, "This is the preview picture stored in the EPS file.");
             return d;
         }
-        throw new IOException("This EPS file has no preview picture, and anyViewer can't draw PostScript.");
+        throw new IOException("This EPS file has no preview picture, and PostScript drawings can't be shown.");
     }
 
     // ---------- PDF ----------
@@ -243,13 +243,13 @@ final class DocLoader {
             try { fd.close(); } catch (Exception ignored) { }
             if (temp[0] != null) //noinspection ResultOfMethodCallIgnored
                 temp[0].delete();
-            throw new IOException("This PDF is password-protected. anyViewer can't open protected PDFs yet.");
+            throw new IOException("This PDF is password-protected. Protected PDFs can't be opened yet.");
         } catch (Exception e) {
             try { fd.close(); } catch (Exception ignored) { }
             if (temp[0] != null) //noinspection ResultOfMethodCallIgnored
                 temp[0].delete();
             throw new IOException(src.ext().equals("ai")
-                ? "This Illustrator file wasn't saved with PDF compatibility, so anyViewer can't show it."
+                ? "This Illustrator file wasn't saved with PDF compatibility, so it can't be shown."
                 : "This PDF looks damaged or isn't a real PDF.");
         }
         PdfPages p = d.pdf;

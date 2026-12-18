@@ -65,7 +65,7 @@ final class Book {
             String e = new String(enc, StandardCharsets.UTF_8);
             // Font obfuscation is harmless; anything else means DRM.
             if (e.contains("EncryptedData") && !e.contains("obfuscation") && !e.contains("font"))
-                throw new IOException("This e-book is copy-protected (DRM). anyViewer can only show DRM-free e-books.");
+                throw new IOException("This e-book is copy-protected (DRM). Only DRM-free e-books can be shown.");
         }
         String opfPath = null;
         XmlPullParser p = parser(z.get("META-INF/container.xml"));

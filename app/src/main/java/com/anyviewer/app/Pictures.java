@@ -53,7 +53,7 @@ final class Pictures {
                     + "so it only contains a small preview.";
             if (thumb != null) { show(d, thumb, "jpg", note); return; }
             throw new IOException("This Photoshop file was saved without \u201cMaximize compatibility\u201d, "
-                    + "so it has no stored picture that anyViewer can show.");
+                    + "so it has no stored picture to show.");
         }
         showPixels(d, img.argb, img.width, img.height, null);
     }

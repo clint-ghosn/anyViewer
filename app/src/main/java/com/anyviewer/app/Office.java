@@ -40,7 +40,7 @@ final class Office {
             return odf(z, mime);
         }
         if (z.containsKey("META-INF/container.xml")) {
-            return "<div class=\"card\"><h2>E-book (EPUB)</h2><p>anyViewer can't show e-books yet.</p></div>";
+            return "<div class=\"card\"><h2>E-book (EPUB)</h2><p>This e-book can't be shown yet.</p></div>";
         }
         return null;
     }

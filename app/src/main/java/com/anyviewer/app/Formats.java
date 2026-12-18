@@ -456,7 +456,7 @@ final class Formats {
             }
             sb.append("</ul>");
         }
-        sb.append("<p class=\"muted\">anyViewer only shows information about this app; it doesn't install it.</p></div>");
+        sb.append("<p class=\"muted\">Showing information about this app only. Nothing is installed.</p></div>");
         return sb.toString();
     }
 
@@ -494,7 +494,7 @@ final class Formats {
         }
         StringBuilder sb = new StringBuilder();
         if (text.contains("PRIVATE KEY-----"))
-            sb.append("<div class=\"card warn\">This file also contains a <b>private key</b>. anyViewer doesn't display it. Keep this file secret.</div>");
+            sb.append("<div class=\"card warn\">This file also contains a <b>private key</b>, which isn't displayed. Keep this file secret.</div>");
         SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd HH:mm 'UTC'", Locale.US);
         f.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
         int n = 0;

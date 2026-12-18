@@ -187,6 +187,19 @@ wait $REC
 adb pull /sdcard/loading.mp4 "$OUT/loading.mp4" > /dev/null
 shot 33-loaded-nef 2
 
+# The "What files can you view?" sheet, top and bottom.
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/.MainActivity
+sleep 3
+adb shell input swipe 540 1800 540 300 300
+adb shell input swipe 540 1800 540 300 300
+sleep 1
+tap_label "What files can you view?"
+shot 34-formats-sheet 3
+adb shell input swipe 540 2000 540 900 300
+shot 35-formats-sheet-end 2
+adb shell input keyevent KEYCODE_BACK
+
 # A few files again in dark mode, to check the night colours.
 adb shell cmd uimode night yes
 for n in sample.xlsx readme.md meeting.eml inner.zip book.epub song.mp3 multi.pdf events.ics; do

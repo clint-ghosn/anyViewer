@@ -383,12 +383,12 @@ public class MainActivity extends Activity implements Home.Callbacks {
         if (low.contains("password") || low.contains("drm") || low.contains("copy-protected"))
             return Doc.problem("This file is locked", Html.esc(m), true);
         if (t instanceof SecurityException || (src == null && (t instanceof java.io.FileNotFoundException || low.contains("permission"))))
-            return Doc.problem("anyViewer can't reach this file any more",
+            return Doc.problem("This file can't be reached any more",
                 "It came from another app, which only allowed access while it was open. Open it again from that app, or choose it with Open a file.", false);
         if (low.contains("damaged"))
             return Doc.problem("This file looks damaged", Html.esc(m), false);
         if (low.contains("can't") || low.contains("not supported") || low.contains("isn't supported") || low.contains("doesn't know"))
-            return Doc.problem("anyViewer can't show this yet", Html.esc(m), false);
+            return Doc.problem("This file type can't be shown yet", Html.esc(m), false);
         if (low.equals("cancelled."))
             return Doc.problem("Opening was cancelled", "Nothing was changed.", false);
         return Doc.problem("This file couldn't be opened", Html.esc(m.isEmpty() ? t.getClass().getSimpleName() : m), false);
@@ -546,8 +546,11 @@ public class MainActivity extends Activity implements Home.Callbacks {
             sb.setSpan(new StyleSpan(Typeface.BOLD), start, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             sb.append(f[1]).append("\n\n");
         }
-        sb.append("Not yet: old Office files (.doc, .xls, .ppt), 7z and RAR, password-protected PDFs and ZIPs, DRM-protected e-books.");
-        Sheets.info(this, "What anyViewer can open", sb, null, null);
+        int soon = sb.length();
+        sb.append("\u2731 Coming soon\n");
+        sb.setSpan(new StyleSpan(Typeface.BOLD), soon, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.append("Old Office files (.doc, .xls, .ppt) \u00b7 Outlook email (.msg) \u00b7 Password-protected PDFs \u00b7 Kindle and FB2 e-books \u00b7 CBZ comics \u00b7 Subtitles \u00b7 7z, XZ and BZ2 archives \u00b7 ISO disc images \u00b7 3D models \u00b7 GPS routes");
+        Sheets.info(this, "What files can you view?", sb, null, null);
     }
 
     @Override
@@ -567,7 +570,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
 
     @Override
     public void clearRecents() {
-        Sheets.info(this, "Clear recent files?", "This only clears anyViewer's list. Your files stay where they are, and pinned files stay on the home screen.",
+        Sheets.info(this, "Clear recent files?", "This only clears the list. Your files stay where they are, and pinned files stay on the home screen.",
                 "Clear the list", () -> { recents.clearUnpinned(); home.refresh(); });
     }
 
@@ -682,7 +685,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
         if (d.findable || d.pdf != null) acts.add(new Sheets.Action("Find in this file", R.drawable.ic_s_find, this::showFind));
 
         String subtitle = d.pdf != null ? "You're on page " + (currentPage + 1) + " of " + d.pdf.count : d.subtitle;
-        String footer = src.uri != null && !d.problem ? "Always open " + plural(kindLabel(kind)) + " in anyViewer" : null;
+        String footer = src.uri != null && !d.problem ? "Open " + plural(kindLabel(kind)) + " here by default" : null;
         Sheets.details(this, kind, src.name, subtitle, facts, acts, footer, () -> defaultHelp(plural(kindLabel(kind))));
     }
 
@@ -693,12 +696,12 @@ public class MainActivity extends Activity implements Home.Callbacks {
     }
 
     private void defaultHelp(String what) {
-        Sheets.info(this, "Always open " + what + " in anyViewer",
+        Sheets.info(this, "Open " + what + " here by default",
                 "1.  Open one from your Files app, a download or an email.\n"
                 + "2.  When Android asks which app to use, choose anyViewer.\n"
                 + "3.  Tap Always.\n\n"
                 + "If another app already opens them automatically, open that app's settings, tap \u201cOpen by default\u201d and clear its defaults first.",
-                "Open anyViewer's settings", () -> {
+                "Open app settings", () -> {
                     try {
                         startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
                     } catch (ActivityNotFoundException ignored) { }

@@ -100,11 +100,11 @@ final class Tiff {
         long[] extra = t.get(338);
 
         if (compression == 6 || compression == 7)
-            throw new IOException("This TIFF uses JPEG compression, which anyViewer can't read yet.");
+            throw new IOException("JPEG-compressed TIFFs can't be shown yet.");
         if (compression == 2 || compression == 3 || compression == 4)
-            throw new IOException("This is a fax-style (CCITT) TIFF, which anyViewer can't read yet.");
+            throw new IOException("Fax-style (CCITT) TIFFs can't be shown yet.");
         if (compression != 1 && compression != 5 && compression != 8 && compression != 32946 && compression != 32773)
-            throw new IOException("This TIFF uses a compression anyViewer doesn't know (" + compression + ").");
+            throw new IOException("This TIFF uses a compression that can't be read yet (" + compression + ").");
         if (sampleFormat == 3 || (bps != 1 && bps != 2 && bps != 4 && bps != 8 && bps != 16))
             throw new IOException("This TIFF's colour depth isn't supported yet.");
         if (photometric == 6) photometric = 2;   // uncompressed YCbCr is rare; treat as RGB

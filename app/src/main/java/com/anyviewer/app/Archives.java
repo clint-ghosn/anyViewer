@@ -60,7 +60,7 @@ final class Archives {
             }
         } catch (ZipException e) {
             String msg = String.valueOf(e.getMessage()).toLowerCase(java.util.Locale.ROOT);
-            if (msg.contains("encrypt")) throw new IOException("This ZIP is password-protected. anyViewer can't open protected archives.");
+            if (msg.contains("encrypt")) throw new IOException("This ZIP is password-protected. Protected archives can't be opened yet.");
             if (m.isEmpty()) throw new IOException("This ZIP file looks damaged.");
         }
         return m;
