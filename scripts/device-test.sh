@@ -176,14 +176,16 @@ open_uri "content://$PKG.testfiles/locked.pdf"
 shot 31-locked-pdf 6
 
 adb shell am force-stop $PKG
-# A 60 MB file read through a slow stream, so the loading screen has time to show.
-adb shell "run-as $PKG sh -c 'cd files/test && cat space.nef space.nef space.nef space.nef space.nef space.nef > big.nef'"
+# A 120 MB file read through a slow stream, recorded on video so the loading screen can be checked.
+adb shell "run-as $PKG sh -c 'cd files/test && for i in 1 2 3 4 5 6 7 8 9 10 11 12; do cat space.nef; done > big.nef'"
+adb shell am force-stop $PKG
+adb shell "screenrecord --time-limit 12 /sdcard/loading.mp4" &
+REC=$!
+sleep 1
 adb shell am start -a android.intent.action.VIEW -d "content://$PKG.testfiles/pipe/big.nef" -n $PKG/.MainActivity
-sleep 1.2
-adb exec-out screencap -p > "$OUT/32-loading-a.png"
-sleep 0.7
-adb exec-out screencap -p > "$OUT/32-loading-b.png"
-shot 33-loaded-nef 8
+wait $REC
+adb pull /sdcard/loading.mp4 "$OUT/loading.mp4" > /dev/null
+shot 33-loaded-nef 2
 
 # A few files again in dark mode, to check the night colours.
 adb shell cmd uimode night yes
