@@ -30,6 +30,7 @@ adb shell input text "anyviewer"
 adb shell input keyevent KEYCODE_ENTER
 shot p3-opened 9
 dump p3-opened
+shot p3b-opened-later 5
 open_uri "content://$PKG.testfiles/multi.pdf"
 shot p4-normal-pdf 6
 open_uri "content://$PKG.testfiles/sample.doc"

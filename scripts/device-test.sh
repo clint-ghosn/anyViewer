@@ -200,7 +200,10 @@ open_uri "content://$PKG.testfiles/pipe/disc.iso"
 shot 40-iso-pipe 7
 open_uri "content://$PKG.testfiles/disc.iso"
 shot 41-iso-root 6
-adb shell uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1; adb shell cat /data/local/tmp/ui.xml > $OUT/iso-ui.xml
+adb shell input tap 540 1158
+shot 41b-iso-documents 5
+adb shell input keyevent KEYCODE_BACK
+shot 41c-iso-back 4
 # A ZIP too big for memory (170 MB), read piece by piece.
 python3 - <<'PY'
 import zipfile, os
@@ -218,6 +221,10 @@ shot 43-big-zip-pipe 20
 adb shell "run-as $PKG sh -c 'ls -la cache'" > $OUT/cache-after-bigzip.txt
 open_uri "content://$PKG.testfiles/outlook.msg"
 shot 44-msg 6
+adb shell input tap 540 888
+shot 44b-msg-attached-email 7
+adb shell input keyevent KEYCODE_BACK
+shot 44c-msg-back 5
 open_uri "content://$PKG.testfiles/locked-pw.pdf"
 shot 45-locked-pw-api34 6
 

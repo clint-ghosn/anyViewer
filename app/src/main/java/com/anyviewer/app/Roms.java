@@ -191,7 +191,7 @@ final class Roms {
             default: throw new IOException("This file type can't be shown.");
         }
         if (title == null || title.trim().isEmpty()) title = src.name.replaceFirst("\\.[^.]+$", "");
-        d.subtitle = console + " ROM";
+        d.subtitle = shortName(kind) + " ROM";
         StringBuilder sb = new StringBuilder("<div class=\"card contact\">");
         if (icon != null) sb.append("<img class=\"avatar pixel\" src=\"").append(Html.resUrl(icon)).append("\" alt=\"\">");
         sb.append("<h3>").append(Html.esc(title.trim())).append("</h3>")
@@ -203,6 +203,19 @@ final class Roms {
     }
 
     private static String row(String k, String v) { return Formats.row(k, v); }
+
+    private static String shortName(String kind) {
+        switch (kind) {
+            case NES: return "NES";
+            case SNES: return "Super Nintendo";
+            case GB: return "Game Boy";
+            case GBA: return "Game Boy Advance";
+            case N64: return "Nintendo 64";
+            case GENESIS: return "Genesis / Mega Drive";
+            case NDS: return "Nintendo DS";
+            default: return "Game";
+        }
+    }
 
     // ---------- Android firmware packages ----------
 
@@ -324,7 +337,7 @@ final class Roms {
         byte[] o = h.clone();
         if (magic == 0x12408037) {          // byte-swapped pairs
             for (int i = 0; i + 1 < o.length; i += 2) { byte t = o[i]; o[i] = o[i + 1]; o[i + 1] = t; }
-        } else if (magic == 0x40123780) {   // little-endian words
+        } else if (magic == 0x80371240) {   // little-endian words (.n64)
             for (int i = 0; i + 3 < o.length; i += 4) {
                 byte a = o[i], b = o[i + 1];
                 o[i] = o[i + 3]; o[i + 1] = o[i + 2]; o[i + 2] = b; o[i + 3] = a;
