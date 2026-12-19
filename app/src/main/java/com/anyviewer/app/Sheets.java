@@ -320,10 +320,7 @@ final class Sheets {
         pw.setOnEditorActionListener((v, actionId, e) -> { go.run(); return true; });
         col.addView(brassButton(a, "Open", go));
         Window w = d.getWindow();
-        if (w != null) {
-            w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
-            w.addFlags(WindowManager.LayoutParams.FLAG_SECURE);   // keeps the password out of screenshots and recents
-        }
+        if (w != null) w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
         d.show();
         pw.requestFocus();
     }
