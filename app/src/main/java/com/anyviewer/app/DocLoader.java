@@ -64,11 +64,18 @@ final class DocLoader {
             return inner2;
         }
         if (Archives.isTar(head) || ext.equals("tar")) return listing(d, Archives.untar(src.readAll()), "TAR archive");
-        if (head.length >= 4 && (head[0] & 0xff) == 0xD0 && (head[1] & 0xff) == 0xCF
-                && (head[2] & 0xff) == 0x11 && (head[3] & 0xff) == 0xE0) {
-            return Doc.problem("This file type can't be shown yet",
-                "This is an old Office or Outlook file (.doc, .xls, .ppt or .msg). Support is coming soon. Until then, "
-                + "another app may open it, or it can be saved as .docx, .xlsx or .pptx.", false);
+        if (Cfb.is(head)) {
+            Doc office = oldOffice(src, d);
+            if (office != null) return office;
+        }
+        if (DISC.contains(ext) || "application/x-iso9660-image".equals(mime)) {
+            Doc disc = disc(src, d);
+            if (disc != null) return disc;
+        }
+        String rom = Roms.detect(head, ext);
+        if (rom != null) {
+            try { d.html = Html.page(Roms.render(src, rom, d), ""); return d; }
+            catch (IOException notRom) { if (!Roms.SNES.equals(rom)) throw notRom; }
         }
         if (RAW.contains(ext)) { Pictures.raw(d, src.readAll()); return d; }
         if (Tiff.isTiff(head) || ext.equals("tif") || ext.equals("tiff")) {
@@ -164,6 +171,23 @@ final class DocLoader {
         return d;
     }
 
+    /** Word, Excel and PowerPoint 97–2003, and Outlook messages: all are Microsoft compound files. */
+    private static Doc oldOffice(Source src, Doc d) throws Exception {
+        Cfb cfb = new Cfb(src.readAll());
+        String body;
+        if (cfb.get("WordDocument") != null) body = OldWord.render(cfb, d);
+        else if (cfb.get("Workbook") != null || cfb.get("Book") != null) body = OldExcel.render(cfb, d);
+        else if (cfb.get("PowerPoint Document") != null || cfb.get("PP40") != null) body = OldPowerPoint.render(cfb, d);
+        else if (OutlookMsg.looksLikeMsg(cfb)) {
+            d.html = Html.page(Mail.render(OutlookMsg.toEml(cfb), d), "");
+            return d;
+        } else if (cfb.get("EncryptedPackage") != null) {
+            throw new IOException("This file is password-protected. Protected Office files can't be opened yet.");
+        } else return null;   // some other compound file: falls through to the raw view
+        d.html = Html.page(body, "");
+        return d;
+    }
+
     /** Everything that is a ZIP inside: Office, OpenDocument, EPUB, APK, design files, plain archives. */
     private static Doc zipBased(Source src, Doc d) throws Exception {
         String ext = src.ext();
@@ -175,8 +199,10 @@ final class DocLoader {
             } finally { //noinspection ResultOfMethodCallIgnored
                 tmp.delete(); }
         }
-        Map<String, byte[]> zip = Archives.unzip(src.readAll());
+        Map<String, byte[]> zip = src.size > BIG_ZIP ? bigZip(src) : Archives.unzip(src.readAll());
         d.res = zip;
+        String firmware = Roms.firmware(zip, d);
+        if (firmware != null) { d.intro = firmware; return listing(d, zip, null); }
         if (Book.isEpub(zip)) {
             d.html = Book.render(zip, d);
             return d;
@@ -192,7 +218,7 @@ final class DocLoader {
                 return p;
             }
         }
-        if (Formats.looksLikeApk(zip)) {
+        if (!(zip instanceof Packed) && Formats.looksLikeApk(zip)) {
             File tmp = src.toTempFile("apk-");
             try {
                 String body = Formats.apk(src.ctx, tmp, d);
@@ -210,11 +236,97 @@ final class DocLoader {
         d.archive = true;
         d.archiveName = d.title;
         d.dir = Archives.soleFolder(files);
-        int n = 0;
-        for (String k : files.keySet()) if (!k.startsWith("__MACOSX/") && !k.endsWith(".DS_Store")) n++;
-        d.subtitle = what + " \u00b7 " + n + (n == 1 ? " file" : " files");
-        d.html = Html.page(Archives.listing(files, d.dir, d.title), "");
+        if (what != null) {
+            int n = 0;
+            for (String k : files.keySet()) if (!k.startsWith("__MACOSX/") && !k.endsWith(".DS_Store")) n++;
+            d.subtitle = what + " \u00b7 " + n + (n == 1 ? " file" : " files");
+        }
+        d.html = Archives.page(d, d.dir);
         return d;
+    }
+
+    // ---------- Large containers, read piece by piece ----------
+
+    private static final long BIG_ZIP = 160L * 1024 * 1024;
+
+    /** A random-access view of the file (a temporary copy only when the other app can't seek). */
+    private static Packed.Reader reader(Source src, Packed into) throws IOException {
+        File[] temp = new File[1];
+        ParcelFileDescriptor fd = src.openFd(temp);
+        java.io.FileInputStream in = new java.io.FileInputStream(fd.getFileDescriptor());
+        java.nio.channels.FileChannel ch = in.getChannel();
+        into.owned.add(ch);
+        into.owned.add(in);
+        into.owned.add(fd);
+        into.tempFile = temp[0];
+        return (pos, b, off, len) -> ch.read(ByteBuffer.wrap(b, off, len), pos);
+    }
+
+    private static final java.util.Set<String> DISC = new java.util.HashSet<>(java.util.Arrays.asList(
+        "iso", "udf", "cdr", "toast", "img"));
+
+    /** Disc images: null if it isn't one after all. */
+    private static Doc disc(Source src, Doc d) throws IOException {
+        Iso iso = new Iso(null);
+        Iso real;
+        try {
+            Packed.Reader r = reader(src, iso);
+            if (!Iso.looksLikeIso(r)) { iso.close(); return null; }
+            real = new Iso(r);
+            real.owned.addAll(iso.owned);
+            real.tempFile = iso.tempFile;
+            iso.owned.clear();
+            iso.tempFile = null;
+            real.read();
+        } catch (IOException e) {
+            iso.close();
+            throw e;
+        }
+        d.intro = real.intro(d, src.name, src.size);
+        return listing(d, real, null);
+    }
+
+    /** ZIP files too big to hold in memory: entries are read when opened. */
+    private static Packed bigZip(Source src) throws IOException {
+        Packed[] holder = new Packed[1];
+        java.util.zip.ZipFile[] zf = new java.util.zip.ZipFile[1];
+        Packed p = new Packed() {
+            @Override java.io.InputStream open(String key) throws IOException {
+                java.util.zip.ZipEntry e = zf[0].getEntry(key);
+                if (e == null) throw new IOException("Not found");
+                return zf[0].getInputStream(e);
+            }
+        };
+        holder[0] = p;
+        File[] temp = new File[1];
+        ParcelFileDescriptor fd = src.openFd(temp);
+        p.owned.add(fd);
+        p.tempFile = temp[0];
+        File f = temp[0] != null ? temp[0] : new File("/proc/self/fd/" + fd.getFd());
+        try {
+            try {
+                zf[0] = new java.util.zip.ZipFile(f, StandardCharsets.UTF_8);
+                list(zf[0], p);
+            } catch (IllegalArgumentException badName) {
+                zf[0].close();
+                p.sizes.clear();
+                zf[0] = new java.util.zip.ZipFile(f, Charset.forName("windows-31j"));
+                list(zf[0], p);
+            }
+        } catch (IOException e) {
+            p.close();
+            throw new IOException("This ZIP file looks damaged.");
+        }
+        p.owned.add(0, zf[0]);
+        return p;
+    }
+
+    private static void list(java.util.zip.ZipFile zf, Packed p) {
+        java.util.Enumeration<? extends java.util.zip.ZipEntry> en = zf.entries();
+        while (en.hasMoreElements()) {
+            java.util.zip.ZipEntry e = en.nextElement();
+            if (!e.isDirectory()) p.sizes.put(e.getName(), Math.max(0, e.getSize()));
+        }
     }
 
     /** EPS files with a binary header carry a TIFF preview picture. */
@@ -238,12 +350,13 @@ final class DocLoader {
         File[] temp = new File[1];
         ParcelFileDescriptor fd = src.openFd(temp);
         try {
-            d.pdf = new PdfPages(fd, temp[0]);
+            d.pdf = new PdfPages(fd, temp[0], src.password);
         } catch (SecurityException e) {
             try { fd.close(); } catch (Exception ignored) { }
             if (temp[0] != null) //noinspection ResultOfMethodCallIgnored
                 temp[0].delete();
-            throw new IOException("This PDF is password-protected. Protected PDFs can't be opened yet.");
+            if (PdfPages.passwordsSupported()) throw new PdfPasswordNeeded(src.password != null);
+            throw new IOException("This PDF is password-protected. Protected PDFs can be opened on Android 15 and later.");
         } catch (Exception e) {
             try { fd.close(); } catch (Exception ignored) { }
             if (temp[0] != null) //noinspection ResultOfMethodCallIgnored
@@ -269,6 +382,15 @@ final class DocLoader {
             + "window.addEventListener('scroll',upd,{passive:true});upd();</script>");
         d.html = Html.page(sb.toString(), "pdf");
         d.scripts = true;
+    }
+
+    /** A locked PDF that this device can open once the password is typed. */
+    static final class PdfPasswordNeeded extends IOException {
+        final boolean wrong;
+        PdfPasswordNeeded(boolean wrong) {
+            super(wrong ? "That password didn't work." : "This PDF is password-protected.");
+            this.wrong = wrong;
+        }
     }
 
     /** The page grid (design A2 "Pages"): small pictures of every page; tapping one jumps there. */

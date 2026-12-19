@@ -194,9 +194,36 @@ wait $REC
 adb pull /sdcard/loading.mp4 "$OUT/loading.mp4" > /dev/null
 shot 33-loaded-nef 2
 
+# ================= v1.3: disc images, big ZIPs, Outlook, firmware =================
+# Disc image through a non-seekable stream (copied to a temporary file first).
+open_uri "content://$PKG.testfiles/pipe/disc.iso"
+shot 40-iso-pipe 7
+open_uri "content://$PKG.testfiles/disc.iso"
+shot 41-iso-root 6
+adb shell uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1; adb shell cat /data/local/tmp/ui.xml > $OUT/iso-ui.xml
+# A ZIP too big for memory (170 MB), read piece by piece.
+python3 - <<'PY'
+import zipfile, os
+with zipfile.ZipFile('/tmp/big.zip', 'w', zipfile.ZIP_STORED) as z:
+    z.write('testdata/readme.md', 'readme.md')
+    z.write('testdata/photo.jpg', 'pictures/photo.jpg')
+    z.writestr('data/filler.bin', os.urandom(170 * 1024 * 1024))
+PY
+adb push /tmp/big.zip /data/local/tmp/big.zip > /dev/null
+adb shell "run-as $PKG sh -c 'cp /data/local/tmp/big.zip files/test/big.zip'"
+open_uri "content://$PKG.testfiles/big.zip"
+shot 42-big-zip 12
+open_uri "content://$PKG.testfiles/pipe/big.zip"
+shot 43-big-zip-pipe 20
+adb shell "run-as $PKG sh -c 'ls -la cache'" > $OUT/cache-after-bigzip.txt
+open_uri "content://$PKG.testfiles/outlook.msg"
+shot 44-msg 6
+open_uri "content://$PKG.testfiles/locked-pw.pdf"
+shot 45-locked-pw-api34 6
+
 # A few files again in dark mode, to check the night colours.
 adb shell cmd uimode night yes
-for n in sample.xlsx readme.md meeting.eml inner.zip book.epub song.mp3 multi.pdf events.ics; do
+for n in sample.xlsx readme.md meeting.eml inner.zip book.epub song.mp3 multi.pdf events.ics sample.doc homebrew.nds disc.iso; do
   open_uri "content://$PKG.testfiles/$n"
   shot "dark-$n"
 done

@@ -30,11 +30,21 @@ final class Source {
     final long size;     // -1 if unknown
     final Uri uri;       // set for files from other apps
     final byte[] data;   // set for files inside other files
+    final Packed packed; // set for files inside a large container, read when needed
+    final String key;
     /** Bytes read so far, for the loading screen's progress bar. */
     volatile long readSoFar;
     volatile boolean cancelled;
+    /** A PDF password typed by the user for this opening only; never stored. */
+    volatile String password;
 
     private Source(Context ctx, String name, String mime, long size, Uri uri, byte[] data) {
+        this(ctx, name, mime, size, uri, data, null, null);
+    }
+
+    private Source(Context ctx, String name, String mime, long size, Uri uri, byte[] data, Packed packed, String key) {
+        this.packed = packed;
+        this.key = key;
         this.ctx = ctx.getApplicationContext();
         this.name = name;
         this.mime = mime;
@@ -68,10 +78,23 @@ final class Source {
         return new Source(ctx, n, null, data.length, null, data);
     }
 
+    static Source fromPacked(Context ctx, Packed p, String key) {
+        String n = key.substring(key.lastIndexOf('/') + 1);
+        return new Source(ctx, n, null, p.sizeOf(key), null, null, p, key);
+    }
+
+    /** Files inside other files: from memory, or from a large container. */
+    static Source inner(Context ctx, java.util.Map<String, byte[]> files, String key) {
+        if (files instanceof Packed) return ((Packed) files).containsKey(key) ? fromPacked(ctx, (Packed) files, key) : null;
+        byte[] b = files.get(key);
+        return b == null ? null : fromBytes(ctx, key, b);
+    }
+
     String ext() { return Html.ext(name); }
 
     InputStream open() throws IOException {
         if (data != null) return new ByteArrayInputStream(data);
+        if (packed != null) return packed.open(key);
         InputStream in = ctx.getContentResolver().openInputStream(uri);
         if (in == null) throw new FileNotFoundException("Couldn't read this file.");
         return in;
@@ -87,6 +110,32 @@ final class Source {
             byte[] buf = new byte[n];
             int got = 0, r;
             while (got < n && (r = in.read(buf, got, n - got)) > 0) got += r;
+            byte[] out = new byte[got];
+            System.arraycopy(buf, 0, out, 0, got);
+            return out;
+        }
+    }
+
+    /** {@code len} bytes starting at {@code offset} (fewer at the end of the file). */
+    byte[] range(long offset, int len) throws IOException {
+        if (offset < 0 || len <= 0) return new byte[0];
+        if (data != null) {
+            if (offset >= data.length) return new byte[0];
+            byte[] out = new byte[(int) Math.min(len, data.length - offset)];
+            System.arraycopy(data, (int) offset, out, 0, out.length);
+            return out;
+        }
+        try (InputStream in = open()) {
+            long skipped = 0;
+            while (skipped < offset) {
+                long k = in.skip(offset - skipped);
+                if (k <= 0) { if (in.read() < 0) return new byte[0]; k = 1; }
+                skipped += k;
+            }
+            byte[] buf = new byte[len];
+            int got = 0, n;
+            while (got < len && (n = in.read(buf, got, len - got)) > 0) got += n;
+            if (got == len) return buf;
             byte[] out = new byte[got];
             System.arraycopy(buf, 0, out, 0, got);
             return out;

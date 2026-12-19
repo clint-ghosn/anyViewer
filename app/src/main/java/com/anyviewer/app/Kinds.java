@@ -8,7 +8,7 @@ final class Kinds {
         if (d.pdf != null) return "PDF";
         if (d.media != null) return d.audio ? "AUD" : "VID";
         if (d.image) return "IMG";
-        if (d.archive) return "ZIP";
+        if (d.archive) return d.res instanceof Iso ? "DISC" : "ZIP";
         return ofExt(ext);
     }
 
@@ -25,7 +25,10 @@ final class Kinds {
             case "xls": case "xlsx": case "ods": case "csv": case "tsv": case "numbers": case "sqlite": case "db": return "XLS";
             case "ppt": case "pptx": case "odp": case "key": return "PPT";
             case "epub": return "BOOK";
-            case "eml": return "MAIL";
+            case "eml": case "msg": return "MAIL";
+            case "iso": case "udf": case "cdr": case "toast": return "DISC";
+            case "nes": case "sfc": case "smc": case "gb": case "gbc": case "gba": case "n64": case "z64": case "v64":
+            case "gen": case "smd": case "nds": return "ROM";
             case "html": case "htm": case "xhtml": return "WEB";
             case "vcf": return "CARD";
             case "ics": return "CAL";
@@ -44,7 +47,8 @@ final class Kinds {
             case "PPT": return 0xFFA8551F;
             case "IMG": return 0xFF7B5A14;
             case "VID": case "AUD": return 0xFF6B3A5A;
-            case "ZIP": return 0xFF5A4A6B;
+            case "ZIP": case "DISC": return 0xFF5A4A6B;
+            case "ROM": return 0xFF4A5A2A;
             case "BOOK": return 0xFF3B2A1A;
             case "MAIL": case "CAL": case "CARD": return 0xFF2F5F6B;
             default: return 0xFF5A4A3A;

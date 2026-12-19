@@ -307,7 +307,7 @@ final class Office {
 
     // ---------- Excel (.xlsx) ----------
 
-    private static final int K_NONE = 0, K_DATE = 1, K_TIME = 2, K_DATETIME = 3, K_PERCENT = 4;
+    static final int K_NONE = 0, K_DATE = 1, K_TIME = 2, K_DATETIME = 3, K_PERCENT = 4;
 
     private static String xlsx(Map<String, byte[]> z, String main, Doc d) throws Exception {
         Map<String, String> rel = rels(z, main);
@@ -381,7 +381,7 @@ final class Office {
         return kinds;
     }
 
-    private static int classify(int id, String code) {
+    static int classify(int id, String code) {
         if (code == null) {
             if (id >= 14 && id <= 17) return K_DATE;
             if ((id >= 18 && id <= 21) || (id >= 45 && id <= 47) || (id >= 32 && id <= 35) || id == 55 || id == 56) return K_TIME;
@@ -392,6 +392,8 @@ final class Office {
         }
         String c = code.replaceAll("\"[^\"]*\"", "").replaceAll("\\[[^\\]]*\\]", "")
             .replaceAll("\\\\.", "").toLowerCase(Locale.ROOT);
+        int semi = c.indexOf(';');
+        if (semi > 0) c = c.substring(0, semi);   // the format for positive numbers decides
         if (c.contains("general") || c.contains("@")) return K_NONE;
         if (c.contains("%")) return K_PERCENT;
         if (c.contains("0") || c.contains("#") || c.contains("?")) return K_NONE;   // plain number formats
@@ -450,7 +452,7 @@ final class Office {
         return g;
     }
 
-    private static String number(String raw, int kind) {
+    static String number(String raw, int kind) {
         double v;
         try { v = Double.parseDouble(raw.trim()); } catch (Exception e) { return raw; }
         if (Double.isNaN(v) || Double.isInfinite(v)) return raw;

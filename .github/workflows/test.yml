@@ -11,7 +11,7 @@ permissions:
 jobs:
   emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -42,6 +42,15 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: bash scripts/device-test.sh
+      - name: Password-protected PDF on Android 15
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash scripts/password-test.sh
       - name: Publish screenshots to the test-results branch
         if: always()
         run: |

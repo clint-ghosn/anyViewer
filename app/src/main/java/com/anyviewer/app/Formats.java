@@ -205,7 +205,7 @@ final class Formats {
         return kind == null ? def : def + " (" + kind.toLowerCase(Locale.ROOT) + ")";
     }
 
-    private static String row(String label, String valueHtml) {
+    static String row(String label, String valueHtml) {
         return "<div class=\"kv\"><span class=\"muted\">" + Html.esc(label) + "</span><span>" + valueHtml + "</span></div>";
     }
 

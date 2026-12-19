@@ -185,7 +185,7 @@ final class Archives {
             if (slash >= 0) {
                 long[] info = folders.computeIfAbsent(rest.substring(0, slash), x -> new long[2]);
                 info[0]++;
-                info[1] += files.get(k).length;
+                info[1] += sizeOf(files, k);
             } else if (Html.browserImage(k)) photos.add(k);
             else others.add(k);
         }
@@ -234,7 +234,7 @@ final class Archives {
                 sb.append("<div class=\"row file\"><a class=\"open\" href=\"").append(Html.openUrl(p)).append("\">")
                   .append("<span class=\"seal\" style=\"background:#").append(String.format("%06X", Kinds.color(kind) & 0xFFFFFF)).append("\">")
                   .append(Html.esc(kind)).append("</span><span class=\"name\">").append(Html.esc(name)).append("<br><span class=\"muted\">")
-                  .append(Html.size(files.get(p).length)).append("</span></span></a><a class=\"menu\" href=\"").append(actUrl(p))
+                  .append(Html.size(sizeOf(files, p))).append("</span></span></a><a class=\"menu\" href=\"").append(actUrl(p))
                   .append("\" aria-label=\"Share or save ").append(Html.esc(name)).append("\">\u22ee</a></div>");
             }
             sb.append("</div>");
@@ -242,6 +242,19 @@ final class Archives {
         if (folders.isEmpty() && photos.isEmpty() && others.isEmpty()) sb.append("<div class=\"card\">This folder is empty.</div>");
         if (dir.isEmpty()) sb.append("<p class=\"muted center\">").append(total).append(total == 1 ? " file" : " files").append(" in this archive</p>");
         return sb.toString();
+    }
+
+    static long sizeOf(Map<String, byte[]> files, String key) {
+        if (files instanceof Packed) return ((Packed) files).sizeOf(key);
+        byte[] b = files.get(key);
+        return b == null ? 0 : b.length;
+    }
+
+    /** The page for one folder, with the archive's intro card above its top folder. */
+    static String page(Doc d, String dir) {
+        String body = listing(d.res, dir, d.archiveName);
+        if (d.intro != null && dir.equals(soleFolder(d.res))) body = d.intro + body;
+        return Html.page(body, "");
     }
 
     static String dirUrl(String dir) { return "/dir/" + android.net.Uri.encode(dir, "/"); }

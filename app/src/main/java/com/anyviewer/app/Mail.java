@@ -249,7 +249,7 @@ final class Mail {
     }
 
     private static void flatten(Part p, List<Part> out) {
-        if (p.children.isEmpty()) out.add(p);
+        if (p.children.isEmpty() || p.type().equals("message/rfc822")) out.add(p);   // an attached e-mail stays one attachment
         else for (Part c : p.children) flatten(c, out);
     }
 

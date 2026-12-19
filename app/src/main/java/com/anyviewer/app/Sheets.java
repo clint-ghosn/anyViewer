@@ -290,6 +290,44 @@ final class Sheets {
         num.requestFocus();
     }
 
+    interface PasswordChosen { void open(String password); }
+
+    /** Asks for a document's password. Nothing typed here is stored. */
+    static void password(Activity a, String name, boolean wrong, PasswordChosen chosen) {
+        Object[] s = sheet(a);
+        Dialog d = (Dialog) s[0];
+        LinearLayout col = (LinearLayout) s[1];
+        col.addView(header(a, null, wrong ? "Wrong password" : "Enter password", wrong ? "That password didn't open " + name + ". Try again." : name));
+        EditText pw = new EditText(a);
+        pw.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        pw.setTextSize(20);
+        pw.setTextColor(ink(a));
+        pw.setHintTextColor(muted(a));
+        pw.setHint("Password");
+        pw.setSingleLine(true);
+        pw.setImeOptions(EditorInfo.IME_ACTION_GO);
+        pw.setContentDescription("Password");
+        pw.setBackground(card(a));
+        pw.setPadding(dp(a, 12), dp(a, 10), dp(a, 12), dp(a, 10));
+        col.addView(pw, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(a, 56)));
+        col.addView(space(a, 14));
+        Runnable go = () -> {
+            String v = pw.getText().toString();
+            if (v.isEmpty()) return;
+            d.dismiss();
+            chosen.open(v);
+        };
+        pw.setOnEditorActionListener((v, actionId, e) -> { go.run(); return true; });
+        col.addView(brassButton(a, "Open", go));
+        Window w = d.getWindow();
+        if (w != null) {
+            w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+            w.addFlags(WindowManager.LayoutParams.FLAG_SECURE);   // keeps the password out of screenshots and recents
+        }
+        d.show();
+        pw.requestFocus();
+    }
+
     static Button brassButton(Activity a, String text, Runnable run) {
         Button b = new Button(a);
         b.setText(text);

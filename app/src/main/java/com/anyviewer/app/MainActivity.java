@@ -121,6 +121,8 @@ public class MainActivity extends Activity implements Home.Callbacks {
     /** Pictures next to the one on screen inside the same archive folder, for previous/next. */
     private List<String> siblings;
     private Map<String, byte[]> siblingFiles;
+    /** The large container (disc image, big ZIP) whose files may still be opened; closed when another file is opened. */
+    private Packed activePacked;
     private int siblingIndex;
     private byte[] pendingSave;
 
@@ -304,8 +306,8 @@ public class MainActivity extends Activity implements Home.Callbacks {
     /** Opens a file kept in the current document's memory and remembers where we came from. */
     private void openInner(String key) {
         Doc d = doc;
-        byte[] bytes = d == null ? null : d.res.get(key);
-        if (bytes == null) return;
+        Source inner = d == null ? null : Source.inner(this, d.res, key);
+        if (inner == null) return;
         if (current != null) history.push(new Item(current, d.dir, currentPage));
         siblings = null;
         if (d.archive && Html.browserImage(key)) {
@@ -317,7 +319,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
             siblingFiles = d.res;
             siblingIndex = siblings.indexOf(key);
         }
-        load(Source.fromBytes(this, key, bytes), null, null);
+        load(inner, null, null);
     }
 
     private void stepSibling(int delta) {
@@ -326,7 +328,8 @@ public class MainActivity extends Activity implements Home.Callbacks {
         if (i < 0 || i >= siblings.size()) return;
         siblingIndex = i;
         String key = siblings.get(i);
-        load(Source.fromBytes(this, key, siblingFiles.get(key)), null, null);
+        Source s = Source.inner(this, siblingFiles, key);
+        if (s != null) load(s, null, null);
     }
 
     /** Loads an in-memory Source or a file another app gave us (looked up on the worker thread). */
@@ -375,7 +378,25 @@ public class MainActivity extends Activity implements Home.Callbacks {
         });
     }
 
+    /** Asks for the locked PDF's password, then opens it again with it. */
+    private void askPassword(boolean wrong) {
+        final Source src = current;
+        if (src == null) return;
+        Sheets.password(this, src.name, wrong, pw -> {
+            src.password = pw;
+            src.cancelled = false;
+            load(src, null, null);
+        });
+    }
+
     private Doc problemFor(Throwable t, Source src) {
+        if (t instanceof DocLoader.PdfPasswordNeeded) {
+            Doc p = Doc.problem(((DocLoader.PdfPasswordNeeded) t).wrong ? "Wrong password" : "This PDF is locked",
+                Html.esc(t.getMessage()) + " Type its password to open it.", true, "/do/password", "Enter password");
+            p.askPassword = true;
+            p.wrongPassword = ((DocLoader.PdfPasswordNeeded) t).wrong;
+            return p;
+        }
         String m = t.getMessage() == null ? "" : t.getMessage();
         String low = m.toLowerCase(java.util.Locale.ROOT);
         if (t instanceof OutOfMemoryError || low.contains("too large"))
@@ -399,6 +420,14 @@ public class MainActivity extends Activity implements Home.Callbacks {
         doc = ready;
         if (old != null) old.close();
         current = src;
+        if (src != null && src.uri != null && ready.res != activePacked) {   // a new file from outside
+            if (activePacked != null) activePacked.close();
+            activePacked = ready.res instanceof Packed ? (Packed) ready.res : null;
+        } else if (ready.res instanceof Packed && ready.res != activePacked) {
+            if (activePacked != null) activePacked.close();
+            activePacked = (Packed) ready.res;
+        }
+        if (ready.askPassword) ui.post(() -> { if (doc == ready) askPassword(ready.wrongPassword); });
         ready.findable = !ready.problem && ready.pdf == null && !ready.image && ready.media == null && !ready.archive;
         entry = null;
         String ext = src != null ? src.ext() : "";
@@ -430,7 +459,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
             }
         }
         if (ready.archive) {
-            show(Html.page(Archives.listing(ready.res, ready.dir, ready.archiveName), ""));
+            show(Archives.page(ready, ready.dir));
         } else {
             show(ready.html);
         }
@@ -525,16 +554,17 @@ public class MainActivity extends Activity implements Home.Callbacks {
     }
 
     private static final String[][] FORMATS = {
-        {"Documents", "PDF \u00b7 Word (.docx) \u00b7 OpenDocument (.odt) \u00b7 RTF \u00b7 Markdown"},
-        {"Spreadsheets", "Excel (.xlsx) \u00b7 OpenDocument (.ods) \u00b7 CSV \u00b7 TSV \u00b7 SQLite databases"},
-        {"Presentations", "PowerPoint (.pptx) \u00b7 OpenDocument (.odp)"},
-        {"E-books & email", "EPUB \u00b7 Email (.eml) with attachments"},
+        {"Documents", "PDF, including password-protected PDFs on Android 15 and later \u00b7 Word (.docx .doc) \u00b7 OpenDocument (.odt) \u00b7 RTF \u00b7 Markdown"},
+        {"Spreadsheets", "Excel (.xlsx .xls) \u00b7 OpenDocument (.ods) \u00b7 CSV \u00b7 TSV \u00b7 SQLite databases"},
+        {"Presentations", "PowerPoint (.pptx .ppt) \u00b7 OpenDocument (.odp)"},
+        {"E-books & email", "EPUB \u00b7 Email (.eml) and Outlook (.msg) messages, with attachments"},
         {"Images", "JPG \u00b7 PNG \u00b7 GIF \u00b7 WebP \u00b7 HEIC \u00b7 AVIF \u00b7 TIFF \u00b7 BMP \u00b7 SVG \u00b7 ICO"},
         {"Design & photo", "Photoshop (.psd .psb) \u00b7 Illustrator (.ai) \u00b7 EPS preview \u00b7 Camera RAW \u00b7 Krita \u00b7 OpenRaster \u00b7 Sketch \u00b7 Procreate \u00b7 Pages, Numbers, Keynote previews"},
         {"Video & audio", "MP4 \u00b7 WebM \u00b7 MKV \u00b7 MOV \u00b7 MP3 \u00b7 M4A \u00b7 FLAC \u00b7 OGG \u00b7 Opus \u00b7 WAV \u00b7 MIDI"},
         {"Web & code", "HTML (with scripts) \u00b7 TXT \u00b7 JSON \u00b7 XML \u00b7 source code \u00b7 Jupyter notebooks"},
-        {"Archives", "ZIP \u00b7 TAR \u00b7 GZ \u00b7 TGZ, with folders; open any file inside"},
-        {"And more", "Contacts (.vcf) \u00b7 Calendar (.ics) \u00b7 Fonts \u00b7 Android apps (.apk) \u00b7 Certificates \u00b7 anything else as hex"},
+        {"Archives & discs", "ZIP \u00b7 TAR \u00b7 GZ \u00b7 TGZ \u00b7 ISO disc images (ISO 9660 and UDF), with folders; open any file inside"},
+        {"Game & system files", "Game ROM details: NES, SNES, Game Boy, Game Boy Color, Game Boy Advance, Nintendo 64, Nintendo DS, Genesis / Mega Drive \u00b7 PSP and PlayStation disc details \u00b7 Android update packages \u00b7 Android apps (.apk)"},
+        {"And more", "Contacts (.vcf) \u00b7 Calendar (.ics) \u00b7 Fonts \u00b7 Certificates \u00b7 anything else as hex"},
     };
 
     @Override
@@ -549,7 +579,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
         int soon = sb.length();
         sb.append("\u2731 Coming soon\n");
         sb.setSpan(new StyleSpan(Typeface.BOLD), soon, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        sb.append("Old Office files (.doc, .xls, .ppt) \u00b7 Outlook email (.msg) \u00b7 Password-protected PDFs \u00b7 Kindle and FB2 e-books \u00b7 CBZ comics \u00b7 Subtitles \u00b7 7z, XZ and BZ2 archives \u00b7 ISO disc images \u00b7 3D models \u00b7 GPS routes");
+        sb.append("Kindle and FB2 e-books \u00b7 CBZ comics \u00b7 Subtitles \u00b7 Song tags and cover art \u00b7 7z, XZ and BZ2 archives \u00b7 3D models \u00b7 GPS routes");
         Sheets.info(this, "What files can you view?", sb, null, null);
     }
 
@@ -623,7 +653,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
         Doc d = doc;
         if (d == null || !d.archive) return;
         d.dir = dir;
-        show(Html.page(Archives.listing(d.res, dir, d.archiveName), ""));
+        show(Archives.page(d, dir));
     }
 
     // ---------- Details, sharing, printing ----------
@@ -718,11 +748,40 @@ public class MainActivity extends Activity implements Home.Callbacks {
         return src.mime != null && !src.mime.equals("application/octet-stream") ? src.mime : ShareProvider.mimeOf(src.name);
     }
 
+    /** Runs {@code then} with a link other apps can read; files inside large containers are copied out first. */
+    private void withShareableUri(Source src, java.util.function.Consumer<Uri> then, String failure) {
+        if (src.uri != null || src.data != null) {
+            try { then.accept(shareableUri(src)); }
+            catch (Exception e) { Toast.makeText(this, failure, Toast.LENGTH_LONG).show(); }
+            return;
+        }
+        worker.execute(() -> {
+            try {
+                Uri u = ShareProvider.publish(this, src.name, src.readAll());
+                ui.post(() -> {
+                    try { then.accept(u); }
+                    catch (Exception e) { Toast.makeText(this, failure, Toast.LENGTH_LONG).show(); }
+                });
+            } catch (Exception e) {
+                ui.post(() -> Toast.makeText(this, failure, Toast.LENGTH_LONG).show());
+            }
+        });
+    }
+
     private void share() {
         Source src = current;
         if (src == null) return;
+        if (src.uri == null && src.data == null) { withShareableUri(src, u -> sendShare(src, u), "Couldn't share this file"); return; }
         try {
             Uri uri = shareableUri(src);
+            sendShare(src, uri);
+        } catch (Exception e) {
+            Toast.makeText(this, "Couldn't share this file", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void sendShare(Source src, Uri uri) {
+        try {
             Intent send = new Intent(Intent.ACTION_SEND);
             send.setType(mimeOf(src));
             send.putExtra(Intent.EXTRA_STREAM, uri);
@@ -737,8 +796,16 @@ public class MainActivity extends Activity implements Home.Callbacks {
     private void openWithOther() {
         Source src = current;
         if (src == null) return;
+        if (src.uri == null && src.data == null) { withShareableUri(src, u -> viewWith(src, u), "No other app can open this file"); return; }
         try {
-            Uri uri = shareableUri(src);
+            viewWith(src, shareableUri(src));
+        } catch (Exception e) {
+            Toast.makeText(this, "No other app can open this file", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void viewWith(Source src, Uri uri) {
+        try {
             Intent view = new Intent(Intent.ACTION_VIEW);
             view.setDataAndType(uri, mimeOf(src));
             view.setClipData(ClipData.newRawUri(src.name, uri));
@@ -799,10 +866,9 @@ public class MainActivity extends Activity implements Home.Callbacks {
     /** The menu for one file inside an archive (the ⋮ in design A3). */
     private void fileMenu(String key) {
         Doc d = doc;
-        byte[] bytes = d == null ? null : d.res.get(key);
-        if (bytes == null) return;
+        Source inner = d == null ? null : Source.inner(this, d.res, key);
+        if (inner == null) return;
         String name = key.substring(key.lastIndexOf('/') + 1);
-        Source inner = Source.fromBytes(this, key, bytes);
         List<Sheets.Action> acts = new ArrayList<>();
         acts.add(new Sheets.Action("Open", R.drawable.ic_s_open, () -> openInner(key)));
         acts.add(new Sheets.Action("Share", R.drawable.ic_s_share, () -> {
@@ -817,8 +883,18 @@ public class MainActivity extends Activity implements Home.Callbacks {
             openWithOther();
             current = keep;
         }));
-        acts.add(new Sheets.Action("Save a copy to your phone", R.drawable.ic_s_save, () -> saveCopy(name, bytes)));
-        Sheets.menu(this, Kinds.ofExt(Html.ext(name)), name, Html.size(bytes.length), acts);
+        acts.add(new Sheets.Action("Save a copy to your phone", R.drawable.ic_s_save, () -> {
+            if (inner.data != null) { saveCopy(name, inner.data); return; }
+            worker.execute(() -> {   // read from the container off the main thread
+                try {
+                    byte[] b = inner.readAll();
+                    ui.post(() -> saveCopy(name, b));
+                } catch (Exception e) {
+                    ui.post(() -> Toast.makeText(this, "Couldn't read this file", Toast.LENGTH_LONG).show());
+                }
+            });
+        }));
+        Sheets.menu(this, Kinds.ofExt(Html.ext(name)), name, Html.size(inner.size), acts);
     }
 
     // ---------- PDF tools (design A2) ----------
@@ -1199,6 +1275,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
         Doc d = doc;
         doc = null;
         if (d != null) d.close();
+        if (activePacked != null) activePacked.close();
         web.destroy();
         super.onDestroy();
     }
@@ -1282,6 +1359,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
                     return true;
                 }
                 if (path.equals("/do/openwith")) { openWithOther(); return true; }
+                if (path.equals("/do/password")) { askPassword(false); return true; }
                 return false;                                    // in-page jumps such as sheet tabs
             }
             if (!req.hasGesture()) return true;          // scripts can't redirect on their own

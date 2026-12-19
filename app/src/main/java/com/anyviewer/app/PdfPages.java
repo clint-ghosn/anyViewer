@@ -19,10 +19,13 @@ final class PdfPages implements Closeable {
     final int[] width, height;
     private boolean closed;
 
-    PdfPages(ParcelFileDescriptor fd, File tempFile) throws IOException {
+    /** Android 15 and later can open password-protected PDFs. */
+    static boolean passwordsSupported() { return android.os.Build.VERSION.SDK_INT >= 35; }
+
+    PdfPages(ParcelFileDescriptor fd, File tempFile, String password) throws IOException {
         this.fd = fd;
         this.tempFile = tempFile;
-        this.renderer = new PdfRenderer(fd);
+        this.renderer = password != null && passwordsSupported() ? withPassword(fd, password) : new PdfRenderer(fd);
         count = renderer.getPageCount();
         width = new int[count];
         height = new int[count];
@@ -31,6 +34,24 @@ final class PdfPages implements Closeable {
             width[i] = p.getWidth();
             height[i] = p.getHeight();
             p.close();
+        }
+    }
+
+    private static PdfRenderer withPassword(ParcelFileDescriptor fd, String password) throws IOException {
+        try {
+            Class<?> params = Class.forName("android.graphics.pdf.LoadParams");
+            Class<?> builder = Class.forName("android.graphics.pdf.LoadParams$Builder");
+            Object b = builder.getConstructor().newInstance();
+            builder.getMethod("setPassword", String.class).invoke(b, password);
+            Object p = builder.getMethod("build").invoke(b);
+            return PdfRenderer.class.getConstructor(ParcelFileDescriptor.class, params).newInstance(fd, p);
+        } catch (java.lang.reflect.InvocationTargetException e) {
+            Throwable c = e.getCause();
+            if (c instanceof SecurityException) throw (SecurityException) c;
+            if (c instanceof IOException) throw (IOException) c;
+            throw new IOException(String.valueOf(c));
+        } catch (ReflectiveOperationException e) {
+            return new PdfRenderer(fd);
         }
     }
 
