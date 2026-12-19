@@ -1,0 +1,1149 @@
+12-19 04:40:10.461   521   551 I ActivityManager: Start proc 5129:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:40:10.547  5093  5132 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:40:10.552  5129  5129 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:40:10.588  5093  5140 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:40:10.588  5093  5140 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:40:10.589  5093  5166 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:40:10.806   521   551 I ActivityManager: Start proc 5193:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-19 04:40:11.729  5193  5233 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-19 04:40:18.108  5408  5408 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 04:40:18.136  5408  5408 I AndroidRuntime: Using default boot image
+12-19 04:40:18.136  5408  5408 I AndroidRuntime: Leaving lock profiling enabled
+12-19 04:40:18.343  5408  5408 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 04:40:18.458  5408  5408 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 04:40:19.533  5408  5408 D AndroidRuntime: Shutting down VM
+12-19 04:40:21.995  1411  1487 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-19 04:40:25.658  4852  5580 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@3da6678
+12-19 04:40:29.371   521  2259 I ActivityManager: Killing 5129:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-19 04:40:31.204   521   551 I ActivityManager: Start proc 5832:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:40:31.215  5762  5828 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:40:31.476  5832  5832 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:40:31.489  5762  5829 I anyViewer: Request /page/1.html
+12-19 04:40:32.336  5762  5828 I anyViewer: Request /page/2.html
+12-19 04:40:44.903  5832  5832 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-19 04:40:44.903   521  2095 I ActivityManager: Killing 5832:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i1 (adj 0): isolated not needed
+12-19 04:40:46.057   521   551 I ActivityManager: Start proc 6134:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:40:46.067  6100  6151 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:40:46.071  6134  6134 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:40:46.083  6100  6138 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:40:46.089  6100  6136 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:40:46.089  6100  6136 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:40:46.281  6100  6136 I anyViewer: Request /page/1.html
+12-19 04:40:47.099  6100  6153 I anyViewer: Request /page/2.html
+12-19 04:40:47.244  6100  6136 I anyViewer: Request /res/image.gif
+12-19 04:40:51.641   521  2260 W ActivityManager: Exception when unbinding service com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:40:51.642   521  2260 I ActivityManager: Killing 6134:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i2 (adj 900): isolated not needed
+12-19 04:40:56.075   521   551 I ActivityManager: Start proc 6674:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:40:56.088  6674  6674 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:40:56.119  6645  6687 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:40:56.142  6645  6688 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:40:56.145  6645  6696 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:40:56.250  6645  6691 I anyViewer: Request /page/1.html
+12-19 04:40:56.914  6645  6688 I anyViewer: Request /page/2.html
+12-19 04:40:57.008  6645  6686 I anyViewer: Request /res/appicon.png
+12-19 04:41:12.908   521  2096 I ActivityManager: Killing 6674:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i3 (adj 0): isolated not needed
+12-19 04:41:14.391   521   551 I ActivityManager: Start proc 7019:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:41:14.450  7019  7019 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:41:14.451  6983  7030 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:41:14.494  6983  7030 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:41:14.494  6983  7030 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:41:14.663  6983  7032 I anyViewer: Request /page/1.html
+12-19 04:41:15.445  6983  7030 I anyViewer: Request /page/2.html
+12-19 04:41:23.382   521  2461 I ActivityManager: Killing 7019:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i4 (adj 0): isolated not needed
+12-19 04:41:24.491  7109  7142 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:41:24.499   521   551 I ActivityManager: Start proc 7146:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:41:24.513  7146  7146 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:41:24.515  7109  7140 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:41:24.515  7109  7140 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:41:24.515  7109  7140 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:41:24.515  7109  7140 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:41:24.629  7109  7147 I anyViewer: Request /page/1.html
+12-19 04:41:25.088  7109  7140 I anyViewer: Request /page/2.html
+12-19 04:41:25.295  7109  7140 I anyViewer: Request /res/image.png
+12-19 04:41:33.107   521   944 I ActivityManager: Killing 7146:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i5 (adj 0): isolated not needed
+12-19 04:41:33.998   521   551 I ActivityManager: Start proc 7262:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:41:34.020  7262  7262 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:41:34.040  7233  7280 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:41:34.058  7233  7279 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:41:34.059  7233  7279 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:41:34.163  7233  7274 I anyViewer: Request /page/1.html
+12-19 04:41:34.766  7233  7279 I anyViewer: Request /page/2.html
+12-19 04:41:34.858  7233  7274 I anyViewer: Request /res/EPUB/style/book.css
+12-19 04:41:34.859  7233  7274 I anyViewer: Request /res/EPUB/images/pic.png
+12-19 04:41:46.610   521  2004 I ActivityManager: Killing 7262:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i6 (adj 0): isolated not needed
+12-19 04:41:47.611   521   551 I ActivityManager: Start proc 7381:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:41:47.651  7381  7381 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:41:47.723  7351  7396 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:41:47.751  7351  7400 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:41:47.751  7351  7396 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:41:48.023  7351  7396 I anyViewer: Request /page/1.html
+12-19 04:41:48.520  7351  7394 I anyViewer: Request /page/2.html
+12-19 04:41:56.440   521  2114 I ActivityManager: Killing 7381:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i7 (adj 0): isolated not needed
+12-19 04:41:57.500   521   551 I ActivityManager: Start proc 7585:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:41:57.565  7585  7585 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:41:57.582  7538  7597 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:41:57.746  7538  7598 I anyViewer: Request /page/1.html
+12-19 04:41:58.233  7538  7598 I anyViewer: Request /page/2.html
+12-19 04:42:06.831   521  2312 I ActivityManager: Killing 7585:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i8 (adj 0): isolated not needed
+12-19 04:42:08.523  7690  7740 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:42:08.546   521   551 I ActivityManager: Start proc 7743:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i9 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:42:08.552  7690  7739 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:42:08.554  7690  7738 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:42:08.557  7743  7743 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:42:08.665  7690  7739 I anyViewer: Request /page/1.html
+12-19 04:42:09.163  7690  7737 I anyViewer: Request /page/2.html
+12-19 04:42:09.523  7690  7690 I chromium: [INFO:CONSOLE(0)] "Access to fetch at 'https://example.com/' from origin 'https://anyviewer.local' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.", source: https://anyviewer.local/page/2.html (0)
+12-19 04:42:16.915   521  2461 I ActivityManager: Killing 7743:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i9 (adj 0): isolated not needed
+12-19 04:42:18.007  7822  7853 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:42:18.050   521   814 I ActivityManager: Start proc 7862:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i10 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:42:18.056  7862  7862 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:42:18.171  7822  7861 I anyViewer: Request /page/1.html
+12-19 04:42:18.729  7822  7851 I anyViewer: Request /page/2.html
+12-19 04:42:26.554   521   814 I ActivityManager: Killing 7862:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i10 (adj 0): isolated not needed
+12-19 04:42:27.465  7937  7970 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:42:27.475   521   551 I ActivityManager: Start proc 7975:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i11 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:42:27.488  7975  7975 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:42:27.624  7937  7976 I anyViewer: Request /page/1.html
+12-19 04:42:28.145  7937  7969 I anyViewer: Request /page/2.html
+12-19 04:42:36.072   521   814 I ActivityManager: Killing 7975:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i11 (adj 0): isolated not needed
+12-19 04:42:37.050   521   551 I ActivityManager: Start proc 8080:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i12 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:42:37.075  8080  8080 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:42:37.094  8050  8096 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:42:37.111  8050  8094 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:42:37.112  8050  8093 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:42:37.112  8050  8093 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:42:37.248  8050  8094 I anyViewer: Request /page/1.html
+12-19 04:42:37.869  8050  8093 I anyViewer: Request /page/2.html
+12-19 04:42:37.934  8050  8094 I anyViewer: Request /res/image.png
+12-19 04:42:45.625   521  2095 I ActivityManager: Killing 8080:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i12 (adj 0): isolated not needed
+12-19 04:42:46.660   521   551 I ActivityManager: Start proc 8197:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i13 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:42:46.698  8168  8210 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:42:46.703  8197  8197 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:42:46.714  8168  8216 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:42:46.715  8168  8217 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:42:46.818  8168  8210 I anyViewer: Request /page/1.html
+12-19 04:42:47.465  8168  8203 I anyViewer: Request /page/2.html
+12-19 04:42:55.282   521  2152 I ActivityManager: Killing 8197:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i13 (adj 0): isolated not needed
+12-19 04:42:56.168   521   551 I ActivityManager: Start proc 8342:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i14 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:42:56.188  8342  8342 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:42:56.195  8306  8336 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:42:56.222  8306  8336 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:42:56.222  8306  8336 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:42:56.222  8306  8336 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:42:56.222  8306  8336 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:42:56.333  8306  8336 I anyViewer: Request /page/1.html
+12-19 04:42:56.932  8306  8338 I anyViewer: Request /page/2.html
+12-19 04:42:57.217  8306  8336 I anyViewer: Request /pdf/0.png
+12-19 04:42:57.349  8306  8337 I anyViewer: Request /pdf/1.png
+12-19 04:42:57.350  8306  8338 I anyViewer: Request /pdf/2.png
+12-19 04:42:57.691  8306  8306 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint (unset) for first_image_paint 0.442 s
+12-19 04:42:57.692  8306  8306 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint (unset) for first_image_paint 0.442 s
+12-19 04:42:57.911  8306  8306 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.663 s for first_image_paint 0.442 s
+12-19 04:42:58.312  8306  8306 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.663 s for first_image_paint 0.442 s
+12-19 04:42:58.437  8306  8306 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.663 s for first_image_paint 0.442 s
+12-19 04:42:58.688  8306  8306 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint 0.663 s for first_image_paint 0.442 s
+12-19 04:43:04.601   521  2259 I ActivityManager: Killing 8342:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i14 (adj 0): isolated not needed
+12-19 04:43:05.644   521  1828 I ActivityManager: Start proc 8461:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i15 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:43:05.673  8461  8461 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:43:05.715  8430  8476 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:43:05.742  8430  8489 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:43:05.743  8430  8476 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:43:05.879  8430  8474 I anyViewer: Request /page/1.html
+12-19 04:43:06.483  8430  8476 I anyViewer: Request /page/2.html
+12-19 04:43:06.563  8430  8473 I anyViewer: Request /res/image.svg
+12-19 04:43:14.346   521  2259 I ActivityManager: Killing 8461:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i15 (adj 0): isolated not needed
+12-19 04:43:15.146   521   551 I ActivityManager: Start proc 8574:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i16 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:43:15.163  8574  8574 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:43:15.196  8545  8589 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:43:15.211  8545  8599 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:43:15.211  8545  8587 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:43:15.211  8545  8587 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:43:15.352  8545  8598 I anyViewer: Request /page/1.html
+12-19 04:43:15.850  8545  8587 I anyViewer: Request /page/2.html
+12-19 04:43:23.783   521  1081 I ActivityManager: Killing 8574:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i16 (adj 0): isolated not needed
+12-19 04:43:24.731   521   551 I ActivityManager: Start proc 8687:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i17 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:43:24.779  8657  8694 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:43:24.802  8687  8687 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:43:24.807  8657  8695 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:43:24.808  8657  8703 E chromium: [ERROR:simple_backend_impl.cc(749)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm
+12-19 04:43:24.810  8657  8714 E chromium: [ERROR:disk_cache.cc(205)] Unable to create cache
+12-19 04:43:24.968  8657  8700 I anyViewer: Request /page/1.html
+12-19 04:43:25.532  8657  8694 I anyViewer: Request /page/2.html
+12-19 04:43:25.753  8657  8694 I anyViewer: Request /res/image.jpg
+12-19 04:43:33.407   521   944 I ActivityManager: Killing 8687:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i17 (adj 0): isolated not needed
+12-19 04:43:34.535   521  2259 I ActivityManager: Start proc 8802:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i18 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:43:34.548  8802  8802 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:43:34.575  8770  8815 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:43:34.599  8770  8815 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:43:34.599  8770  8815 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:43:34.600  8770  8816 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:43:34.600  8770  8816 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:43:34.730  8770  8817 I anyViewer: Request /page/1.html
+12-19 04:43:35.380  8770  8815 I anyViewer: Request /page/2.html
+12-19 04:43:35.468  8770  8815 I anyViewer: Request /res/PSP_GAME/ICON0.PNG
+12-19 04:43:43.082   521  2114 I ActivityManager: Killing 8802:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i18 (adj 0): isolated not needed
+12-19 04:43:43.909  8889  8921 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:43:43.973   521   551 I ActivityManager: Start proc 8929:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i19 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:43:44.002  8929  8929 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:43:44.230  8889  8920 I anyViewer: Request /page/1.html
+12-19 04:43:44.860  8889  8919 I anyViewer: Request /page/2.html
+12-19 04:43:52.614   521  2317 I ActivityManager: Killing 8929:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i19 (adj 0): isolated not needed
+12-19 04:43:53.590   521   551 I ActivityManager: Start proc 9037:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i20 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:43:53.623  9037  9037 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:43:53.623  9001  9031 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:43:53.655  9001  9033 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:43:53.662  9001  9031 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:43:53.667  9001  9031 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:43:53.810  9001  9031 I anyViewer: Request /page/1.html
+12-19 04:43:54.494  9001  9032 I anyViewer: Request /page/2.html
+12-19 04:44:02.220   521   814 I ActivityManager: Killing 9037:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i20 (adj 0): isolated not needed
+12-19 04:44:03.111   521   551 I ActivityManager: Start proc 9164:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i21 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:44:03.159  9164  9164 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:44:03.190  9135  9177 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:44:03.373  9135  9179 I anyViewer: Request /page/1.html
+12-19 04:44:03.982  9135  9176 I anyViewer: Request /page/2.html
+12-19 04:44:11.790   521  2317 I ActivityManager: Killing 9164:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i21 (adj 0): isolated not needed
+12-19 04:44:12.551   521   551 I ActivityManager: Start proc 9284:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i22 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:44:12.555  9248  9280 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:44:12.575  9248  9278 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:44:12.575  9248  9278 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:44:12.576  9248  9278 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:44:12.576  9248  9278 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:44:12.585  9284  9284 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:44:12.701  9248  9278 I anyViewer: Request /page/1.html
+12-19 04:44:13.237  9248  9280 I anyViewer: Request /page/2.html
+12-19 04:44:21.146  9284  9284 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-19 04:44:21.155   521   944 I ActivityManager: Killing 9284:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i22 (adj 0): isolated not needed
+12-19 04:44:21.794   521   551 I ActivityManager: Start proc 9391:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i23 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:44:21.809  9391  9391 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:44:21.837  9362  9405 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:44:21.855  9362  9405 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:44:21.855  9362  9403 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:44:21.855  9362  9403 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:44:21.979  9362  9403 I anyViewer: Request /page/1.html
+12-19 04:44:22.610  9362  9403 I anyViewer: Request /page/2.html
+12-19 04:44:22.684  9362  9403 I anyViewer: Request /res/icon.png
+12-19 04:44:30.440   521   944 I ActivityManager: Killing 9391:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i23 (adj 0): isolated not needed
+12-19 04:44:31.318   521   551 I ActivityManager: Start proc 9508:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i24 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:44:31.332  9508  9508 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:44:31.356  9478  9521 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:44:31.375  9478  9522 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:44:31.375  9478  9522 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:44:31.377  9478  9521 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:44:31.377  9478  9521 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:44:31.540  9478  9522 I anyViewer: Request /page/1.html
+12-19 04:44:32.039  9478  9521 I anyViewer: Request /page/2.html
+12-19 04:44:39.980   521  1707 I ActivityManager: Killing 9508:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i24 (adj 0): isolated not needed
+12-19 04:44:40.876   521   551 I ActivityManager: Start proc 9630:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i25 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:44:40.894  9630  9630 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:44:40.895  9602  9638 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:44:40.923  9602  9635 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:44:40.923  9602  9635 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:44:40.923  9602  9635 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:44:40.923  9602  9635 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:44:41.059  9602  9635 I anyViewer: Request /page/1.html
+12-19 04:44:41.579  9602  9635 I anyViewer: Request /page/2.html
+12-19 04:44:49.462   521  1707 I ActivityManager: Killing 9630:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i25 (adj 0): isolated not needed
+12-19 04:44:50.283  9714  9746 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:44:50.395   521   551 I ActivityManager: Start proc 9761:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i26 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:44:50.427  9714  9744 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:44:50.427  9714  9744 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:44:50.427  9714  9744 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:44:50.427  9714  9744 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:44:50.466  9761  9761 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:44:50.667  9714  9747 I anyViewer: Request /page/1.html
+12-19 04:44:51.181  9714  9744 I anyViewer: Request /page/2.html
+12-19 04:44:58.965   521  2317 I ActivityManager: Killing 9761:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i26 (adj 0): isolated not needed
+12-19 04:45:00.262   521   551 I ActivityManager: Start proc 9888:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i27 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:45:00.299  9888  9888 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:45:00.304  9856  9895 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:45:00.328  9856  9896 E chromium: [ERROR:simple_backend_impl.cc(749)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js
+12-19 04:45:00.330  9856  9895 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:45:00.330  9856  9895 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:45:00.330  9856  9916 E chromium: [ERROR:disk_cache.cc(205)] Unable to create cache
+12-19 04:45:00.475  9856  9896 I anyViewer: Request /page/1.html
+12-19 04:45:01.092  9856  9896 I anyViewer: Request /page/2.html
+12-19 04:45:08.875   521  2260 I ActivityManager: Killing 9888:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i27 (adj 0): isolated not needed
+12-19 04:45:09.789   521  2096 I ActivityManager: Start proc 10000:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i28 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:45:09.803 10000 10000 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:45:09.828  9968 10021 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:45:09.847  9968 10015 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:45:09.847  9968 10021 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:45:10.013  9968 10017 I anyViewer: Request /page/1.html
+12-19 04:45:10.695  9968 10017 I anyViewer: Request /page/2.html
+12-19 04:45:18.465   521  2096 I ActivityManager: Killing 10000:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i28 (adj 0): isolated not needed
+12-19 04:45:19.433   521   551 I ActivityManager: Start proc 10113:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i29 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:45:19.455 10113 10113 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:45:19.481 10084 10128 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:45:19.509 10084 10131 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:45:19.509 10084 10141 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:45:19.689 10084 10128 I anyViewer: Request /page/1.html
+12-19 04:45:20.307 10084 10125 I anyViewer: Request /page/2.html
+12-19 04:45:28.184 10113 10113 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-19 04:45:28.186   521  1081 I ActivityManager: Killing 10113:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i29 (adj 0): isolated not needed
+12-19 04:45:29.075   521   551 I ActivityManager: Start proc 10229:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i30 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:45:29.096 10199 10236 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:45:29.098 10229 10229 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:45:29.111 10199 10236 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:45:29.111 10199 10236 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:45:29.111 10199 10236 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:45:29.111 10199 10236 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:45:29.300 10199 10241 I anyViewer: Request /page/1.html
+12-19 04:45:29.729 10199 10236 I anyViewer: Request /page/2.html
+12-19 04:45:29.789 10199 10236 I anyViewer: Request /res/image.png
+12-19 04:45:37.656   521  2473 I ActivityManager: Killing 10229:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i30 (adj 0): isolated not needed
+12-19 04:45:38.603   521   551 I ActivityManager: Start proc 10344:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i31 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:45:38.623 10344 10344 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:45:38.630 10314 10347 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:45:38.663 10314 10352 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:45:38.664 10314 10362 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:45:38.831 10314 10362 I anyViewer: Request /page/1.html
+12-19 04:45:39.489 10314 10346 I anyViewer: Request /page/2.html
+12-19 04:45:47.218   521  2095 I ActivityManager: Killing 10344:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i31 (adj 0): isolated not needed
+12-19 04:45:48.133   521   551 I ActivityManager: Start proc 10562:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i32 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:45:48.153 10562 10562 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:45:48.163 10531 10574 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:45:48.187 10531 10576 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:45:48.187 10531 10591 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:45:48.365 10531 10576 I anyViewer: Request /page/1.html
+12-19 04:45:48.428 10531 10601 W anyViewer: Couldn't open locked-pw.pdf
+12-19 04:45:48.428 10531 10601 W anyViewer: java.io.IOException: This PDF is password-protected. Protected PDFs can be opened on Android 15 and later.
+12-19 04:45:48.428 10531 10601 W anyViewer: 	at com.anyviewer.app.DocLoader.openPdf(DocLoader.java:359)
+12-19 04:45:48.428 10531 10601 W anyViewer: 	at com.anyviewer.app.DocLoader.load(DocLoader.java:44)
+12-19 04:45:48.428 10531 10601 W anyViewer: 	at com.anyviewer.app.MainActivity.lambda$load$7(MainActivity.java:361)
+12-19 04:45:48.428 10531 10601 W anyViewer: 	at com.anyviewer.app.MainActivity.$r8$lambda$xkY5TLouO5CvoXCAqtDWILoYpfQ(Unknown Source:0)
+12-19 04:45:48.428 10531 10601 W anyViewer: 	at com.anyviewer.app.MainActivity$$ExternalSyntheticLambda14.run(D8$$SyntheticClass:0)
+12-19 04:45:48.428 10531 10601 W anyViewer: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 04:45:48.428 10531 10601 W anyViewer: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 04:45:48.428 10531 10601 W anyViewer: 	at java.lang.Thread.run(Thread.java:1012)
+12-19 04:45:48.842 10531 10574 I anyViewer: Request /page/2.html
+12-19 04:45:56.890   521  1707 I ActivityManager: Killing 10562:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i32 (adj 0): isolated not needed
+12-19 04:45:57.871   521  2004 I ActivityManager: Start proc 10696:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i33 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:45:57.880 10696 10696 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:45:57.897 10668 10709 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:45:57.925 10668 10710 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:45:57.925 10668 10716 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:45:58.097 10668 10709 I anyViewer: Request /page/1.html
+12-19 04:45:58.216 10668 10733 W anyViewer: Couldn't open locked.pdf
+12-19 04:45:58.216 10668 10733 W anyViewer: java.io.IOException: This PDF is password-protected. Protected PDFs can be opened on Android 15 and later.
+12-19 04:45:58.216 10668 10733 W anyViewer: 	at com.anyviewer.app.DocLoader.openPdf(DocLoader.java:359)
+12-19 04:45:58.216 10668 10733 W anyViewer: 	at com.anyviewer.app.DocLoader.load(DocLoader.java:44)
+12-19 04:45:58.216 10668 10733 W anyViewer: 	at com.anyviewer.app.MainActivity.lambda$load$7(MainActivity.java:361)
+12-19 04:45:58.216 10668 10733 W anyViewer: 	at com.anyviewer.app.MainActivity.$r8$lambda$xkY5TLouO5CvoXCAqtDWILoYpfQ(Unknown Source:0)
+12-19 04:45:58.216 10668 10733 W anyViewer: 	at com.anyviewer.app.MainActivity$$ExternalSyntheticLambda14.run(D8$$SyntheticClass:0)
+12-19 04:45:58.216 10668 10733 W anyViewer: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 04:45:58.216 10668 10733 W anyViewer: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 04:45:58.216 10668 10733 W anyViewer: 	at java.lang.Thread.run(Thread.java:1012)
+12-19 04:45:58.601 10668 10709 I anyViewer: Request /page/2.html
+12-19 04:46:06.591   521  2004 I ActivityManager: Killing 10696:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i33 (adj 0): isolated not needed
+12-19 04:46:07.582   521   551 I ActivityManager: Start proc 10813:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i34 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:46:07.609 10813 10813 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:46:07.651 10778 10830 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:46:07.662 10778 10826 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:46:07.666 10778 10830 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:46:07.819 10778 10826 I anyViewer: Request /page/1.html
+12-19 04:46:08.483 10778 10825 I anyViewer: Request /page/2.html
+12-19 04:46:08.586 10778 10825 I anyViewer: Request /res/att/0/attachment.png
+12-19 04:46:16.217   521  2004 I ActivityManager: Killing 10813:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i34 (adj 0): isolated not needed
+12-19 04:46:17.096   521  2446 I ActivityManager: Start proc 10926:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i35 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:46:17.103 10926 10926 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:46:17.122 10897 10939 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:46:17.344 10897 10939 I anyViewer: Request /page/1.html
+12-19 04:46:18.061 10897 10938 I anyViewer: Request /page/2.html
+12-19 04:46:18.165 10897 10941 I anyViewer: Request /pdf/1.png
+12-19 04:46:18.165 10897 10939 I anyViewer: Request /pdf/2.png
+12-19 04:46:18.165 10897 10938 I anyViewer: Request /pdf/0.png
+12-19 04:46:25.635   521  2248 I ActivityManager: Killing 10926:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i35 (adj 0): isolated not needed
+12-19 04:46:26.506   521   551 I ActivityManager: Start proc 11043:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i36 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:46:26.535 11043 11043 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:46:26.545 11010 11042 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:46:26.578 11010 11042 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:46:26.578 11010 11042 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:46:26.748 11010 11042 I anyViewer: Request /page/1.html
+12-19 04:46:27.331 11010 11044 I anyViewer: Request /page/2.html
+12-19 04:46:35.207   521  2248 I ActivityManager: Killing 11043:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i36 (adj 0): isolated not needed
+12-19 04:46:36.159   521   551 I ActivityManager: Start proc 11156:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i37 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:46:36.178 11156 11156 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:46:36.219 11127 11169 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:46:36.247 11127 11170 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:46:36.249 11127 11169 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:46:36.249 11127 11169 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:46:36.426 11127 11176 I anyViewer: Request /page/1.html
+12-19 04:46:37.062 11127 11170 I anyViewer: Request /page/2.html
+12-19 04:46:37.165 11127 11169 I anyViewer: Request /res/image.jpg
+12-19 04:46:49.036   521   592 I ActivityManager: Killing 11156:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i37 (adj 0): isolated not needed
+12-19 04:46:50.094   521   551 I ActivityManager: Start proc 11273:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i38 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:46:50.099 11273 11273 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:46:50.106 11240 11287 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:46:50.339 11240 11288 I anyViewer: Request /page/1.html
+12-19 04:46:50.964 11240 11285 I anyViewer: Request /page/2.html
+12-19 04:46:51.070 11240 11285 I anyViewer: Request /res/image.jpg
+12-19 04:47:02.836   521  2095 I ActivityManager: Killing 11273:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i38 (adj 0): isolated not needed
+12-19 04:47:03.654   521   551 I ActivityManager: Start proc 11389:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i39 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:47:03.667 11389 11389 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:47:03.702 11358 11402 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:47:03.719 11358 11405 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:47:03.720 11358 11405 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:47:03.720 11358 11402 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:47:03.720 11358 11402 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:47:03.957 11358 11408 I anyViewer: Request /page/1.html
+12-19 04:47:04.540 11358 11402 I anyViewer: Request /page/2.html
+12-19 04:47:12.415   521  2114 I ActivityManager: Killing 11389:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i39 (adj 0): isolated not needed
+12-19 04:47:13.283   521   551 I ActivityManager: Start proc 11503:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i40 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:47:13.316 11503 11503 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:47:13.338 11473 11517 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:47:13.542 11473 11523 I anyViewer: Request /page/1.html
+12-19 04:47:14.076 11473 11515 I anyViewer: Request /page/2.html
+12-19 04:47:22.008   521   592 I ActivityManager: Killing 11503:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i40 (adj 0): isolated not needed
+12-19 04:47:22.906   521   551 I ActivityManager: Start proc 11616:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i41 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:47:22.922 11616 11616 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:47:22.942 11586 11630 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:47:22.967 11586 11629 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:47:22.967 11586 11632 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:47:23.144 11586 11630 I anyViewer: Request /page/1.html
+12-19 04:47:23.796 11586 11629 I anyViewer: Request /page/2.html
+12-19 04:47:31.525   521  2380 I ActivityManager: Killing 11616:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i41 (adj 0): isolated not needed
+12-19 04:47:32.548   521   551 I ActivityManager: Start proc 11730:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i42 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:47:32.570 11730 11730 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:47:32.585 11701 11744 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:47:32.603 11701 11744 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:47:32.603 11701 11744 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:47:32.603 11701 11744 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:47:32.603 11701 11744 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:47:32.795 11701 11743 I anyViewer: Request /page/1.html
+12-19 04:47:33.415 11701 11743 I anyViewer: Request /page/2.html
+12-19 04:47:41.199   521   893 I ActivityManager: Killing 11730:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i42 (adj 0): isolated not needed
+12-19 04:47:42.199   521   551 I ActivityManager: Start proc 11851:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i43 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:47:42.215 11851 11851 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:47:42.249 11812 11863 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:47:42.275 11812 11865 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:47:42.277 11812 11863 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:47:42.277 11812 11863 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:47:42.474 11812 11865 I anyViewer: Request /page/1.html
+12-19 04:47:42.954 11812 11863 I anyViewer: Request /page/2.html
+12-19 04:47:50.645   521  2152 I ActivityManager: Killing 11851:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i43 (adj 0): isolated not needed
+12-19 04:47:51.479   521   551 I ActivityManager: Start proc 11967:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i44 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:47:51.534 11967 11967 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:47:51.559 11936 11965 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:47:51.579 11936 11968 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:47:51.579 11936 11984 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:47:51.780 11936 11968 I anyViewer: Request /page/1.html
+12-19 04:47:52.406 11936 11965 I anyViewer: Request /page/2.html
+12-19 04:47:52.527 11936 11965 I anyViewer: Request /res/image.png
+12-19 04:48:00.251   521   815 I ActivityManager: Killing 11967:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i44 (adj 0): isolated not needed
+12-19 04:48:01.203   521  2257 I ActivityManager: Start proc 12083:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i45 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:48:01.209 12083 12083 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:48:01.229 12050 12099 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:48:01.254 12050 12099 E chromium: [ERROR:simple_file_enumerator.cc(43)] readdir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:48:01.255 12050 12099 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:48:01.255 12050 12096 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:48:01.255 12050 12096 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:48:01.469 12050 12100 I anyViewer: Request /page/1.html
+12-19 04:48:02.007 12050 12095 I anyViewer: Request /page/2.html
+12-19 04:48:02.302 12050 12095 I anyViewer: Request /res/image.jpg
+12-19 04:48:09.869   521  2004 I ActivityManager: Killing 12083:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i45 (adj 0): isolated not needed
+12-19 04:48:10.668   521   551 I ActivityManager: Start proc 12211:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i46 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:48:10.679 12211 12211 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:48:10.703 12181 12225 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:48:10.730 12181 12229 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:48:10.731 12181 12224 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:48:10.731 12181 12224 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:48:10.939 12181 12231 I anyViewer: Request /page/1.html
+12-19 04:48:11.603 12181 12225 I anyViewer: Request /page/2.html
+12-19 04:48:11.741 12181 12224 I anyViewer: Request /res/image.webp
+12-19 04:48:19.313   521  2317 I ActivityManager: Killing 12211:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i46 (adj 0): isolated not needed
+12-19 04:48:20.330   521   551 I ActivityManager: Start proc 12325:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i47 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:48:20.356 12294 12338 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:48:20.366 12325 12325 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:48:20.382 12294 12338 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:48:20.383 12294 12339 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:48:20.608 12294 12337 I anyViewer: Request /page/1.html
+12-19 04:48:21.311 12294 12327 I anyViewer: Request /page/2.html
+12-19 04:48:29.059   521   906 I ActivityManager: Killing 12325:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i47 (adj 0): isolated not needed
+12-19 04:48:30.032   521   906 I ActivityManager: Start proc 12438:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i48 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:48:30.044 12438 12438 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:48:30.069 12407 12453 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:48:30.090 12407 12457 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:48:30.091 12407 12451 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:48:30.091 12407 12451 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:48:30.281 12407 12452 I anyViewer: Request /page/1.html
+12-19 04:48:30.937 12407 12451 I anyViewer: Request /page/2.html
+12-19 04:48:30.947 12407 12451 I anyViewer: Request /res/image.png
+12-19 04:48:38.799   521   906 I ActivityManager: Killing 12438:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i48 (adj 0): isolated not needed
+12-19 04:48:39.719   521   551 I ActivityManager: Start proc 12552:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i49 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:48:39.822 12519 12560 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:48:39.825 12552 12552 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:48:39.850 12519 12560 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:48:39.850 12519 12560 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:48:39.850 12519 12560 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:48:39.850 12519 12560 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:48:40.073 12519 12574 I anyViewer: Request /page/1.html
+12-19 04:48:41.116 12519 12554 I anyViewer: Request /page/2.html
+12-19 04:48:41.125 12519 12554 I anyViewer: Request /res/image.jpg
+12-19 04:48:48.521   521   893 I ActivityManager: Killing 12552:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i49 (adj 0): isolated not needed
+12-19 04:48:49.585   521   551 I ActivityManager: Start proc 12671:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i50 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:48:49.592 12671 12671 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:48:49.606 12640 12672 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:48:49.629 12640 12670 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:48:49.630 12640 12670 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:48:49.630 12640 12670 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:48:49.630 12640 12670 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:48:49.833 12640 12670 I anyViewer: Request /page/1.html
+12-19 04:48:50.443 12640 12672 I anyViewer: Request /page/2.html
+12-19 04:48:50.509 12640 12670 I anyViewer: Request /res/pic/0.jpg
+12-19 04:48:50.510 12640 12670 I anyViewer: Request /res/pic/1.jpg
+12-19 04:48:50.515 12640 12670 I anyViewer: Request /res/pic/2.png
+12-19 04:48:50.516 12640 12670 I anyViewer: Request /res/pic/3.png
+12-19 04:48:50.517 12640 12670 I anyViewer: Request /res/pic/4.jpg
+12-19 04:48:58.762   521  2312 I ActivityManager: Killing 12671:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i50 (adj 0): isolated not needed
+12-19 04:48:59.815   521   551 I ActivityManager: Start proc 12782:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i51 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:48:59.863 12754 12785 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:48:59.872 12782 12782 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:48:59.903 12754 12800 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:48:59.903 12754 12785 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:48:59.903 12754 12785 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:49:00.124 12754 12785 I anyViewer: Request /page/1.html
+12-19 04:49:00.811 12754 12785 I anyViewer: Request /page/2.html
+12-19 04:49:08.370   521  2114 I ActivityManager: Killing 12782:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i51 (adj 0): isolated not needed
+12-19 04:49:09.267   521   551 I ActivityManager: Start proc 12898:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i52 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:49:09.325 12898 12898 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:49:09.331 12868 12900 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:49:09.351 12868 12901 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:49:09.353 12868 12900 E chromium: [ERROR:simple_backend_impl.cc(749)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js
+12-19 04:49:09.354 12868 12926 E chromium: [ERROR:disk_cache.cc(205)] Unable to create cache
+12-19 04:49:09.610 12868 12902 I anyViewer: Request /page/1.html
+12-19 04:49:10.137 12868 12900 I anyViewer: Request /page/2.html
+12-19 04:49:10.225 12868 12900 I anyViewer: Request /res/image.jpg
+12-19 04:49:18.055   521  1081 I ActivityManager: Killing 12898:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i52 (adj 0): isolated not needed
+12-19 04:49:19.003   521   551 I ActivityManager: Start proc 13012:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i53 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:49:19.027 13012 13012 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:49:19.034 12983 13027 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:49:19.055 12983 13018 E chromium: [ERROR:simple_index_file.cc(302)] Could not create a directory to hold the index file
+12-19 04:49:19.058 12983 13033 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:49:19.288 12983 13027 I anyViewer: Request /page/1.html
+12-19 04:49:19.889 12983 13018 I anyViewer: Request /page/2.html
+12-19 04:49:19.989 12983 13018 I anyViewer: Request /res/pic/0.png
+12-19 04:49:27.640   521  2312 I ActivityManager: Killing 13012:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i53 (adj 0): isolated not needed
+12-19 04:49:28.606   521   551 I ActivityManager: Start proc 13127:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i54 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:49:28.635 13127 13127 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:49:28.667 13097 13140 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:49:28.684 13097 13140 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:49:28.684 13097 13140 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:49:28.684 13097 13140 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:49:28.685 13097 13140 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:49:28.957 13097 13143 I anyViewer: Request /page/1.html
+12-19 04:49:29.731 13097 13141 I anyViewer: Request /page/2.html
+12-19 04:49:29.862 13097 13140 I anyViewer: Request /res/word/media/image1.png
+12-19 04:49:37.471   521  2446 I ActivityManager: Killing 13127:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i54 (adj 0): isolated not needed
+12-19 04:49:38.728 13212 13243 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:49:38.734   521   551 I ActivityManager: Start proc 13257:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i55 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:49:38.746 13212 13244 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:49:38.747 13212 13242 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:49:38.762 13257 13257 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:49:39.003 13212 13245 I anyViewer: Request /page/1.html
+12-19 04:49:39.608 13212 13242 I anyViewer: Request /page/2.html
+12-19 04:49:39.679 13212 13242 I anyViewer: Request /res/Pictures/10000000000000780000003C864B3EF6.png
+12-19 04:49:43.459   521  2446 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService in 1000ms for connection
+12-19 04:49:44.465   521   551 I ActivityManager: Start proc 13318:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-19 04:49:47.395   521   593 I ActivityManager: Killing 13257:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i55 (adj 0): isolated not needed
+12-19 04:49:48.366   521   551 I ActivityManager: Start proc 13401:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i56 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:49:48.375 13401 13401 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:49:48.412 13372 13414 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:49:48.435 13372 13417 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:49:48.658 13372 13416 I anyViewer: Request /page/1.html
+12-19 04:49:49.188 13372 13417 I anyViewer: Request /page/2.html
+12-19 04:49:57.140   521   814 I ActivityManager: Killing 13401:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i56 (adj 0): isolated not needed
+12-19 04:49:57.955   521  2152 I ActivityManager: Start proc 13518:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i57 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:49:57.960 13518 13518 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:49:57.984 13489 13534 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:49:58.006 13489 13532 E chromium: [ERROR:simple_index_file.cc(302)] Could not create a directory to hold the index file
+12-19 04:49:58.225 13489 13533 I anyViewer: Request /page/1.html
+12-19 04:49:58.823 13489 13532 I anyViewer: Request /page/2.html
+12-19 04:49:58.835 13489 13532 I anyViewer: Request /res/Pictures/10000000000000780000003C864B3EF6.png
+12-19 04:50:06.659   521   535 I ActivityManager: Killing 13518:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i57 (adj 0): isolated not needed
+12-19 04:50:07.554   521   551 I ActivityManager: Start proc 13632:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i58 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:50:07.563 13632 13632 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:50:07.567 13598 13631 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:50:07.594 13598 13647 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:50:07.596 13598 13657 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:50:07.814 13598 13647 I anyViewer: Request /page/1.html
+12-19 04:50:08.472 13598 13630 I anyViewer: Request /page/2.html
+12-19 04:50:08.515 13598 13630 I anyViewer: Request /res/pic/0.png
+12-19 04:50:16.273   521  2152 I ActivityManager: Killing 13632:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i58 (adj 0): isolated not needed
+12-19 04:50:17.150   521   551 I ActivityManager: Start proc 13751:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i59 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:50:17.176 13716 13745 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:50:17.179 13751 13751 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:50:17.203 13716 13745 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:50:17.203 13716 13745 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:50:17.203 13716 13745 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:50:17.203 13716 13745 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:50:17.456 13716 13747 I anyViewer: Request /page/1.html
+12-19 04:50:18.092 13716 13745 I anyViewer: Request /page/2.html
+12-19 04:50:18.098 13716 13745 I anyViewer: Request /res/ppt/media/image1.png
+12-19 04:50:25.871   521   535 I ActivityManager: Killing 13751:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i59 (adj 0): isolated not needed
+12-19 04:50:26.766   521   551 I ActivityManager: Start proc 13857:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i60 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:50:26.776 13857 13857 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:50:26.829 13827 13872 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:50:26.851 13827 13869 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:50:26.851 13827 13869 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:50:26.852 13827 13869 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:50:26.852 13827 13869 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:50:27.095 13827 13872 I anyViewer: Request /page/1.html
+12-19 04:50:27.669 13827 13869 I anyViewer: Request /page/2.html
+12-19 04:50:35.535   521  2312 I ActivityManager: Killing 13857:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i60 (adj 0): isolated not needed
+12-19 04:50:36.522   521   551 I ActivityManager: Start proc 13976:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i61 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:50:36.533 13976 13976 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:50:36.543 13940 13970 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:50:36.563 13940 13972 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:50:36.565 13940 13989 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:50:36.806 13940 13972 I anyViewer: Request /page/1.html
+12-19 04:50:37.332 13940 13970 I anyViewer: Request /page/2.html
+12-19 04:50:45.260   521  2312 I ActivityManager: Killing 13976:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i61 (adj 0): isolated not needed
+12-19 04:50:46.196   521   551 I ActivityManager: Start proc 14091:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i62 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:50:46.222 14091 14091 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:50:46.240 14059 14103 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:50:46.262 14059 14106 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:50:46.263 14059 14103 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:50:46.263 14059 14103 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:50:46.510 14059 14103 I anyViewer: Request /page/1.html
+12-19 04:50:47.090 14059 14109 I anyViewer: Request /page/2.html
+12-19 04:50:47.298 14059 14103 I anyViewer: Request /res/font.ttf
+12-19 04:50:54.754   521  1182 I ActivityManager: Killing 14091:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i62 (adj 0): isolated not needed
+12-19 04:50:55.758   521   551 I ActivityManager: Start proc 14210:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i63 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:50:55.761 14176 14205 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:50:55.764 14210 14210 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:50:56.030 14176 14205 I anyViewer: Request /page/1.html
+12-19 04:50:56.562 14176 14205 I anyViewer: Request /page/2.html
+12-19 04:51:04.455   521  2472 I ActivityManager: Killing 14210:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i63 (adj 0): isolated not needed
+12-19 04:51:05.191   521   551 I ActivityManager: Start proc 14321:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i64 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:51:05.221 14292 14325 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:51:05.233 14321 14321 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:51:05.251 14292 14323 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:51:05.251 14292 14323 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:51:05.251 14292 14323 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:51:05.251 14292 14323 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:51:05.497 14292 14324 I anyViewer: Request /page/1.html
+12-19 04:51:06.024 14292 14323 I anyViewer: Request /page/2.html
+12-19 04:51:13.871   521   535 I ActivityManager: Killing 14321:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i64 (adj 0): isolated not needed
+12-19 04:51:14.871   521   893 I ActivityManager: Start proc 14433:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i65 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:51:14.878 14433 14433 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:51:14.895 14404 14435 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:51:14.920 14404 14435 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:51:14.920 14404 14435 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:51:14.920 14404 14435 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:51:14.920 14404 14435 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:51:15.168 14404 14455 I anyViewer: Request /page/1.html
+12-19 04:51:15.833 14404 14435 I anyViewer: Request /page/2.html
+12-19 04:51:15.861 14404 14435 I anyViewer: Request /res/写真.jpg
+12-19 04:51:23.702   521  1081 I ActivityManager: Killing 14433:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i65 (adj 0): isolated not needed
+12-19 04:51:24.694   521   551 I ActivityManager: Start proc 14548:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i66 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:51:24.717 14548 14548 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:51:24.736 14517 14560 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:51:24.758 14517 14569 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:51:24.759 14517 14566 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:51:24.996 14517 14561 I anyViewer: Request /page/1.html
+12-19 04:51:33.709   521  1081 I ActivityManager: Killing 14548:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i66 (adj 0): isolated not needed
+12-19 04:51:34.743 14663 14697 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:51:34.744   521  1081 I ActivityManager: Start proc 14695:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i67 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:51:34.757 14695 14695 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:51:34.768 14663 14694 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:51:34.768 14663 14694 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:51:34.768 14663 14694 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:51:34.768 14663 14694 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:51:35.007 14663 14698 I anyViewer: Request /page/1.html
+12-19 04:51:43.718   521  1081 I ActivityManager: Killing 14695:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i67 (adj 0): isolated not needed
+12-19 04:51:44.721   521   551 I ActivityManager: Start proc 14831:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i68 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:51:44.749 14831 14831 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:51:44.775 14802 14845 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:51:44.803 14802 14843 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:51:44.803 14802 14843 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:51:44.805 14802 14843 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:51:44.805 14802 14843 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:51:45.074 14802 14844 I anyViewer: Request /page/1.html
+12-19 04:51:53.768   521   536 I ActivityManager: Killing 14831:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i68 (adj 0): isolated not needed
+12-19 04:51:54.723   521  2471 I ActivityManager: Start proc 14970:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i69 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:51:54.744 14970 14970 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:51:54.761 14941 14982 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:51:54.783 14941 14983 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:51:54.783 14941 14986 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:51:55.040 14941 14984 I anyViewer: Request /page/1.html
+12-19 04:52:03.779   521  2257 I ActivityManager: Killing 14970:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i69 (adj 0): isolated not needed
+12-19 04:52:04.724   521   551 I ActivityManager: Start proc 15106:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i70 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:52:04.742 15106 15106 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:52:04.767 15076 15117 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:52:05.062 15076 15120 I anyViewer: Request /page/1.html
+12-19 04:52:13.736   521  2312 I ActivityManager: Killing 15106:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i70 (adj 0): isolated not needed
+12-19 04:52:14.890   521   551 I ActivityManager: Start proc 15248:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i71 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:52:14.937 15213 15242 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:52:14.938 15248 15248 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:52:14.970 15213 15244 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:52:14.971 15213 15243 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:52:15.247 15213 15261 I anyViewer: Request /page/1.html
+12-19 04:52:23.918   521  2446 I ActivityManager: Killing 15248:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i71 (adj 0): isolated not needed
+12-19 04:52:24.954   521   551 I ActivityManager: Start proc 15379:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i72 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:52:24.975 15379 15379 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:52:24.981 15350 15382 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:52:25.011 15350 15381 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:52:25.011 15350 15381 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:52:25.012 15350 15407 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:52:25.254 15350 15382 I anyViewer: Request /page/1.html
+12-19 04:52:25.917 15350 15381 I anyViewer: Request /page/2.html
+12-19 04:52:25.958 15350 15381 I anyViewer: Request /res/image.jpg
+12-19 04:52:38.030   521  1182 I ActivityManager: Killing 15379:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i72 (adj 0): isolated not needed
+12-19 04:52:38.978   521   551 I ActivityManager: Start proc 15492:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i73 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:52:39.005 15463 15496 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:52:39.005 15492 15492 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:52:39.031 15463 15498 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:52:39.032 15463 15494 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:52:39.279 15463 15495 I anyViewer: Request /page/1.html
+12-19 04:52:39.817 15463 15494 I anyViewer: Request /page/2.html
+12-19 04:52:47.722   521  2258 I ActivityManager: Killing 15492:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i73 (adj 0): isolated not needed
+12-19 04:52:48.711   521   551 I ActivityManager: Start proc 15609:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i74 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:52:48.742 15609 15609 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:52:48.754 15579 15620 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:52:48.779 15579 15623 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:52:48.779 15579 15619 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:52:48.779 15579 15619 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:52:49.023 15579 15631 I anyViewer: Request /page/1.html
+12-19 04:52:57.460 15609 15609 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-19 04:52:57.461   521  1182 I ActivityManager: Killing 15609:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i74 (adj 0): isolated not needed
+12-19 04:52:58.508   521   551 I ActivityManager: Start proc 15764:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i75 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:52:58.540 15764 15764 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:52:58.541 15734 15766 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:52:58.564 15734 15771 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:52:58.564 15734 15771 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:52:58.564 15734 15771 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:52:58.564 15734 15771 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:52:58.827 15734 15772 I anyViewer: Request /page/1.html
+12-19 04:53:07.226   521  1081 I ActivityManager: Killing 15764:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i75 (adj 0): isolated not needed
+12-19 04:53:08.456   521  1707 I ActivityManager: Start proc 15913:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i76 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:53:08.462 15913 15913 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:53:08.481 15884 15926 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:53:08.503 15884 15927 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:53:08.503 15884 15927 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:53:08.503 15884 15935 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:53:08.731 15884 15927 I anyViewer: Request /page/1.html
+12-19 04:53:17.263   521  1707 I ActivityManager: Killing 15913:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i76 (adj 0): isolated not needed
+12-19 04:53:18.142   521   551 I ActivityManager: Start proc 16064:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i77 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:53:18.145 16036 16084 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:53:18.160 16064 16064 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:53:18.170 16036 16067 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:53:18.172 16036 16066 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:53:18.172 16036 16066 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:53:18.409 16036 16066 I anyViewer: Request /page/1.html
+12-19 04:53:19.099 16036 16066 I anyViewer: Request /page/2.html
+12-19 04:53:26.812   521   592 I ActivityManager: Killing 16064:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i77 (adj 0): isolated not needed
+12-19 04:53:27.815   521   551 I ActivityManager: Start proc 16179:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i78 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:53:27.840 16179 16179 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:53:27.845 16148 16186 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:53:27.871 16148 16185 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:53:27.872 16148 16185 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:53:27.872 16148 16185 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:53:27.872 16148 16185 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:53:28.100 16148 16186 I anyViewer: Request /page/1.html
+12-19 04:53:28.629 16148 16190 I anyViewer: Request /page/2.html
+12-19 04:53:28.876 16148 16148 I chromium: [INFO:CONSOLE(0)] "Access to fetch at 'https://example.com/' from origin 'https://anyviewer.local' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.", source: https://anyviewer.local/page/2.html (0)
+12-19 04:53:38.345   521   592 I ActivityManager: Killing 16179:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i78 (adj 0): isolated not needed
+12-19 04:53:39.112   521   551 I ActivityManager: Start proc 16306:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i79 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:53:39.145 16306 16306 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:53:39.183 16272 16305 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:53:39.211 16272 16322 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:53:39.229 16272 16304 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:53:39.230 16272 16304 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:53:39.480 16272 16307 I anyViewer: Request /page/1.html
+12-19 04:53:40.091 16272 16304 I anyViewer: Request /page/2.html
+12-19 04:53:46.011 16272 16304 I anyViewer: Request /page/3.html
+12-19 04:53:55.013 16272 16304 I anyViewer: Request /page/4.html
+12-19 04:54:01.994   521  2248 I ActivityManager: Killing 16306:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i79 (adj 0): isolated not needed
+12-19 04:54:02.924   521   551 I ActivityManager: Start proc 16438:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i80 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:54:02.953 16408 16442 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:54:02.958 16438 16438 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:54:02.974 16408 16442 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:54:02.975 16408 16441 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:54:03.263 16408 16442 I anyViewer: Request /page/1.html
+12-19 04:54:03.878 16408 16440 I anyViewer: Request /page/2.html
+12-19 04:54:03.892 16408 16440 I anyViewer: Request /res/att/0/attachment.png
+12-19 04:54:09.769 16408 16440 I anyViewer: Request /page/3.html
+12-19 04:54:09.948 16408 16440 I anyViewer: Request /page/4.html
+12-19 04:54:10.290 16408 16440 I anyViewer: Request /pdf/0.png
+12-19 04:54:10.315 16408 16442 I anyViewer: Request /pdf/1.png
+12-19 04:54:10.316 16408 16441 I anyViewer: Request /pdf/2.png
+12-19 04:54:18.544 16408 16440 I anyViewer: Request /page/5.html
+12-19 04:54:18.672 16408 16440 I anyViewer: Request /page/6.html
+12-19 04:54:18.789 16408 16440 I anyViewer: Request /res/att/0/attachment.png
+12-19 04:54:25.436   521  1182 I ActivityManager: Killing 16438:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i80 (adj 0): isolated not needed
+12-19 04:54:26.353   521   551 I ActivityManager: Start proc 16571:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i81 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:54:26.386 16541 16573 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:54:26.392 16571 16571 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:54:26.418 16541 16574 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:54:26.419 16541 16573 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:54:26.420 16541 16573 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:54:26.699 16541 16573 I anyViewer: Request /page/1.html
+12-19 04:54:33.215   521  2095 I ActivityManager: Killing 16571:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i81 (adj 0): isolated not needed
+12-19 04:54:33.866 16676 16712 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:54:33.905   521   551 I ActivityManager: Start proc 16722:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i82 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:54:33.927 16722 16722 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:54:34.191 16676 16707 I anyViewer: Request /page/1.html
+12-19 04:54:34.813 16676 16706 I anyViewer: Request /page/2.html
+12-19 04:54:34.938 16676 16707 I anyViewer: Request /pdf/0.png
+12-19 04:54:34.942 16676 16708 I anyViewer: Request /pdf/1.png
+12-19 04:54:34.943 16676 16706 I anyViewer: Request /pdf/2.png
+12-19 04:54:46.599   521  2095 I ActivityManager: Killing 16722:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i82 (adj 0): isolated not needed
+12-19 04:54:47.494   521   551 I ActivityManager: Start proc 16832:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i83 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:54:47.504 16832 16832 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:54:47.527 16803 16845 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:54:47.550 16803 16854 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:54:47.551 16803 16847 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:54:47.798 16803 16853 I anyViewer: Request /page/1.html
+12-19 04:54:48.407 16803 16845 I anyViewer: Request /page/2.html
+12-19 04:54:48.890 16803 16847 I anyViewer: Request /pdf/0.png
+12-19 04:54:48.892 16803 16845 I anyViewer: Request /pdf/1.png
+12-19 04:54:48.893 16803 16846 I anyViewer: Request /pdf/2.png
+12-19 04:54:56.055   521  2461 I ActivityManager: Killing 16832:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i83 (adj 0): isolated not needed
+12-19 04:54:56.943   521   551 I ActivityManager: Start proc 16956:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i84 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:54:56.948 16956 16956 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:54:56.957 16926 16968 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:54:56.983 16926 16968 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:54:56.983 16926 16968 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:54:56.983 16926 16968 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:54:56.983 16926 16968 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:55:09.453 17041 17041 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 04:55:09.466 17041 17041 I AndroidRuntime: Using default boot image
+12-19 04:55:09.466 17041 17041 I AndroidRuntime: Leaving lock profiling enabled
+12-19 04:55:09.563 17041 17041 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 04:55:09.612 17041 17041 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 04:55:10.784 17041 17041 D AndroidRuntime: Shutting down VM
+12-19 04:55:15.456 17086 17086 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 04:55:15.459 17086 17086 I AndroidRuntime: Using default boot image
+12-19 04:55:15.459 17086 17086 I AndroidRuntime: Leaving lock profiling enabled
+12-19 04:55:15.497 17086 17086 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 04:55:15.516 17086 17086 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 04:55:16.547 17086 17086 D AndroidRuntime: Shutting down VM
+12-19 04:55:21.307 17121 17121 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 04:55:21.310 17121 17121 I AndroidRuntime: Using default boot image
+12-19 04:55:21.310 17121 17121 I AndroidRuntime: Leaving lock profiling enabled
+12-19 04:55:21.350 17121 17121 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 04:55:21.372 17121 17121 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 04:55:22.530 17121 17121 D AndroidRuntime: Shutting down VM
+12-19 04:55:23.469 16926 16968 I anyViewer: Request /page/1.html
+12-19 04:55:23.807 16926 16968 I anyViewer: Request /page/2.html
+12-19 04:55:23.830 16926 16969 I anyViewer: Request /pdf/0.png
+12-19 04:55:23.830 16926 16968 I anyViewer: Request /pdf/1.png
+12-19 04:55:23.944 16926 16970 I anyViewer: Request /pdf/2.png
+12-19 04:55:30.218 17172 17172 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 04:55:30.220 17172 17172 I AndroidRuntime: Using default boot image
+12-19 04:55:30.220 17172 17172 I AndroidRuntime: Leaving lock profiling enabled
+12-19 04:55:30.260 17172 17172 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 04:55:30.280 17172 17172 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 04:55:31.328 17172 17172 D AndroidRuntime: Shutting down VM
+12-19 04:55:34.615 17245 17245 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 04:55:34.625 17245 17245 I AndroidRuntime: Using default boot image
+12-19 04:55:34.625 17245 17245 I AndroidRuntime: Leaving lock profiling enabled
+12-19 04:55:34.666 17245 17245 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 04:55:34.689 17245 17245 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 04:55:35.709 17245 17245 D AndroidRuntime: Shutting down VM
+12-19 04:55:41.382 17279 17279 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 04:55:41.384 17279 17279 I AndroidRuntime: Using default boot image
+12-19 04:55:41.385 17279 17279 I AndroidRuntime: Leaving lock profiling enabled
+12-19 04:55:41.423 17279 17279 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 04:55:41.443 17279 17279 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 04:55:42.486 17279 17279 D AndroidRuntime: Shutting down VM
+12-19 04:55:43.366 16926 16968 I anyViewer: Request /page/3.html
+12-19 04:55:43.380 16926 16970 I anyViewer: Request /thumb/0.png
+12-19 04:55:43.380 16926 16971 I anyViewer: Request /thumb/2.png
+12-19 04:55:43.381 16926 16969 I anyViewer: Request /thumb/1.png
+12-19 04:55:49.293 16926 16968 I anyViewer: Request /page/4.html
+12-19 04:55:49.303 16926 16970 I anyViewer: Request /pdf/0.png
+12-19 04:55:49.303 16926 16968 I anyViewer: Request /pdf/2.png
+12-19 04:55:49.305 16926 16971 I anyViewer: Request /pdf/1.png
+12-19 04:55:54.111 17329 17329 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 04:55:54.114 17329 17329 I AndroidRuntime: Using default boot image
+12-19 04:55:54.114 17329 17329 I AndroidRuntime: Leaving lock profiling enabled
+12-19 04:55:54.154 17329 17329 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 04:55:54.177 17329 17329 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 04:55:55.212 17329 17329 D AndroidRuntime: Shutting down VM
+12-19 04:56:03.240 17375 17375 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 04:56:03.243 17375 17375 I AndroidRuntime: Using default boot image
+12-19 04:56:03.243 17375 17375 I AndroidRuntime: Leaving lock profiling enabled
+12-19 04:56:03.282 17375 17375 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 04:56:03.303 17375 17375 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 04:56:04.467 17375 17375 D AndroidRuntime: Shutting down VM
+12-19 04:56:05.389 16926 16968 I anyViewer: Request /page/5.html
+12-19 04:56:05.589 16926 16968 I anyViewer: Request /page/6.html
+12-19 04:56:05.724 16926 16968 I anyViewer: Request /pdf/0.png
+12-19 04:56:05.747 16926 16969 I anyViewer: Request /pdf/1.png
+12-19 04:56:05.748 16926 16970 I anyViewer: Request /pdf/2.png
+12-19 04:56:11.147   521  2312 I ActivityManager: Killing 16956:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i84 (adj 0): isolated not needed
+12-19 04:56:12.222 17427 17462 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:56:12.223   521  2472 I ActivityManager: Start proc 17467:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i85 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:56:12.227 17467 17467 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:56:12.255 17427 17461 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:56:12.258 17427 17461 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:56:12.258 17427 17461 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:56:12.504 17427 17479 I anyViewer: Request /page/1.html
+12-19 04:56:13.149 17427 17461 I anyViewer: Request /page/2.html
+12-19 04:56:19.993 17427 17461 I anyViewer: Request /page/3.html
+12-19 04:56:20.001 17427 17461 I anyViewer: Request /res/trip/day-1/IMG_1001.jpg
+12-19 04:56:20.001 17427 17462 I anyViewer: Request /res/trip/day-1/IMG_1002.jpg
+12-19 04:56:20.002 17427 17461 I anyViewer: Request /res/trip/day-1/IMG_1003.jpg
+12-19 04:56:25.993 17427 17462 I anyViewer: Request /page/4.html
+12-19 04:56:25.993 17427 17461 I anyViewer: Request /page/5.html
+12-19 04:56:26.003 17427 17461 I anyViewer: Request /res/image.jpg
+12-19 04:56:31.947 17575 17575 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 04:56:31.949 17575 17575 I AndroidRuntime: Using default boot image
+12-19 04:56:31.949 17575 17575 I AndroidRuntime: Leaving lock profiling enabled
+12-19 04:56:31.989 17575 17575 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 04:56:32.009 17575 17575 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 04:56:33.049 17575 17575 D AndroidRuntime: Shutting down VM
+12-19 04:56:33.925 17427 17461 I anyViewer: Request /page/6.html
+12-19 04:56:34.216 17427 17461 I anyViewer: Request /page/7.html
+12-19 04:56:34.283 17427 17461 I anyViewer: Request /res/image.jpg
+12-19 04:56:46.582 17427 17461 I anyViewer: Request /page/8.html
+12-19 04:56:46.632 17427 17461 I anyViewer: Request /page/9.html
+12-19 04:56:46.663 17427 17461 I anyViewer: Request /res/trip/day-1/IMG_1001.jpg
+12-19 04:56:46.670 17427 17462 I anyViewer: Request /res/trip/day-1/IMG_1002.jpg
+12-19 04:56:46.671 17427 17463 I anyViewer: Request /res/trip/day-1/IMG_1003.jpg
+12-19 04:56:52.594 17427 17461 I anyViewer: Request /page/10.html
+12-19 04:57:01.444   521  2472 I ActivityManager: Killing 17467:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i85 (adj 0): isolated not needed
+12-19 04:57:02.379 17706 17740 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:57:02.446   521   551 I ActivityManager: Start proc 17751:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i86 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:57:02.498 17751 17751 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:57:02.750 17706 17741 I anyViewer: Request /page/1.html
+12-19 04:57:03.852 17706 17740 I anyViewer: Request /page/2.html
+12-19 04:57:03.873 17706 17740 I anyViewer: Request /res/word/media/image1.png
+12-19 04:57:09.319 17800 17800 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 04:57:09.321 17800 17800 I AndroidRuntime: Using default boot image
+12-19 04:57:09.321 17800 17800 I AndroidRuntime: Leaving lock profiling enabled
+12-19 04:57:09.360 17800 17800 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 04:57:09.380 17800 17800 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 04:57:10.430 17800 17800 D AndroidRuntime: Shutting down VM
+12-19 04:57:16.412   521   814 I ActivityManager: Killing 17751:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i86 (adj 0): isolated not needed
+12-19 04:57:17.500   521   551 I ActivityManager: Start proc 17911:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i87 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:57:17.529 17911 17911 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:57:17.548 17879 17914 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:57:17.573 17879 17914 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:57:17.573 17879 17914 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:57:17.822 17879 17932 I anyViewer: Request /page/1.html
+12-19 04:57:17.931 17879 17948 W anyViewer: Couldn't open locked.pdf
+12-19 04:57:17.931 17879 17948 W anyViewer: java.io.IOException: This PDF is password-protected. Protected PDFs can be opened on Android 15 and later.
+12-19 04:57:17.931 17879 17948 W anyViewer: 	at com.anyviewer.app.DocLoader.openPdf(DocLoader.java:359)
+12-19 04:57:17.931 17879 17948 W anyViewer: 	at com.anyviewer.app.DocLoader.load(DocLoader.java:44)
+12-19 04:57:17.931 17879 17948 W anyViewer: 	at com.anyviewer.app.MainActivity.lambda$load$7(MainActivity.java:361)
+12-19 04:57:17.931 17879 17948 W anyViewer: 	at com.anyviewer.app.MainActivity.$r8$lambda$xkY5TLouO5CvoXCAqtDWILoYpfQ(Unknown Source:0)
+12-19 04:57:17.931 17879 17948 W anyViewer: 	at com.anyviewer.app.MainActivity$$ExternalSyntheticLambda14.run(D8$$SyntheticClass:0)
+12-19 04:57:17.931 17879 17948 W anyViewer: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 04:57:17.931 17879 17948 W anyViewer: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 04:57:17.931 17879 17948 W anyViewer: 	at java.lang.Thread.run(Thread.java:1012)
+12-19 04:57:18.358 17879 17914 I anyViewer: Request /page/2.html
+12-19 04:57:25.329 17911 17911 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-19 04:57:25.329   521  2317 I ActivityManager: Killing 17911:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i87 (adj 0): isolated not needed
+12-19 04:57:27.879   521   551 I ActivityManager: Start proc 18070:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i88 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:57:27.928 18070 18070 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:57:27.928 18039 18083 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:57:27.959 18039 18084 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:57:27.960 18039 18085 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:57:28.197 18039 18082 I anyViewer: Request /page/1.html
+12-19 04:57:31.086 18039 18082 I anyViewer: Request /page/2.html
+12-19 04:57:31.108 18039 18083 I anyViewer: Request /res/image.jpg
+12-19 04:57:41.619   521   944 I ActivityManager: Killing 18070:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i88 (adj 0): isolated not needed
+12-19 04:57:42.618   521   551 I ActivityManager: Start proc 18228:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i89 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:57:42.627 18228 18228 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:57:42.661 18199 18242 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:57:42.682 18199 18243 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:57:42.682 18199 18243 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:57:42.682 18199 18242 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:57:42.682 18199 18242 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:57:42.965 18199 18245 I anyViewer: Request /page/1.html
+12-19 04:57:43.595 18199 18245 I anyViewer: Request /page/2.html
+12-19 04:57:51.315   521   593 I ActivityManager: Killing 18228:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i89 (adj 0): isolated not needed
+12-19 04:57:52.147   521   551 I ActivityManager: Start proc 18344:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i90 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:57:52.152 18344 18344 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:57:52.155 18312 18357 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:57:52.194 18312 18357 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:57:52.195 18312 18356 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:57:52.195 18312 18356 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:57:52.426 18312 18357 I anyViewer: Request /page/1.html
+12-19 04:57:52.980 18312 18357 I anyViewer: Request /page/2.html
+12-19 04:57:59.859 18312 18356 I anyViewer: Request /page/3.html
+12-19 04:58:05.859 18312 18356 I anyViewer: Request /page/4.html
+12-19 04:58:11.920   521  2473 I ActivityManager: Killing 18344:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i90 (adj 0): isolated not needed
+12-19 04:58:12.862   521   551 I ActivityManager: Start proc 18490:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i91 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:58:12.867 18490 18490 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:58:12.884 18460 18503 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:58:12.910 18460 18505 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:58:13.157 18460 18504 I anyViewer: Request /page/1.html
+12-19 04:58:13.760 18460 18503 I anyViewer: Request /page/2.html
+12-19 04:58:26.655   521  2472 I ActivityManager: Killing 18490:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i91 (adj 0): isolated not needed
+12-19 04:58:27.687   521   551 I ActivityManager: Start proc 18615:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i92 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:58:27.711 18576 18610 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:58:27.724 18615 18615 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:58:27.732 18576 18609 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:58:27.732 18576 18609 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:58:27.733 18576 18610 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:58:27.733 18576 18610 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:58:28.033 18576 18611 I anyViewer: Request /page/1.html
+12-19 04:58:28.931 18576 18609 I anyViewer: Request /page/2.html
+12-19 04:58:49.710   521  2466 I ActivityManager: Killing 18615:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i92 (adj 0): isolated not needed
+12-19 04:58:50.706   521   551 I ActivityManager: Start proc 18729:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i93 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:58:50.720 18729 18729 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:58:50.731 18696 18742 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:58:50.753 18696 18741 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:58:50.753 18696 18741 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:58:50.753 18696 18741 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:58:50.753 18696 18741 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:58:51.022 18696 18743 I anyViewer: Request /page/1.html
+12-19 04:58:51.701 18696 18742 I anyViewer: Request /page/2.html
+12-19 04:58:58.446 18696 18741 I anyViewer: Request /page/3.html
+12-19 04:58:58.528 18696 18741 I anyViewer: Request /page/4.html
+12-19 04:59:06.414 18696 18741 I anyViewer: Request /page/5.html
+12-19 04:59:06.527 18696 18741 I anyViewer: Request /page/6.html
+12-19 04:59:12.363   521  1828 I ActivityManager: Killing 18729:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i93 (adj 0): isolated not needed
+12-19 04:59:13.366   521   551 I ActivityManager: Start proc 18871:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i94 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:59:13.381 18871 18871 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:59:13.387 18842 18873 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:59:13.406 18842 18890 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:59:13.407 18842 18884 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:59:13.668 18842 18873 I anyViewer: Request /page/1.html
+12-19 04:59:13.817 18842 18908 W anyViewer: Couldn't open locked-pw.pdf
+12-19 04:59:13.817 18842 18908 W anyViewer: java.io.IOException: This PDF is password-protected. Protected PDFs can be opened on Android 15 and later.
+12-19 04:59:13.817 18842 18908 W anyViewer: 	at com.anyviewer.app.DocLoader.openPdf(DocLoader.java:359)
+12-19 04:59:13.817 18842 18908 W anyViewer: 	at com.anyviewer.app.DocLoader.load(DocLoader.java:44)
+12-19 04:59:13.817 18842 18908 W anyViewer: 	at com.anyviewer.app.MainActivity.lambda$load$7(MainActivity.java:361)
+12-19 04:59:13.817 18842 18908 W anyViewer: 	at com.anyviewer.app.MainActivity.$r8$lambda$xkY5TLouO5CvoXCAqtDWILoYpfQ(Unknown Source:0)
+12-19 04:59:13.817 18842 18908 W anyViewer: 	at com.anyviewer.app.MainActivity$$ExternalSyntheticLambda14.run(D8$$SyntheticClass:0)
+12-19 04:59:13.817 18842 18908 W anyViewer: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 04:59:13.817 18842 18908 W anyViewer: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 04:59:13.817 18842 18908 W anyViewer: 	at java.lang.Thread.run(Thread.java:1012)
+12-19 04:59:14.154 18842 18882 I anyViewer: Request /page/2.html
+12-19 04:59:21.226   521  2248 I ActivityManager: Killing 18871:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i94 (adj 0): isolated not needed
+12-19 04:59:22.370   521   551 I ActivityManager: Start proc 19010:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i95 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:59:22.378 18968 19004 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:59:22.394 19010 19010 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:59:22.413 18968 19021 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:59:22.414 18968 19007 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:59:22.688 18968 19005 I anyViewer: Request /page/1.html
+12-19 04:59:23.390 18968 19006 I anyViewer: Request /page/2.html
+12-19 04:59:31.233   521  2152 I ActivityManager: Killing 19010:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i95 (adj 0): isolated not needed
+12-19 04:59:32.179   521   551 I ActivityManager: Start proc 19159:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i96 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:59:32.212 19159 19159 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:59:32.221 19128 19160 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:59:32.250 19128 19179 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:59:32.251 19128 19161 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:59:32.252 19128 19161 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:59:32.514 19128 19180 I anyViewer: Request /page/1.html
+12-19 04:59:33.046 19128 19161 I anyViewer: Request /page/2.html
+12-19 04:59:40.785   521  1081 I ActivityManager: Killing 19159:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i96 (adj 0): isolated not needed
+12-19 04:59:41.699   521   551 I ActivityManager: Start proc 19278:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i97 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:59:41.752 19238 19273 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:59:41.785 19278 19278 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:59:41.786 19238 19273 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 04:59:41.794 19238 19273 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:59:41.794 19238 19273 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:59:42.090 19238 19272 I anyViewer: Request /page/1.html
+12-19 04:59:42.602 19238 19272 I anyViewer: Request /page/2.html
+12-19 04:59:42.848 19238 19274 I anyViewer: Request /res/att/0/attachment.png
+12-19 04:59:50.411   521  2472 I ActivityManager: Killing 19278:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i97 (adj 0): isolated not needed
+12-19 04:59:51.311   521  2260 I ActivityManager: Start proc 19383:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i98 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 04:59:51.316 19383 19383 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 04:59:51.325 19352 19396 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 04:59:51.362 19352 19395 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 04:59:51.362 19352 19395 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:59:51.362 19352 19395 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 04:59:51.362 19352 19395 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 04:59:51.611 19352 19397 I anyViewer: Request /page/1.html
+12-19 04:59:52.242 19352 19395 I anyViewer: Request /page/2.html
+12-19 05:00:00.076   521  2317 I ActivityManager: Killing 19383:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i98 (adj 0): isolated not needed
+12-19 05:00:00.944   521   551 I ActivityManager: Start proc 19508:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i99 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 05:00:00.958 19508 19508 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 05:00:00.982 19475 19521 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 05:00:01.001 19475 19521 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 05:00:01.001 19475 19521 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:00:01.001 19475 19521 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 05:00:01.001 19475 19521 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:00:01.248 19475 19521 I anyViewer: Request /page/1.html
+12-19 05:00:01.860 19475 19521 I anyViewer: Request /page/2.html
+12-19 05:00:01.897 19475 19521 I anyViewer: Request /res/EPUB/style/book.css
+12-19 05:00:01.898 19475 19521 I anyViewer: Request /res/EPUB/images/pic.png
+12-19 05:00:09.629   521  2472 I ActivityManager: Killing 19508:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i99 (adj 0): isolated not needed
+12-19 05:00:10.665   521   551 I ActivityManager: Start proc 19623:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i100 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 05:00:10.679 19623 19623 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 05:00:10.687 19592 19636 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 05:00:10.711 19592 19634 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 05:00:10.711 19592 19634 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:00:10.711 19592 19634 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 05:00:10.711 19592 19634 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:00:10.947 19592 19634 I anyViewer: Request /page/1.html
+12-19 05:00:19.418   521   906 I ActivityManager: Killing 19623:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i100 (adj 0): isolated not needed
+12-19 05:00:20.342   521   551 I ActivityManager: Start proc 19747:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i101 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 05:00:20.356 19747 19747 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 05:00:20.368 19718 19759 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 05:00:20.390 19718 19761 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 05:00:20.393 19718 19759 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 05:00:20.393 19718 19759 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:00:20.631 19718 19766 I anyViewer: Request /page/1.html
+12-19 05:00:21.286 19718 19759 I anyViewer: Request /page/2.html
+12-19 05:00:21.590 19718 19761 I anyViewer: Request /pdf/0.png
+12-19 05:00:21.591 19718 19759 I anyViewer: Request /pdf/2.png
+12-19 05:00:21.591 19718 19760 I anyViewer: Request /pdf/1.png
+12-19 05:00:28.844   521  2471 I ActivityManager: Killing 19747:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i101 (adj 0): isolated not needed
+12-19 05:00:29.659   521   551 I ActivityManager: Start proc 19867:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i102 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 05:00:29.674 19829 19862 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 05:00:29.681 19867 19867 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 05:00:29.720 19829 19861 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 05:00:29.720 19829 19861 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:00:30.010 19829 19863 I anyViewer: Request /page/1.html
+12-19 05:00:30.595 19829 19861 I anyViewer: Request /page/2.html
+12-19 05:00:38.319   521  2471 I ActivityManager: Killing 19867:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i102 (adj 0): isolated not needed
+12-19 05:00:39.157 19942 19972 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 05:00:39.176   521   551 I ActivityManager: Start proc 19983:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i103 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 05:00:39.181 19942 19972 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 05:00:39.181 19942 19972 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:00:39.182 19942 19972 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 05:00:39.182 19942 19972 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:00:39.189 19983 19983 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 05:00:39.456 19942 19973 I anyViewer: Request /page/1.html
+12-19 05:00:40.047 19942 19972 I anyViewer: Request /page/2.html
+12-19 05:00:40.121 19942 19972 I anyViewer: Request /res/pic/0.png
+12-19 05:00:47.711   521   593 I ActivityManager: Killing 19983:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i103 (adj 0): isolated not needed
+12-19 05:00:48.782   521   551 I ActivityManager: Start proc 20086:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i104 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 05:00:48.789 20086 20086 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 05:00:48.820 20056 20102 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 05:00:48.854 20056 20102 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 05:00:48.858 20056 20099 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 05:00:48.858 20056 20099 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:00:49.091 20056 20100 I anyViewer: Request /page/1.html
+12-19 05:00:49.679 20056 20099 I anyViewer: Request /page/2.html
+12-19 05:00:49.720 20056 20099 I anyViewer: Request /res/icon.png
+12-19 05:00:57.494   521  1081 I ActivityManager: Killing 20086:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i104 (adj 0): isolated not needed
+12-19 05:00:58.245   521   551 I ActivityManager: Start proc 20203:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i105 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 05:00:58.257 20203 20203 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 05:00:58.264 20174 20217 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 05:00:58.283 20174 20213 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-19 05:00:58.283 20174 20213 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 05:00:58.283 20174 20213 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:00:58.544 20174 20216 I anyViewer: Request /page/1.html
+12-19 05:00:59.106 20174 20213 I anyViewer: Request /page/2.html
+12-19 05:01:07.037   521  2466 I ActivityManager: Killing 20203:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i105 (adj 0): isolated not needed
+12-19 05:01:07.125   521   593 E ActivityTaskManager: Failed to schedule configuration change: ProcessRecord{d21a93d 20203:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i105}
+12-19 05:01:08.332   521   551 I ActivityManager: Start proc 20348:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i106 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 05:01:08.346 20301 20345 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 05:01:08.365 20348 20348 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 05:01:08.368 20301 20342 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 05:01:08.368 20301 20342 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:01:08.368 20301 20342 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 05:01:08.368 20301 20342 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:01:14.532   521  2471 I ActivityManager: Killing 20348:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i106 (adj 0): isolated not needed
+12-19 05:01:14.555   521   815 E ActivityTaskManager: Failed to schedule configuration change: ProcessRecord{66efd75 20348:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i106}
+12-19 05:01:15.481   521   551 I ActivityManager: Start proc 20447:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i107 for  {com.anyviewer.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 05:01:15.501 20416 20457 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-19 05:01:15.505 20447 20447 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-19 05:01:15.530 20416 20449 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-19 05:01:15.530 20416 20449 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:01:15.530 20416 20449 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.anyviewer.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-19 05:01:15.531 20416 20449 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-19 05:01:19.783 20489 20489 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 05:01:19.788 20489 20489 I AndroidRuntime: Using default boot image
+12-19 05:01:19.788 20489 20489 I AndroidRuntime: Leaving lock profiling enabled
+12-19 05:01:19.881 20489 20489 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 05:01:19.911 20489 20489 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 05:01:21.082 20489 20489 D AndroidRuntime: Shutting down VM
