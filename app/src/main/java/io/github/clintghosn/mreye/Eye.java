@@ -111,9 +111,14 @@ final class Eye {
         }
         // a quick, nearly critically damped spring: saccades that land and settle
         float k = 900f, c = 2f * (float) Math.sqrt(k) * 0.92f;
-        dt = Math.min(dt, 1 / 30f);
-        vx += (k * (tx - gx) - c * vx) * dt; vy += (k * (ty - gy) - c * vy) * dt;
-        gx += vx * dt; gy += vy * dt;
+        dt = Math.min(dt, 0.1f);
+        // small fixed steps: one big step per slow frame would make the spring overshoot and fly apart
+        for (float left = dt; left > 0; left -= 1 / 240f) {
+            float h = Math.min(left, 1 / 240f);
+            vx += (k * (tx - gx) - c * vx) * h; vy += (k * (ty - gy) - c * vy) * h;
+            gx += vx * h; gy += vy * h;
+        }
+        if (!(Math.abs(gx) < 2 && Math.abs(gy) < 2)) { gx = tx; gy = ty; vx = vy = 0; }   // never lose him
         if (pupilBackAt != 0 && now > pupilBackAt) { pupilTarget = staring ? 0.88f : 1f; pupilBackAt = 0; }
         if (pupilBackAt == 0) pupilTarget = staring ? 0.88f : 1f;
         pupil += (pupilTarget - pupil) * Math.min(1f, dt * 5f);

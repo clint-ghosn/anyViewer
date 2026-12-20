@@ -12,6 +12,10 @@ adb shell wm dismiss-keyguard
 adb shell settings put system screen_off_timeout 1800000
 adb shell settings put global hide_error_dialogs 1          # no ANR pop-ups from other apps over our screenshots
 adb shell settings put global anr_show_background 0
+# Mr. Eye's animations follow the system setting; the CI emulator switches them off, so switch them on.
+adb shell settings put global animator_duration_scale 1
+adb shell settings put global transition_animation_scale 1
+adb shell settings put global window_animation_scale 1
 adb shell getprop ro.build.version.release > $OUT/device.txt
 adb shell dumpsys webviewupdate | grep -i "current webview" >> $OUT/device.txt
 adb shell wm size >> $OUT/device.txt
@@ -72,8 +76,13 @@ sleep 1
 # Opened from another app: the eye opens, looks at you, the camera dives through the pupil (frames).
 adb shell am force-stop $PKG
 adb shell am start -a android.intent.action.VIEW -d "content://$PKG.testfiles/multi.pdf" -n $PKG/.MainActivity
-sleep 0.3
 burst 05-opening-cold
+adb shell "screenrecord --time-limit 6 /sdcard/open-warm.mp4" &
+REC2=$!
+sleep 1
+adb shell am start -a android.intent.action.VIEW -d "content://$PKG.testfiles/readme.md" -n $PKG/.MainActivity
+wait $REC2
+adb pull /sdcard/open-warm.mp4 "$OUT/opening-from-app.mp4" > /dev/null
 shot 05-opening-cold-done 3
 
 for f in testdata/*; do
@@ -154,10 +163,12 @@ sleep 1
 tap_label "Open meeting.eml"
 sleep 0.2
 burst 10e-opening-warm
-# Back is ignored while it plays; afterwards it returns home.
+# Back is ignored while it plays.
 adb shell input keyevent KEYCODE_BACK
 shot 10f-opened 3
 adb shell input keyevent KEYCODE_BACK
+sleep 2
+adb shell am start -W -n $PKG/.MainActivity
 sleep 2
 tap_label "All files"
 shot 11-all-files 3
