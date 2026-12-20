@@ -74,6 +74,7 @@ final class Home {
     /** What he is staring at: a kind on the star, or a recent file. At most one of these is set. */
     private int selKind = -1, selFile = -1;
     private boolean libraryShowing;
+    private final LinearLayout col;
 
     Home(Activity a, Recents recents, Callbacks cb) {
         this.a = a;
@@ -87,7 +88,7 @@ final class Home {
         serifItalic = Typeface.create("serif", Typeface.ITALIC);
 
         view = new FrameLayout(a);
-        LinearLayout col = new LinearLayout(a);
+        col = new LinearLayout(a);
         col.setOrientation(LinearLayout.VERTICAL);
         view.addView(col, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         col.setClickable(true);
@@ -188,6 +189,7 @@ final class Home {
     void showLibrary(boolean show) {
         libraryShowing = show;
         library.view.setVisibility(show ? View.VISIBLE : View.GONE);
+        col.setVisibility(show ? View.INVISIBLE : View.VISIBLE);   // hidden underneath: not tappable, not read out, eye paused
         if (show) library.view.scrollTo(0, 0);
     }
 
