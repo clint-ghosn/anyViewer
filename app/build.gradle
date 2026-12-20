@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'io.github.clintghosn.viewany'
+    namespace 'io.github.clintghosn.mreye'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'io.github.clintghosn.viewany'
+        applicationId 'io.github.clintghosn.mreye'
         minSdk 26
         targetSdk 34
         versionCode 13

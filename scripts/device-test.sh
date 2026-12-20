@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs inside the emulator job: installs the debug app, opens every file in testdata/, takes screenshots.
 set -x
-PKG=io.github.clintghosn.viewany
+PKG=io.github.clintghosn.mreye
 OUT=results
 mkdir -p $OUT
 adb install -r app/build/outputs/apk/debug/app-debug.apk
@@ -50,8 +50,17 @@ open_uri() {
   adb shell am start -W -a android.intent.action.VIEW -d "$1" -n $PKG/.MainActivity
 }
 
+burst() { for i in 1 2 3 4 5 6; do adb exec-out screencap -p > "$OUT/$1-$i.png"; done; }
+
 adb shell am start -W -n $PKG/.MainActivity
 shot 00-home 4
+# Mr. Eye: pick a kind and he stares at it; tap it again and he lets go.
+tap_label "PDF files"
+shot 01-stare-pdf 2
+tap_label "Office files"
+shot 02-stare-office 2
+tap_label "Office files"
+shot 03-let-go 2
 # The "What files can you view?" sheet, top and bottom (the home screen is still empty here).
 tap_label "What files can you view?"
 shot 34-formats-sheet 3
@@ -59,6 +68,13 @@ adb shell input swipe 540 2000 540 700 300
 shot 35-formats-sheet-end 2
 adb shell input keyevent KEYCODE_BACK
 sleep 1
+
+# Opened from another app: the eye opens, looks at you, the camera dives through the pupil (frames).
+adb shell am force-stop $PKG
+adb shell am start -a android.intent.action.VIEW -d "content://$PKG.testfiles/multi.pdf" -n $PKG/.MainActivity
+sleep 0.3
+burst 05-opening-cold
+shot 05-opening-cold-done 3
 
 for f in testdata/*; do
   n=$(basename "$f")
@@ -124,10 +140,27 @@ shot multi.pdf-stream
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/.MainActivity
 shot 10-home-recents 4
-adb shell input swipe 540 1800 540 700 300
-shot 11-home-recents-scrolled 2
-for i in 1 2 3 4; do adb shell input swipe 540 700 540 2000 200; done
+# Turn the ring: a drag down the right side of the dial.
+adb shell input swipe 960 650 960 1250 500
+shot 10b-ring-turned 3
+# Select a recent file (he stares at it, the card shows it), Back lets go.
+tap_label "meeting.eml*"
+shot 10c-recent-selected 2
+adb shell input keyevent KEYCODE_BACK
+shot 10d-recent-let-go 2
+# Select it again and tap the eye: it opens, with the opening animation from the home screen's eye.
+tap_label "meeting.eml*"
+sleep 1
+tap_label "Open meeting.eml"
+sleep 0.2
+burst 10e-opening-warm
+# Back is ignored while it plays; afterwards it returns home.
+adb shell input keyevent KEYCODE_BACK
+shot 10f-opened 3
+adb shell input keyevent KEYCODE_BACK
 sleep 2
+tap_label "All files"
+shot 11-all-files 3
 hold_label "multi.pdf"
 shot 12-recent-menu 2
 tap_label "Pin to home"
@@ -149,6 +182,8 @@ adb shell input keyevent KEYCODE_BACK
 sleep 1
 adb shell input keyevent KEYCODE_BACK
 sleep 2
+tap_label "All files"
+sleep 1
 tap_label "multi.pdf"
 shot 19-pdf-resumed 5
 
@@ -247,7 +282,7 @@ adb shell am start -W -n $PKG/.MainActivity
 sleep 3
 adb shell uiautomator dump /data/local/tmp/ui.xml > /dev/null
 adb shell cat /data/local/tmp/ui.xml > $OUT/home-ui.xml
-B=$(grep -o 'text="Open a file"[^>]*' $OUT/home-ui.xml | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/')
+B=$(grep -o 'content-desc="Open a file"[^>]*' $OUT/home-ui.xml | sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/')
 echo "Open file button bounds: $B" >> $OUT/device.txt
 if [ -n "$B" ]; then
   read x1 y1 x2 y2 <<< "$B"
@@ -256,5 +291,5 @@ fi
 shot 99-open-file-tapped 5
 
 adb logcat -d > $OUT/logcat-full.txt
-grep -E "viewAny|AndroidRuntime|FATAL|PdfRenderer|chromium" $OUT/logcat-full.txt > $OUT/logcat.txt
+grep -E "MrEye|AndroidRuntime|FATAL|PdfRenderer|chromium" $OUT/logcat-full.txt > $OUT/logcat.txt
 exit 0
