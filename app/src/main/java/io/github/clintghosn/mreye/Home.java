@@ -45,17 +45,18 @@ final class Home {
     private static final String OCTET = "application/octet-stream";
     /**
      * The kinds on the dial, clockwise from the lower left: name, colour, what the picker should show,
-     * what the caption calls them. The first eight sit on the star's points; the ring turns for the rest.
+     * what the caption calls them. The first seven are on show; the point at the bottom is "…", and
+     * turning the ring brings the rest out of it.
      */
     private static final Object[][] KINDS = {
         {"Archives", 0xFF5A4A6B, "application/zip|application/x-tar|application/gzip|application/x-gzip|application/x-compressed-tar", "archives"},
-        {"Mail", 0xFF2F5F6B, "message/rfc822|application/vnd.ms-outlook", "email"},
-        {"Books", 0xFF3B2A1A, "application/epub+zip", "e-books"},
-        {"PDF", 0xFF8B2E1F, "application/pdf", "PDF files"},
+        {"Audio", 0xFF6B3A5A, "audio/*", "audio"},
         {"Images", 0xFF7B5A14, "image/*", "images"},
+        {"PDF", 0xFF8B2E1F, "application/pdf", "PDF files"},
         {"Office", 0xFF1F5F8B, OFFICE, "Office files"},
         {"Video", 0xFF6B3A5A, "video/*", "videos"},
-        {"Audio", 0xFF6B3A5A, "audio/*", "audio"},
+        {"Books", 0xFF3B2A1A, "application/epub+zip", "e-books"},
+        {"Mail", 0xFF2F5F6B, "message/rfc822|application/vnd.ms-outlook", "email"},
         {"Text", 0xFF5A4A3A, "text/plain|text/markdown|text/x-markdown|text/csv|text/tab-separated-values", "text files"},
         {"Web", 0xFF1F5F8B, "text/html|application/xhtml+xml", "web pages"},
         {"Code", 0xFF2F5F6B, "application/json|text/xml|application/xml|application/javascript|text/javascript|text/x-java|text/x-python|text/x-c|text/x-c++|application/x-ipynb+json|application/x-sh", "code and data"},
@@ -70,7 +71,7 @@ final class Home {
         {"Databases", 0xFF5A4A3A, "application/vnd.sqlite3|application/x-sqlite3|" + OCTET, "databases"},
         {"Certificates", 0xFF7B5A14, "application/x-x509-ca-cert|application/pkix-cert|application/x-pem-file|application/x-pkcs12|application/x-x509-user-cert", "certificates"},
     };
-    /** The dial shows eight at a time; each sits on one 45 degree step of the ring. */
+    /** The dial has eight points, one per 45 degree step: seven kinds and the "…" at the bottom. */
     private static final float STEP = 45f;
     private static final int MAX_RECENT = 10;
 
@@ -93,6 +94,7 @@ final class Home {
     /** What he is staring at: a kind on the star, or a recent file. At most one of these is set. */
     private int selKind = -1, selFile = -1;
     private boolean libraryShowing;
+    private Guide guide;
     private final LinearLayout col;
 
     Home(Activity a, Recents recents, Callbacks cb) {
@@ -198,8 +200,9 @@ final class Home {
         return new RectF(p[0], p[1], p[0] + eye.getWidth(), p[1] + eye.getHeight());
     }
 
-    /** Back: closes the All files list, or lets go of what he is staring at. Returns true if it did. */
+    /** Back: closes the guide or the All files list, or lets go of what he is staring at. Returns true if it did. */
     boolean back() {
+        if (guide != null) { guide.finish(); return true; }
         if (libraryShowing) { showLibrary(false); return true; }
         if (selKind >= 0 || selFile >= 0) { deselect(); return true; }
         return false;
@@ -210,6 +213,151 @@ final class Home {
         library.view.setVisibility(show ? View.VISIBLE : View.GONE);
         col.setVisibility(show ? View.INVISIBLE : View.VISIBLE);   // hidden underneath: not tappable, not read out, eye paused
         if (show) library.view.scrollTo(0, 0);
+    }
+
+    // ---------- first-run guide ----------
+
+    /** Shows the three-step guide over the home screen; onDone runs when it is finished or skipped. */
+    void showGuide(Runnable onDone) {
+        if (guide != null || libraryShowing) return;
+        guide = new Guide(a, onDone);
+        view.addView(guide, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        view.post(() -> { if (guide != null) guide.step(0); });
+    }
+
+    /** A dimmed screen with a spotlight on one thing at a time, a line about it, and Skip / Next. */
+    private final class Guide extends FrameLayout {
+        private final Runnable onDone;
+        private final Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path hole = new Path();
+        private final TextView line;
+        private final TextView next;
+        private int step;
+        private float hx, hy, hr, tx, ty, tr;
+        private final int[] me = new int[2];
+
+        Guide(Context c, Runnable onDone) {
+            super(c);
+            this.onDone = onDone;
+            setWillNotDraw(false);
+            setClickable(true);                         // nothing underneath can be tapped meanwhile
+            ring.setStyle(Paint.Style.STROKE);
+            ring.setStrokeWidth(dp(2.5f));
+            ring.setColor(0xFFF0D58E);
+            LinearLayout card = new LinearLayout(c);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setPadding(dp(18), dp(16), dp(18), dp(14));
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(0xF2201610);
+            bg.setCornerRadius(dp(18));
+            bg.setStroke(dp(1), 0x99D2AA64);
+            card.setBackground(bg);
+            card.setElevation(dp(10));
+            line = new TextView(c);
+            line.setTypeface(serifBold);
+            line.setTextSize(19);
+            line.setTextColor(0xFFF3E6C8);
+            line.setLineSpacing(0, 1.1f);
+            card.addView(line);
+            LinearLayout row = new LinearLayout(c);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(0, dp(12), 0, 0);
+            TextView skip = new TextView(c);
+            skip.setText("Skip");
+            skip.setTextSize(15);
+            skip.setTextColor(0xFFB09A76);
+            skip.setGravity(Gravity.CENTER_VERTICAL);
+            skip.setMinHeight(dp(48));
+            skip.setPadding(0, 0, dp(16), 0);
+            skip.setOnClickListener(v -> finish());
+            row.addView(skip);
+            row.addView(new View(c), new LinearLayout.LayoutParams(0, 1, 1f));
+            next = new TextView(c);
+            next.setTextSize(16);
+            next.setTypeface(serifBold);
+            next.setTextColor(0xFF2B1B0E);
+            next.setGravity(Gravity.CENTER);
+            next.setMinHeight(dp(48));
+            next.setPadding(dp(22), 0, dp(22), 0);
+            GradientDrawable nb = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFFF0D58E, 0xFFD4A64A, 0xFFB8862F});
+            nb.setCornerRadius(dp(14));
+            nb.setStroke(dp(2), 0xFF5A3D1A);
+            next.setBackground(new RippleDrawable(ColorStateList.valueOf(0x553B2A1A), nb, null));
+            next.setOnClickListener(v -> { if (step < 2) step(step + 1); else finish(); });
+            row.addView(next);
+            card.addView(row);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
+            lp.setMargins(dp(16), 0, dp(16), dp(20));
+            addView(card, lp);
+        }
+
+        private float[] centreOf(View v) {
+            int[] p = new int[2];
+            v.getLocationOnScreen(p);
+            getLocationOnScreen(me);
+            return new float[]{p[0] - me[0] + v.getWidth() / 2f, p[1] - me[1] + v.getHeight() / 2f, Math.max(v.getWidth(), v.getHeight()) / 2f};
+        }
+
+        void step(int s) {
+            step = s;
+            float[] c;
+            switch (s) {
+                case 0:                                  // a kind: he stares at it
+                    selectKind(3);
+                    c = centreOf(astro.items.get(3));
+                    tx = c[0]; ty = c[1]; tr = c[2] + dp(16);
+                    line.setText("Pick a kind of file. Mr. Eye stares at it.");
+                    next.setText("Next");
+                    break;
+                case 1:                                  // the eye opens it
+                    c = centreOf(eye);
+                    tx = c[0]; ty = c[1]; tr = c[2] * 0.72f;
+                    line.setText("Tap the eye to open it. With nothing picked, the eye opens any file.");
+                    next.setText("Next");
+                    break;
+                default:                                 // the ring turns for more
+                    deselect();
+                    c = centreOf(astro.more);
+                    tx = c[0]; ty = c[1]; tr = c[2] + dp(18);
+                    line.setText("Turn the ring for more kinds. They come out of the \u2026");
+                    next.setText("Got it");
+                    demo(500, 1);                         // shows it: two steps round, then back
+                    demo(1300, 1);
+                    demo(2600, -2);
+                    break;
+            }
+            if (hr == 0) { hx = tx; hy = ty; hr = tr; }
+            line.announceForAccessibility(line.getText());
+            postOnAnimation(this::glide);
+        }
+
+        private void demo(long at, int steps) { postDelayed(() -> { if (guide == this) astro.turn(steps); }, at); }
+
+        private void glide() {                           // the spotlight slides to its new place
+            hx += (tx - hx) * 0.2f; hy += (ty - hy) * 0.2f; hr += (tr - hr) * 0.2f;
+            invalidate();
+            if (Math.abs(tx - hx) + Math.abs(ty - hy) + Math.abs(tr - hr) > 0.5f) postOnAnimation(this::glide);
+        }
+
+        @Override protected void dispatchDraw(Canvas c) {
+            hole.rewind();
+            hole.addCircle(hx, hy, hr, Path.Direction.CW);
+            int save = c.save();
+            c.clipOutPath(hole);
+            c.drawColor(0xC80E0905);
+            c.restoreToCount(save);
+            c.drawCircle(hx, hy, hr, ring);
+            super.dispatchDraw(c);
+        }
+
+        void finish() {
+            guide = null;                                // stops any demo still to come
+            deselect();
+            if (Math.round(astro.rot / STEP) != 0) astro.turn(-Math.round(astro.rot / STEP));
+            view.removeView(this);
+            guide = null;
+            if (onDone != null) onDone.run();
+        }
     }
 
     // ---------- selection ----------
@@ -339,7 +487,8 @@ final class Home {
         private boolean dragging, tracking;
         private float lastAngle;
         private long lastT;
-        private final List<TextView> items = new ArrayList<>();
+        final List<TextView> items = new ArrayList<>();
+        final TextView more;
         private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG), tick = new Paint(Paint.ANTI_ALIAS_FLAG), dash = new Paint(Paint.ANTI_ALIAS_FLAG), spoke = new Paint(Paint.ANTI_ALIAS_FLAG), spokeLine = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path spokePath = new Path();
         private final int slop;
@@ -363,6 +512,23 @@ final class Home {
             spokeLine.setColor(0xFFE9C98B);
             spokeLine.setStrokeWidth(dp(0.8f));
             slop = ViewConfiguration.get(c).getScaledTouchSlop();
+            more = new TextView(a);
+            more.setText("\u2026");
+            more.setGravity(Gravity.CENTER);
+            more.setTextSize(20);
+            more.setTypeface(Typeface.DEFAULT_BOLD);
+            more.setTextColor(0xFFF0D58E);
+            more.setIncludeFontPadding(false);
+            more.setPadding(dp(16), 0, dp(16), dp(6));
+            GradientDrawable mb = new GradientDrawable();
+            mb.setCornerRadius(dp(18));
+            mb.setColor(0xFF2B1B0E);
+            mb.setStroke(dp(1.5f), 0xFFB8862F);
+            more.setBackground(new RippleDrawable(ColorStateList.valueOf(0x55F0D58E), mb, null));
+            more.setElevation(dp(4));
+            more.setContentDescription("More kinds of file");
+            more.setOnClickListener(v -> turn(1));
+            addView(more);
             for (int i = 0; i < KINDS.length; i++) {
                 final int idx = i;
                 TextView t = new TextView(a);
@@ -392,25 +558,24 @@ final class Home {
                 boolean on = i == sel;
                 GradientDrawable bg = (GradientDrawable) ((RippleDrawable) t.getBackground()).getDrawable(0);
                 bg.setStroke(dp(on ? 2.5f : 1), on ? 0xFFF0D58E : 0x8CE9C46A);
-                t.setScaleX(on ? 1.08f : 1f);
-                t.setScaleY(t.getScaleX());
                 t.setElevation(dp(on ? 8 : 3));
                 t.setSelected(on);
             }
+            placeItems();
         }
 
         /**
          * Where kind i sits on the turned ring, and how visible it is. Kinds travel round a loop longer
-         * than the dial; eight are on show and the rest wait under the seam at the bottom, where one fades
-         * out as the next fades in.
+         * than the dial; seven are on show and the rest wait inside the "…" at the bottom, which they
+         * shrink into on one side and grow out of on the other.
          */
         float[] itemPos(int i) {
             float total = KINDS.length * STEP;
             float t = ((i * STEP + rot) % total + total) % total;
             float ang, alpha;
-            if (t <= 7 * STEP) { ang = -135 + t; alpha = 1; }
-            else if (t < 8 * STEP) { ang = -135 + t; alpha = (8 * STEP - t) / STEP; }
-            else if (t > total - STEP) { ang = -135 + (t - total); alpha = (t - (total - STEP)) / STEP; }
+            if (t <= 6 * STEP) { ang = -135 + t; alpha = 1; }
+            else if (t < 7 * STEP) { ang = -135 + t; alpha = (7 * STEP - t) / STEP; }            // into the "…"
+            else if (t > total - STEP) { ang = -135 + (t - total); alpha = (t - (total - STEP)) / STEP; }   // out of it
             else { ang = 0; alpha = 0; }
             double r = Math.toRadians(ang);
             return new float[]{cx + (float) Math.sin(r) * rr * 0.86f, cy - (float) Math.cos(r) * rr * 1.14f, alpha};
@@ -423,6 +588,9 @@ final class Home {
                 int w = v.getMeasuredWidth(), h = v.getMeasuredHeight();
                 v.layout(Math.round(p[0] - w / 2f), Math.round(p[1] - h / 2f), Math.round(p[0] - w / 2f) + w, Math.round(p[1] - h / 2f) + h);
                 v.setAlpha(p[2]);
+                float s = (0.45f + 0.55f * p[2]) * (i == selKind ? 1.08f : 1f);
+                v.setScaleX(s);
+                v.setScaleY(s);
                 boolean on = p[2] > 0.5f;
                 v.setVisibility(p[2] > 0.01f ? View.VISIBLE : View.INVISIBLE);
                 v.setClickable(on);
@@ -464,6 +632,7 @@ final class Home {
             int e = Math.round(es);
             eye.measure(MeasureSpec.makeMeasureSpec(e, MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(e, MeasureSpec.EXACTLY));
             for (TextView t : items) t.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED), MeasureSpec.makeMeasureSpec(dp(36), MeasureSpec.EXACTLY));
+            more.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED), MeasureSpec.makeMeasureSpec(dp(36), MeasureSpec.EXACTLY));
             setMeasuredDimension(w, h);
         }
 
@@ -472,6 +641,9 @@ final class Home {
             cy = (b - t) / 2f;
             int e = eye.getMeasuredWidth();
             eye.layout(Math.round(cx - e / 2f), Math.round(cy - e / 2f), Math.round(cx + e / 2f), Math.round(cy + e / 2f));
+            int mw = more.getMeasuredWidth(), mh = more.getMeasuredHeight();
+            float my = cy + rr * 1.14f;
+            more.layout(Math.round(cx - mw / 2f), Math.round(my - mh / 2f), Math.round(cx - mw / 2f) + mw, Math.round(my - mh / 2f) + mh);
             placeItems();
         }
 

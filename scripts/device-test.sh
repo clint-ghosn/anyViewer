@@ -56,8 +56,21 @@ open_uri() {
 
 burst() { for i in 1 2 3 4 5 6; do adb exec-out screencap -p > "$OUT/$1-$i.png"; done; }
 
+# First ever open is a file from another app: the file, and no guide.
+adb shell am start -a android.intent.action.VIEW -d "content://$PKG.testfiles/multi.pdf" -n $PKG/.MainActivity
+shot 00-first-open-from-app 7
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+# First time opened directly: the guide, three steps.
 adb shell am start -W -n $PKG/.MainActivity
-shot 00-home 4
+shot 00-guide-1 4
+tap_label "Next"
+shot 00-guide-2 2
+tap_label "Next"
+shot 00-guide-3a 1
+shot 00-guide-3b 1
+tap_label "Got it"
+shot 00-home 3
 # Mr. Eye: pick a kind and he stares at it; tap it again and he lets go.
 tap_label "PDF files"
 shot 01-stare-pdf 2
@@ -65,15 +78,17 @@ tap_label "Office files"
 shot 02-stare-office 2
 tap_label "Office files"
 shot 03-let-go 2
-# Turn the ring anticlockwise (drag up the right side): more kinds come in at the bottom.
+# The "..." turns the ring a step at a time: more kinds come out of it.
+tap_label "More kinds of file"
+sleep 1
+tap_label "More kinds of file"
+shot 04-ring-turned 2
+tap_label "Certificates"
+shot 04b-stare-certificates 2
+tap_label "Certificates"
+# Dragging turns it too: up the right side, anticlockwise.
 adb shell input swipe 980 1500 980 760 600
-shot 04-ring-turned 3
-tap_label "Web pages"
-shot 04b-stare-web 2
-tap_label "Web pages"
-# ...and back again.
-adb shell input swipe 980 760 980 1500 600
-shot 04c-ring-back 3
+shot 04c-ring-dragged 3
 # The "What files can you view?" sheet, top and bottom (the home screen is still empty here).
 tap_label "What files can you view?"
 shot 34-formats-sheet 3

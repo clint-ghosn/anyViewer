@@ -571,6 +571,11 @@ public class MainActivity extends Activity implements Home.Callbacks {
         setTitle(getString(R.string.app_name), null);
         ActionBar bar = getActionBar();
         if (bar != null) bar.hide();        // the home screen has no title bar: Mr. Eye is the title
+        // The guide, once: only when Mr. Eye was opened directly, never when another app sent a file.
+        final android.content.SharedPreferences prefs = getSharedPreferences("mreye", MODE_PRIVATE);
+        if (!openedFromOtherApp && !prefs.getBoolean("guided", false)) {
+            home.view.post(() -> { if (homeShowing) home.showGuide(() -> prefs.edit().putBoolean("guided", true).apply()); });
+        }
         invalidateOptionsMenu();
     }
 
