@@ -71,7 +71,7 @@ final class Opening extends View {
         if (!running) return;
         long now = SystemClock.uptimeMillis();
         // the clock only runs while we are on screen, so leaving the app mid-way doesn't skip it
-        if (last != 0) elapsed += Math.min(50, now - last);
+        if (last != 0) elapsed += Math.min(120, now - last);
         last = now;
         float w = getWidth(), h = getHeight();
         if (fromX < 0) { fromX = w / 2; fromY = h * 0.42f; fromSize = Math.min(w, h) * 0.62f; }

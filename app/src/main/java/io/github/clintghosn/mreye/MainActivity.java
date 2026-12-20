@@ -306,10 +306,13 @@ public class MainActivity extends Activity implements Home.Callbacks {
         siblings = null;
         // Every file opens with Mr. Eye: from the home screen's eye, or (from another app) in the middle.
         RectF from = homeShowing ? home.eyeOnScreen() : null;
+        ActionBar ab = getActionBar();
+        if (ab != null) ab.hide();          // nothing over Mr. Eye while he plays
         opening.start(from, () -> {
             if (!homeShowing) home.view.setVisibility(View.GONE);
             ActionBar bar = getActionBar();
             if (bar != null && !homeShowing) bar.show();
+            if (loadingNow && !homeShowing) showLoading(pendingLoadName);   // still reading: now the progress shows
         }, null);
         load(null, uri, null);
     }
@@ -1217,7 +1220,11 @@ public class MainActivity extends Activity implements Home.Callbacks {
     /** The file being read; filled in by the worker once a file from another app has been looked up. */
     private Source[] loadingHolder = new Source[1];
 
+    private String pendingLoadName;
+
     private void showLoading(String name) {
+        pendingLoadName = name;
+        if (opening.running()) return;      // under Mr. Eye; shown at the reveal if the file still isn't ready
         loadingTitle.setText(name != null ? "Opening " + name + "\u2026" : "Opening your file\u2026");
         loadingBar.setIndeterminate(true);
         loadingStatus.setText("");
