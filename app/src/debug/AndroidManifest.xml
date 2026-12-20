@@ -4,7 +4,7 @@
     <application>
         <provider
             android:name=".TestFilesProvider"
-            android:authorities="com.anyviewer.app.testfiles"
+            android:authorities="io.github.clintghosn.viewany.testfiles"
             android:exported="false" />
     </application>
 </manifest>

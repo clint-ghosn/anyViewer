@@ -26,5 +26,5 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: anyViewer-apk
+          name: viewAny-apk
           path: app/build/outputs/apk/release/*.apk

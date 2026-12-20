@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs inside the emulator job: installs the debug app, opens every file in testdata/, takes screenshots.
 set -x
-PKG=com.anyviewer.app
+PKG=io.github.clintghosn.viewany
 OUT=results
 mkdir -p $OUT
 adb install -r app/build/outputs/apk/debug/app-debug.apk
@@ -256,5 +256,5 @@ fi
 shot 99-open-file-tapped 5
 
 adb logcat -d > $OUT/logcat-full.txt
-grep -E "anyViewer|AndroidRuntime|FATAL|PdfRenderer|chromium" $OUT/logcat-full.txt > $OUT/logcat.txt
+grep -E "viewAny|AndroidRuntime|FATAL|PdfRenderer|chromium" $OUT/logcat-full.txt > $OUT/logcat.txt
 exit 0
