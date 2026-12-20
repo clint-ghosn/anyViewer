@@ -67,11 +67,17 @@ final class Opening extends View {
 
     @Override public boolean onTouchEvent(MotionEvent e) { return running; }   // nothing gets through while it plays
 
+    @Override protected void onWindowVisibilityChanged(int v) {
+        super.onWindowVisibilityChanged(v);
+        last = 0;
+        if (v == VISIBLE && running) postInvalidateOnAnimation();
+    }   // nothing gets through while it plays
+
     @Override protected void onDraw(Canvas c) {
         if (!running) return;
         long now = SystemClock.uptimeMillis();
-        // the clock only runs while we are on screen, so leaving the app mid-way doesn't skip it
-        if (last != 0) elapsed += Math.min(120, now - last);
+        // real time, but the clock stops while the app is in the background, so it never skips ahead
+        if (last != 0) elapsed += Math.min(250, now - last);
         last = now;
         float w = getWidth(), h = getHeight();
         if (fromX < 0) { fromX = w / 2; fromY = h * 0.42f; fromSize = Math.min(w, h) * 0.62f; }
