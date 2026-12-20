@@ -150,14 +150,14 @@ adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/.MainActivity
 shot 10-home-recents 4
 # Select a recent file (he stares at it, the card shows it), Back lets go.
-tap_label "meeting.eml*"
+tap_label "song.mp3*"
 shot 10c-recent-selected 2
 adb shell input keyevent KEYCODE_BACK
 shot 10d-recent-let-go 2
 # Select it again and tap the eye: it opens, with the opening animation from the home screen's eye.
-tap_label "meeting.eml*"
+tap_label "song.mp3*"
 sleep 1
-tap_label "Open meeting.eml"
+tap_label "*song.mp3"
 sleep 0.2
 burst 10e-opening-warm
 # Back is ignored while it plays.
