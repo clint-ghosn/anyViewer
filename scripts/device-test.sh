@@ -149,9 +149,6 @@ shot multi.pdf-stream
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/.MainActivity
 shot 10-home-recents 4
-# Turn the ring: a drag down the right side of the dial.
-adb shell input swipe 960 650 960 1250 500
-shot 10b-ring-turned 3
 # Select a recent file (he stares at it, the card shows it), Back lets go.
 tap_label "meeting.eml*"
 shot 10c-recent-selected 2
