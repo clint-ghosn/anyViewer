@@ -42,17 +42,36 @@ final class Home {
     }
 
     private static final String OFFICE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document|application/vnd.openxmlformats-officedocument.spreadsheetml.sheet|application/vnd.openxmlformats-officedocument.presentationml.presentation|application/msword|application/vnd.ms-excel|application/vnd.ms-powerpoint|application/vnd.oasis.opendocument.text|application/vnd.oasis.opendocument.spreadsheet|application/vnd.oasis.opendocument.presentation|text/csv|application/rtf";
-    /** name, colour, what the picker should show, what the caption calls them */
+    private static final String OCTET = "application/octet-stream";
+    /**
+     * The kinds on the dial, clockwise from the lower left: name, colour, what the picker should show,
+     * what the caption calls them. The first eight sit on the star's points; the ring turns for the rest.
+     */
     private static final Object[][] KINDS = {
+        {"Archives", 0xFF5A4A6B, "application/zip|application/x-tar|application/gzip|application/x-gzip|application/x-compressed-tar", "archives"},
+        {"Mail", 0xFF2F5F6B, "message/rfc822|application/vnd.ms-outlook", "email"},
+        {"Books", 0xFF3B2A1A, "application/epub+zip", "e-books"},
         {"PDF", 0xFF8B2E1F, "application/pdf", "PDF files"},
         {"Images", 0xFF7B5A14, "image/*", "images"},
         {"Office", 0xFF1F5F8B, OFFICE, "Office files"},
         {"Video", 0xFF6B3A5A, "video/*", "videos"},
         {"Audio", 0xFF6B3A5A, "audio/*", "audio"},
-        {"Archives", 0xFF5A4A6B, "application/zip|application/x-tar|application/gzip|application/x-gzip|application/x-iso9660-image|application/x-cd-image", "archives"},
-        {"Mail", 0xFF2F5F6B, "message/rfc822|application/vnd.ms-outlook", "email"},
-        {"Books", 0xFF3B2A1A, "application/epub+zip", "e-books"},
+        {"Text", 0xFF5A4A3A, "text/plain|text/markdown|text/x-markdown|text/csv|text/tab-separated-values", "text files"},
+        {"Web", 0xFF1F5F8B, "text/html|application/xhtml+xml", "web pages"},
+        {"Code", 0xFF2F5F6B, "application/json|text/xml|application/xml|application/javascript|text/javascript|text/x-java|text/x-python|text/x-c|text/x-c++|application/x-ipynb+json|application/x-sh", "code and data"},
+        {"Design", 0xFFA8551F, "image/vnd.adobe.photoshop|application/x-photoshop|application/postscript|application/illustrator|application/x-krita|image/openraster|" + OCTET, "design files"},
+        {"RAW", 0xFF7B5A14, "image/x-canon-cr2|image/x-canon-cr3|image/x-nikon-nef|image/x-sony-arw|image/x-adobe-dng|image/x-fuji-raf|image/x-olympus-orf|image/x-panasonic-rw2|image/x-dcraw|" + OCTET, "camera RAW photos"},
+        {"Discs", 0xFF5A4A6B, "application/x-iso9660-image|application/x-cd-image|" + OCTET, "disc images"},
+        {"Games", 0xFF4A5A2A, "application/x-nes-rom|application/x-snes-rom|application/x-gameboy-rom|application/x-gameboy-color-rom|application/x-gba-rom|application/x-n64-rom|application/x-nintendo-ds-rom|application/x-genesis-rom|" + OCTET, "game ROMs"},
+        {"Apps", 0xFF2F6B3A, "application/vnd.android.package-archive", "Android apps"},
+        {"Contacts", 0xFF2F5F6B, "text/vcard|text/x-vcard|text/directory", "contacts"},
+        {"Calendars", 0xFF8B2E1F, "text/calendar|text/x-vcalendar", "calendars"},
+        {"Fonts", 0xFF3B2A1A, "font/ttf|font/otf|font/woff|font/woff2|font/sfnt|application/x-font-ttf|application/x-font-otf|application/vnd.ms-opentype|application/font-sfnt", "fonts"},
+        {"Databases", 0xFF5A4A3A, "application/vnd.sqlite3|application/x-sqlite3|" + OCTET, "databases"},
+        {"Certificates", 0xFF7B5A14, "application/x-x509-ca-cert|application/pkix-cert|application/x-pem-file|application/x-pkcs12|application/x-x509-user-cert", "certificates"},
     };
+    /** The dial shows eight at a time; each sits on one 45 degree step of the ring. */
+    private static final float STEP = 45f;
     private static final int MAX_RECENT = 10;
 
     private final Activity a;
@@ -314,6 +333,12 @@ final class Home {
 
     private final class Astro extends ViewGroup {
         float cx, cy, rr, es;
+        /** How far the ring is turned, in degrees; whole steps when it is at rest. */
+        float rot, vel;
+        private float snapTo = Float.NaN;
+        private boolean dragging, tracking;
+        private float lastAngle;
+        private long lastT;
         private final List<TextView> items = new ArrayList<>();
         private final Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG), tick = new Paint(Paint.ANTI_ALIAS_FLAG), dash = new Paint(Paint.ANTI_ALIAS_FLAG), spoke = new Paint(Paint.ANTI_ALIAS_FLAG), spokeLine = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path spokePath = new Path();
@@ -353,7 +378,8 @@ final class Home {
                 bg.setStroke(dp(1), 0x8CE9C46A);
                 t.setBackground(new RippleDrawable(ColorStateList.valueOf(0x55FFF7E6), bg, null));
                 t.setElevation(dp(3));
-                t.setContentDescription(KINDS[i][0] + " files");
+                String d = (String) KINDS[i][3];
+                t.setContentDescription(Character.toUpperCase(d.charAt(0)) + d.substring(1));
                 t.setOnClickListener(v -> selectKind(idx));
                 items.add(t);
                 addView(t);
@@ -373,9 +399,62 @@ final class Home {
             }
         }
 
+        /**
+         * Where kind i sits on the turned ring, and how visible it is. Kinds travel round a loop longer
+         * than the dial; eight are on show and the rest wait under the seam at the bottom, where one fades
+         * out as the next fades in.
+         */
         float[] itemPos(int i) {
-            double ang = i * Math.PI / 4;
-            return new float[]{cx + (float) Math.sin(ang) * rr * 0.86f, cy - (float) Math.cos(ang) * rr * 1.14f};
+            float total = KINDS.length * STEP;
+            float t = ((i * STEP + rot) % total + total) % total;
+            float ang, alpha;
+            if (t <= 7 * STEP) { ang = -135 + t; alpha = 1; }
+            else if (t < 8 * STEP) { ang = -135 + t; alpha = (8 * STEP - t) / STEP; }
+            else if (t > total - STEP) { ang = -135 + (t - total); alpha = (t - (total - STEP)) / STEP; }
+            else { ang = 0; alpha = 0; }
+            double r = Math.toRadians(ang);
+            return new float[]{cx + (float) Math.sin(r) * rr * 0.86f, cy - (float) Math.cos(r) * rr * 1.14f, alpha};
+        }
+
+        private void placeItems() {
+            for (int i = 0; i < items.size(); i++) {
+                TextView v = items.get(i);
+                float[] p = itemPos(i);
+                int w = v.getMeasuredWidth(), h = v.getMeasuredHeight();
+                v.layout(Math.round(p[0] - w / 2f), Math.round(p[1] - h / 2f), Math.round(p[0] - w / 2f) + w, Math.round(p[1] - h / 2f) + h);
+                v.setAlpha(p[2]);
+                boolean on = p[2] > 0.5f;
+                v.setVisibility(p[2] > 0.01f ? View.VISIBLE : View.INVISIBLE);
+                v.setClickable(on);
+                v.setImportantForAccessibility(on ? IMPORTANT_FOR_ACCESSIBILITY_YES : IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+            }
+        }
+
+        /** Turns the ring by whole steps (positive: clockwise), easing into place. */
+        void turn(int steps) {
+            snapTo = Math.round(rot / STEP) * STEP + steps * STEP;
+            vel = 0;
+            postOnAnimation(this::settle);
+        }
+
+        private void settle() {
+            if (dragging) return;
+            if (Float.isNaN(snapTo)) {                    // after a fling: coast, then pick the nearest step
+                rot += vel;
+                vel *= 0.9f;
+                if (Math.abs(vel) < 0.6f) snapTo = Math.round(rot / STEP) * STEP;
+            } else {
+                rot += (snapTo - rot) * 0.22f;
+                if (Math.abs(snapTo - rot) < 0.05f) { rot = snapTo; snapTo = Float.NaN; vel = 0; placeItems(); invalidate(); atRest(); return; }
+            }
+            placeItems();
+            invalidate();
+            postOnAnimation(this::settle);
+        }
+
+        /** If the kind he was staring at has gone under the seam, he lets go. */
+        private void atRest() {
+            if (selKind >= 0 && itemPos(selKind)[2] < 0.5f) deselect();
         }
 
         @Override protected void onMeasure(int ws, int hs) {
@@ -393,12 +472,7 @@ final class Home {
             cy = (b - t) / 2f;
             int e = eye.getMeasuredWidth();
             eye.layout(Math.round(cx - e / 2f), Math.round(cy - e / 2f), Math.round(cx + e / 2f), Math.round(cy + e / 2f));
-            for (int i = 0; i < items.size(); i++) {
-                TextView v = items.get(i);
-                float[] p = itemPos(i);
-                int w = v.getMeasuredWidth(), h = v.getMeasuredHeight();
-                v.layout(Math.round(p[0] - w / 2f), Math.round(p[1] - h / 2f), Math.round(p[0] - w / 2f) + w, Math.round(p[1] - h / 2f) + h);
-            }
+            placeItems();
         }
 
         @Override protected void onDraw(Canvas c) {
@@ -411,7 +485,7 @@ final class Home {
             ringPaint.setAlpha(255);
             c.drawCircle(cx, cy, es * 0.47f, dash);
             for (int i = 0; i < 72; i++) {
-                double ang = i * Math.PI / 36;
+                double ang = i * Math.PI / 36 + Math.toRadians(rot);   // the ticks turn with the ring
                 float len = (i % 9 == 0 ? 10 : 5) * s;
                 float sx = (float) Math.sin(ang), sy = (float) -Math.cos(ang);
                 c.drawLine(cx + sx * (rr - 2 * s), cy + sy * (rr - 2 * s), cx + sx * (rr - 2 * s - len), cy + sy * (rr - 2 * s - len), tick);
@@ -430,19 +504,88 @@ final class Home {
             }
         }
 
+        private float angleOf(float x, float y) { return (float) Math.toDegrees(Math.atan2(x - cx, -(y - cy))); }
+
+        private boolean onRing(float x, float y) {
+            float d = (float) Math.hypot(x - cx, y - cy);
+            return d > es * 0.5f && d < rr * 1.4f;
+        }
+
         @Override public boolean onInterceptTouchEvent(MotionEvent e) {
             eye.touched(e.getX() - eye.getLeft(), e.getY() - eye.getTop());
-            return false;
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    downX = e.getX(); downY = e.getY();
+                    tracking = onRing(downX, downY);
+                    dragging = false;
+                    return false;
+                case MotionEvent.ACTION_MOVE:
+                    if (tracking && Math.hypot(e.getX() - downX, e.getY() - downY) > slop) {
+                        startDrag(e);
+                        return true;
+                    }
+                    return false;
+                default:
+                    return false;
+            }
+        }
+
+        private void startDrag(MotionEvent e) {
+            dragging = true;
+            snapTo = Float.NaN;
+            vel = 0;
+            lastAngle = angleOf(e.getX(), e.getY());
+            lastT = SystemClock.uptimeMillis();
+            getParent().requestDisallowInterceptTouchEvent(true);
         }
 
         @Override public boolean onTouchEvent(MotionEvent e) {
             eye.touched(e.getX() - eye.getLeft(), e.getY() - eye.getTop());
             switch (e.getActionMasked()) {
-                case MotionEvent.ACTION_DOWN: downX = e.getX(); downY = e.getY(); moved = false; return true;
-                case MotionEvent.ACTION_MOVE: if (Math.hypot(e.getX() - downX, e.getY() - downY) > slop) moved = true; return true;
-                case MotionEvent.ACTION_UP: if (!moved) deselect(); return true;      // a tap on empty dial lets go
-                default: return true;
+                case MotionEvent.ACTION_DOWN:
+                    downX = e.getX(); downY = e.getY(); moved = false;
+                    tracking = onRing(downX, downY);
+                    return true;
+                case MotionEvent.ACTION_MOVE:
+                    if (!moved && Math.hypot(e.getX() - downX, e.getY() - downY) > slop) {
+                        moved = true;
+                        if (tracking && !dragging) startDrag(e);
+                    }
+                    if (dragging) {
+                        float ang = angleOf(e.getX(), e.getY()), d = ang - lastAngle;
+                        if (d > 180) d -= 360;
+                        if (d < -180) d += 360;
+                        rot += d;
+                        long now = SystemClock.uptimeMillis();
+                        vel = d / Math.max(1, now - lastT) * 16f;
+                        lastAngle = ang;
+                        lastT = now;
+                        placeItems();
+                        invalidate();
+                    }
+                    return true;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    if (dragging) { dragging = false; postOnAnimation(this::settle); }
+                    else if (!moved && e.getActionMasked() == MotionEvent.ACTION_UP) deselect();   // a tap on empty dial lets go
+                    return true;
+                default:
+                    return true;
             }
+        }
+
+        // screen readers: scroll forward and back turn the ring one step
+        @Override public void onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo info) {
+            super.onInitializeAccessibilityNodeInfo(info);
+            info.setScrollable(true);
+            info.addAction(android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
+            info.addAction(android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
+        }
+
+        @Override public boolean performAccessibilityAction(int action, android.os.Bundle args) {
+            if (action == android.view.accessibility.AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) { turn(-1); return true; }
+            if (action == android.view.accessibility.AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD) { turn(1); return true; }
+            return super.performAccessibilityAction(action, args);
         }
     }
 

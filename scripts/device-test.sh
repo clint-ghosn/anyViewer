@@ -65,6 +65,15 @@ tap_label "Office files"
 shot 02-stare-office 2
 tap_label "Office files"
 shot 03-let-go 2
+# Turn the ring anticlockwise (drag up the right side): more kinds come in at the bottom.
+adb shell input swipe 980 1500 980 760 600
+shot 04-ring-turned 3
+tap_label "Web pages"
+shot 04b-stare-web 2
+tap_label "Web pages"
+# ...and back again.
+adb shell input swipe 980 760 980 1500 600
+shot 04c-ring-back 3
 # The "What files can you view?" sheet, top and bottom (the home screen is still empty here).
 tap_label "What files can you view?"
 shot 34-formats-sheet 3

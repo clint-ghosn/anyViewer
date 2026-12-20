@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Engraved eye with an asterisk iris (drawn by icon/draw_icon.py). -->
+<!-- Mr. Eye in his brass monocle (painted by mreye/paint.py, composed by mreye/icon.py). -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@mipmap/ic_launcher_background" />
     <foreground android:drawable="@mipmap/ic_launcher_foreground" />
