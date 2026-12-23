@@ -238,6 +238,11 @@ final class Sheets {
 
     /** Explanatory text with one button (format list, default-app help). */
     static void info(Activity a, String title, CharSequence body, String button, Runnable onButton) {
+        info(a, title, body, button, onButton, null, null);
+    }
+
+    /** As above, with a small text link under the body. */
+    static void info(Activity a, String title, CharSequence body, String button, Runnable onButton, String link, Runnable onLink) {
         Object[] s = sheet(a);
         Dialog d = (Dialog) s[0];
         LinearLayout col = (LinearLayout) s[1];
@@ -251,6 +256,16 @@ final class Sheets {
         if (button != null) {
             col.addView(space(a, 16));
             col.addView(brassButton(a, button, () -> { d.dismiss(); onButton.run(); }));
+        }
+        if (link != null) {
+            TextView l = new TextView(a);
+            l.setText(link);
+            l.setTextSize(14);
+            l.setTextColor(dark(a) ? 0xFF8CC0E3 : 0xFF1F5F8B);
+            l.setGravity(Gravity.CENTER_VERTICAL);
+            l.setMinHeight(dp(a, 48));
+            l.setOnClickListener(v -> { d.dismiss(); onLink.run(); });
+            col.addView(l, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         d.show();
     }

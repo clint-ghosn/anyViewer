@@ -178,6 +178,12 @@ public class MainActivity extends Activity implements Home.Callbacks {
         opening = new Opening(this);
         root.addView(opening, match());
         setContentView(root);
+        if (Build.VERSION.SDK_INT >= 35) keepClearOfSystemBars(root);
+        // Android 16 no longer calls onBackPressed() by itself; older versions ignore this and still do.
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBackPressed);
+        }
 
         ActionBar bar = getActionBar();
         if (bar != null) bar.setHomeAsUpIndicator(R.drawable.ic_back);
@@ -219,6 +225,42 @@ public class MainActivity extends Activity implements Home.Callbacks {
         Uri uri = uriFrom(getIntent());
         openedFromOtherApp = uri != null;
         if (uri != null) open(uri); else showHome();
+    }
+
+    /**
+     * Android 15 and later draw the app behind the status and navigation bars and ignore the theme's bar
+     * colours. This keeps everything clear of them (and of the keyboard and camera cut-out) and paints the
+     * strips behind them in ink, as on older versions.
+     */
+    @android.annotation.TargetApi(35)
+    private void keepClearOfSystemBars(View root) {
+        final android.graphics.Rect strips = new android.graphics.Rect();
+        final android.graphics.Paint ink = new android.graphics.Paint();
+        ink.setColor(getColor(R.color.ink_bar_dark));
+        final View decor = getWindow().getDecorView();
+        final android.graphics.drawable.Drawable paper = getDrawable(R.drawable.parchment_bg);
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{paper}) {
+            @Override public void draw(android.graphics.Canvas c) {
+                super.draw(c);
+                android.graphics.Rect b = getBounds();
+                c.drawRect(b.left, b.top, b.right, b.top + strips.top, ink);
+                c.drawRect(b.left, b.bottom - strips.bottom, b.right, b.bottom, ink);
+                c.drawRect(b.left, b.top, b.left + strips.left, b.bottom, ink);
+                c.drawRect(b.right - strips.right, b.top, b.right, b.bottom, ink);
+            }
+        });
+        decor.setOnApplyWindowInsetsListener((v, insets) -> {
+            android.graphics.Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            strips.set(i.left, i.top, i.right, i.bottom);
+            v.invalidate();
+            return v.onApplyWindowInsets(insets);
+        });
+        // What reaches here is only what the title bar's own layout hasn't already made room for.
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            android.graphics.Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            v.setPadding(i.left, i.top, i.right, i.bottom);
+            return WindowInsets.CONSUMED;
+        });
     }
 
     private FrameLayout.LayoutParams match() {
@@ -606,7 +648,16 @@ public class MainActivity extends Activity implements Home.Callbacks {
         sb.append("\u2731 Coming soon\n");
         sb.setSpan(new StyleSpan(Typeface.BOLD), soon, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         sb.append("Kindle and FB2 e-books \u00b7 CBZ comics \u00b7 Subtitles \u00b7 Song tags and cover art \u00b7 7z, XZ and BZ2 archives \u00b7 3D models \u00b7 GPS routes");
-        Sheets.info(this, "What files can you view?", sb, null, null);
+        Sheets.info(this, "What files can you view?", sb, null, null, "Privacy", this::showPrivacy);
+    }
+
+    /** Google Play asks for the privacy policy inside the app as well as on the store page. Same text as docs/privacy.html. */
+    private void showPrivacy() {
+        Sheets.info(this, "Privacy", "Files are read on this device only. There is no internet permission, so nothing can be sent anywhere. "
+                + "No personal or usage data is collected or shared.\n\n"
+                + "The list of recent files, with small previews, is kept in the app's private storage. Clear it from All files, or uninstall the app to delete it.\n\n"
+                + "When you share a file, open it in another app or tap a link, it goes to the app you pick, and that app's own policy applies.",
+                null, null);
     }
 
     @Override
