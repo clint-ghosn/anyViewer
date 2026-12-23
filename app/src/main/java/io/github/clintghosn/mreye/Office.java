@@ -170,6 +170,9 @@ final class Office {
         int heading;          // 0 = normal
         String align;
         int list = -1;        // list level, -1 = not a list
+        int num = -1;         // Word's numbering id; -1 = not given, 0 = numbering switched off
+        String style;
+        boolean counted;
         boolean opened;
         String close = "</div>";
     }
@@ -202,15 +205,132 @@ final class Office {
         return out;
     }
 
-    private static void openPara(StringBuilder sb, Deque<Para> paras) {
+    /** Word's list numbering: numbering.xml plus the styles that carry a list of their own. */
+    private static final class Numbering {
+        private static final class Level { int start = 1; String fmt = "decimal", text = ""; }
+        private final Map<Integer, Map<Integer, Level>> lists = new HashMap<>();
+        private final Map<Integer, Integer> listOf = new HashMap<>();
+        private final Map<Integer, Map<Integer, Integer>> restarts = new HashMap<>();
+        private final Map<Integer, int[]> counters = new HashMap<>();
+        private final java.util.Set<Integer> begun = new java.util.HashSet<>();
+        private final Map<String, int[]> styleNum = new HashMap<>();       // style -> {numId, level}
+        private final Map<String, String> basedOn = new HashMap<>();
+
+        static Numbering read(Map<String, byte[]> z, Map<String, String> rel) {
+            Numbering n = new Numbering();
+            try {
+                for (String path : rel.values()) {
+                    byte[] data = z.get(path);
+                    if (data == null) continue;
+                    if (path.endsWith("numbering.xml")) n.numbering(parser(data));
+                    else if (path.endsWith("styles.xml")) n.styles(parser(data));
+                }
+            } catch (Exception ignored) { }      // a damaged part only costs the numbers
+            return n;
+        }
+
+        private void numbering(XmlPullParser p) throws Exception {
+            Map<Integer, Level> list = null;
+            Level lvl = null;
+            int num = -1, over = -1;
+            for (int ev = p.getEventType(); ev != XmlPullParser.END_DOCUMENT; ev = p.next()) {
+                if (ev == XmlPullParser.END_TAG && "lvl".equals(p.getName())) lvl = null;
+                if (ev != XmlPullParser.START_TAG) continue;
+                switch (p.getName()) {
+                    case "abstractNum": lists.put(intAttr(p, "abstractNumId", -1), list = new HashMap<>()); num = -1; break;
+                    case "num": num = intAttr(p, "numId", -1); list = null; break;
+                    case "abstractNumId": if (num >= 0) listOf.put(num, intAttr(p, "val", -1)); break;
+                    case "lvl": lvl = new Level(); if (list != null) list.put(intAttr(p, "ilvl", 0), lvl); break;
+                    case "start": if (lvl != null) lvl.start = intAttr(p, "val", 1); break;
+                    case "numFmt": if (lvl != null) lvl.fmt = String.valueOf(attr(p, "val")); break;
+                    case "lvlText": if (lvl != null) { String s = attr(p, "val"); lvl.text = s == null ? "" : s; } break;
+                    case "lvlOverride": over = intAttr(p, "ilvl", 0); break;
+                    case "startOverride":
+                        restarts.computeIfAbsent(num, k -> new HashMap<>()).put(over, intAttr(p, "val", 1)); break;
+                    default: break;
+                }
+            }
+        }
+
+        private void styles(XmlPullParser p) throws Exception {
+            String id = null;
+            for (int ev = p.getEventType(); ev != XmlPullParser.END_DOCUMENT; ev = p.next()) {
+                if (ev != XmlPullParser.START_TAG) continue;
+                String n = p.getName();
+                if ("style".equals(n)) id = attr(p, "styleId");
+                else if (id == null) continue;
+                else if ("basedOn".equals(n)) basedOn.put(id, attr(p, "val"));
+                else if ("numId".equals(n)) styleNum.computeIfAbsent(id, k -> new int[2])[0] = intAttr(p, "val", 0);
+                else if ("ilvl".equals(n)) styleNum.computeIfAbsent(id, k -> new int[2])[1] = intAttr(p, "val", 0);
+            }
+        }
+
+        /** Counts this paragraph and returns its marker ("3.", "b)", a bullet), or null if it has none. */
+        String next(Para para) {
+            int num = para.num, level = Math.max(0, para.list);
+            if (num < 0) {
+                String s = para.style;
+                for (int guard = 0; s != null && guard < 12; guard++, s = basedOn.get(s)) {
+                    int[] v = styleNum.get(s);
+                    if (v != null) { num = v[0]; level = Math.max(level, v[1]); break; }
+                }
+            }
+            if (num == 0) return null;
+            Integer id = listOf.get(num);
+            Map<Integer, Level> list = id == null ? null : lists.get(id);
+            Level l = list == null ? null : list.get(level);
+            if (l == null || level > 8) return para.list >= 0 ? "\u2022" : null;
+            if (para.list < 0) para.list = level;
+            if ("bullet".equals(l.fmt)) return "\u2022";
+            int[] c = counters.get(id);
+            if (c == null) { c = new int[9]; java.util.Arrays.fill(c, Integer.MIN_VALUE); counters.put(id, c); }
+            if (begun.add(num) && restarts.containsKey(num))
+                for (int k : restarts.get(num).keySet()) if (k >= 0 && k < 9) c[k] = restarts.get(num).get(k) - 1;
+            for (int k = 0; k < level; k++) if (c[k] == Integer.MIN_VALUE) c[k] = start(list, k);
+            c[level] = c[level] == Integer.MIN_VALUE ? l.start : c[level] + 1;
+            for (int k = level + 1; k < 9; k++) c[k] = Integer.MIN_VALUE;
+            String out = l.text;
+            for (int k = 0; k <= level; k++) {
+                Level lk = list.get(k);
+                out = out.replace("%" + (k + 1), format(c[k], lk == null ? "decimal" : lk.fmt));
+            }
+            return out;
+        }
+
+        private static int start(Map<Integer, Level> list, int k) { Level l = list.get(k); return l == null ? 1 : l.start; }
+
+        private static String format(int n, String fmt) {
+            boolean upper = fmt.startsWith("upper");
+            String s = String.valueOf(n);
+            if ("none".equals(fmt)) return "";
+            if ("decimalZero".equals(fmt)) return n >= 0 && n < 10 ? "0" + n : s;
+            if (fmt.endsWith("Letter") && n > 0 && n <= 780) {       // a..z, then aa, bb
+                StringBuilder b = new StringBuilder();
+                for (int i = 0; i <= (n - 1) / 26; i++) b.append((char) ('a' + (n - 1) % 26));
+                s = b.toString();
+            } else if (fmt.endsWith("Roman") && n > 0 && n < 4000) {
+                int[] v = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+                String[] r = {"m", "cm", "d", "cd", "c", "xc", "l", "xl", "x", "ix", "v", "iv", "i"};
+                StringBuilder b = new StringBuilder();
+                for (int i = 0; i < v.length; i++) while (n >= v[i]) { b.append(r[i]); n -= v[i]; }
+                s = b.toString();
+            }
+            return upper ? s.toUpperCase(Locale.ROOT) : s;
+        }
+    }
+
+    private static void openPara(StringBuilder sb, Deque<Para> paras, Numbering numbering) {
         Para p = paras.peek();
         if (p == null || p.opened) return;
         p.opened = true;
+        p.counted = true;
+        String marker = numbering.next(p);
+        if (marker == null) p.list = -1;
         String style = "";
         if ("center".equals(p.align)) style += "text-align:center;";
         else if ("right".equals(p.align) || "end".equals(p.align)) style += "text-align:right;";
         else if ("both".equals(p.align) || "distribute".equals(p.align)) style += "text-align:justify;";
-        if (p.list >= 0) style += "margin-left:" + (1.2 + p.list * 1.5) + "em;";
+        if (p.list >= 0 && p.heading == 0) style += "margin-left:" + (1.2 + p.list * 1.5) + "em;";
         String st = style.isEmpty() ? "" : " style=\"" + style + "\"";
         if (p.heading > 0) {
             sb.append("<h").append(p.heading).append(st).append('>');
@@ -218,12 +338,13 @@ final class Office {
         } else {
             sb.append("<div class=\"p\"").append(st).append('>');
         }
-        if (p.list >= 0) sb.append("&bull; ");
+        if (marker != null && !marker.isEmpty()) sb.append(Html.esc(marker)).append(' ');
     }
 
     private static String docx(Map<String, byte[]> z, String main) throws Exception {
         Map<String, String> rel = rels(z, main);
         Map<String, Integer> headings = headingStyles(z, rel);
+        Numbering numbering = Numbering.read(z, rel);
         XmlPullParser p = parser(z.get(main));
         StringBuilder sb = new StringBuilder("<div class=\"doc\">");
         Deque<Para> paras = new ArrayDeque<>();
@@ -240,6 +361,7 @@ final class Office {
                     case "pPr": inPPr = true; break;
                     case "pStyle": {
                         Integer h = headings.get(attr(p, "val"));
+                        if (inPPr && top != null) top.style = attr(p, "val");
                         if (inPPr && top != null && h != null) {
                             if (h > 0) top.heading = h;
                             else if (top.list < 0) top.list = 0;
@@ -248,6 +370,7 @@ final class Office {
                     }
                     case "jc": if (inPPr && top != null) top.align = attr(p, "val"); break;
                     case "numPr": if (inPPr && top != null && top.list < 0) top.list = 0; break;
+                    case "numId": if (inPPr && top != null) top.num = intAttr(p, "val", 0); break;
                     case "ilvl": if (inPPr && top != null) top.list = Math.max(0, intAttr(p, "val", 0)); break;
                     case "r": f.reset(); break;
                     case "rPr": inRPr = true; break;
@@ -259,17 +382,17 @@ final class Office {
                     case "t": {
                         if (inPPr) break;
                         String text = p.nextText();
-                        openPara(sb, paras);
+                        openPara(sb, paras, numbering);
                         sb.append(f.wrap(Html.esc(text)));
                         break;
                     }
-                    case "tab": if (!inPPr) { openPara(sb, paras); sb.append("&emsp;"); } break;
-                    case "br": case "cr": if (!inPPr) { openPara(sb, paras); sb.append("<br>"); } break;
+                    case "tab": if (!inPPr) { openPara(sb, paras, numbering); sb.append("&emsp;"); } break;
+                    case "br": case "cr": if (!inPPr) { openPara(sb, paras, numbering); sb.append("<br>"); } break;
                     case "noBreakHyphen": if (!inPPr) sb.append("&#8209;"); break;
-                    case "blip": openPara(sb, paras); image(sb, z, rel.get(relAttr(p, "embed"))); break;
-                    case "imagedata": openPara(sb, paras); image(sb, z, rel.get(relAttr(p, "id"))); break;
+                    case "blip": openPara(sb, paras, numbering); image(sb, z, rel.get(relAttr(p, "embed"))); break;
+                    case "imagedata": openPara(sb, paras, numbering); image(sb, z, rel.get(relAttr(p, "id"))); break;
                     case "hyperlink": {
-                        openPara(sb, paras);
+                        openPara(sb, paras, numbering);
                         String id = relAttr(p, "id");
                         String url = id == null ? null : rel.get(id);
                         if (Html.webLink(url)) {
@@ -290,6 +413,7 @@ final class Office {
                     case "p": {
                         Para para = paras.poll();
                         if (para == null) break;
+                        if (!para.counted && para.num > 0) numbering.next(para);     // empty, but Word still counts it
                         if (!para.opened) sb.append("<div class=\"p\"></div>");
                         else sb.append(para.close);
                         break;

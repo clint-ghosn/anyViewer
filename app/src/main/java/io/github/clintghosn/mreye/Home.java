@@ -130,7 +130,26 @@ final class Home {
         eye = new EyeView(a);
         astro = new Astro(a);
         astro.addView(eye);
-        col.addView(astro, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        final LinearLayout side = new LinearLayout(a);          // the caption and recent files
+        side.setOrientation(LinearLayout.VERTICAL);
+        side.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout body = new LinearLayout(a) {
+            // under the dial when the screen is tall, beside it when it is wide
+            @Override protected void onMeasure(int ws, int hs) {
+                boolean wide = MeasureSpec.getSize(ws) > MeasureSpec.getSize(hs) * 1.2f;
+                int o = wide ? HORIZONTAL : VERTICAL, full = ViewGroup.LayoutParams.MATCH_PARENT;
+                if (getOrientation() != o) {
+                    setOrientation(o);
+                    astro.setLayoutParams(wide ? new LayoutParams(0, full, 1f) : new LayoutParams(full, 0, 1f));
+                    side.setLayoutParams(wide ? new LayoutParams(0, full, 1f) : new LayoutParams(full, ViewGroup.LayoutParams.WRAP_CONTENT));
+                }
+                super.onMeasure(ws, hs);
+            }
+        };
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.addView(astro, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        body.addView(side, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        col.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         caption = new TextView(a);
         caption.setTypeface(serifBold);
@@ -140,7 +159,7 @@ final class Home {
         caption.setSingleLine(true);
         caption.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
         caption.setPadding(dp(20), dp(2), dp(20), dp(12));
-        col.addView(caption, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        side.addView(caption, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // recent files, newest first
         strip = new HorizontalScrollView(a);
@@ -151,7 +170,7 @@ final class Home {
         strip.addView(stripRow);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(64));
         slp.bottomMargin = dp(18);
-        col.addView(strip, slp);
+        side.addView(strip, slp);
 
         library = new Library(a, recents, cb);
         library.view.setVisibility(View.GONE);

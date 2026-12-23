@@ -74,7 +74,7 @@ back; where "back closed All files"
 tap_label "PDF files"; sleep 1; back; where "back let go of PDF"
 back; where "back from home (should have left the app)"
 open_file "Hiking photos.zip"; sleep 6
-tap_label "Ridge walk*"; shot k1-folder 3
+adb shell input tap 540 513; shot k1-folder 3
 back; shot k2-back-to-root 3; where "back from folder to root"
 back; where "back from a file opened by another app (should have left)"
 # privacy, keyboard, landscape, dark
@@ -86,7 +86,8 @@ back
 open_file "locked-pw.pdf"; shot k5-password 7
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1
 adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity; shot k6-landscape-home 6
-open_file "multi.pdf"; shot k7-landscape-pdf 7
+tap_label "Videos"; shot k6b-landscape-stare 2
+open_file "multi.pdf"; sleep 5; adb shell settings put system user_rotation 0; sleep 2; adb shell settings put system user_rotation 1; shot k7-landscape-pdf 4
 adb shell settings put system user_rotation 0; sleep 3
 adb shell cmd uimode night yes
 adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity; shot k8-dark-home 6
@@ -106,7 +107,7 @@ open_file "Field guide to clouds.pdf"; shot store/3-pdf 7
 open_file "Shortbread recipe.docx"; shot store/4-document 6
 open_file "Walking trip budget.xlsx"; shot store/5-spreadsheet 6
 open_file "Dawn ridge.jpg"; shot store/6-picture 6
-open_file "Hiking photos.zip"; sleep 5; tap_label "Ridge walk*"; shot store/7-archive 3
+open_file "Hiking photos.zip"; sleep 5; adb shell input tap 540 513; shot store/7-archive 3
 adb shell cmd uimode night yes; open_file "Evening waltz.mp3"; shot store/8-audio-dark 6
 adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity; shot store/9-home-dark 5
 adb shell cmd uimode night no; demo exit

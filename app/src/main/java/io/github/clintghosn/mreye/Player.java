@@ -35,7 +35,7 @@ final class Player {
         audioInfo = new LinearLayout(a);
         audioInfo.setOrientation(LinearLayout.VERTICAL);
         audioInfo.setGravity(Gravity.CENTER_HORIZONTAL);
-        android.widget.ImageView note = new android.widget.ImageView(a);   // the eye emblem
+        android.widget.ImageView note = new android.widget.ImageView(a);   // Mr. Eye
         note.setImageResource(R.drawable.emblem);
         audioInfo.addView(note, new LinearLayout.LayoutParams((int) (220 * d), (int) (220 * d)));
         audioName = new TextView(a);

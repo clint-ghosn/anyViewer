@@ -1002,6 +1002,7 @@ public class MainActivity extends Activity implements Home.Callbacks {
             TextView label = new TextView(this);
             label.setText((String) t[0]);
             label.setTextSize(11.5f);
+            label.setGravity(Gravity.CENTER);
             label.setTextColor(0xFFF3E6C8);
             label.setPadding(0, dp(3), 0, 0);
             b.addView(label);
