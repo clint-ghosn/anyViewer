@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   bundle:
@@ -40,3 +40,10 @@ jobs:
         with:
           name: Mr-Eye-play-bundle
           path: app/build/outputs/bundle/release/app-release.aab
+      - name: Publish to the bundle branch
+        run: |
+          mkdir "$RUNNER_TEMP/out" && cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/out/Mr-Eye.aab"
+          cd "$RUNNER_TEMP/out" && sha256sum Mr-Eye.aab > SHA256.txt
+          keytool -printcert -jarfile Mr-Eye.aab | grep -E "Owner|SHA256:|Valid" > signer.txt
+          git init -q -b bundle && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Signed bundle from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" bundle
