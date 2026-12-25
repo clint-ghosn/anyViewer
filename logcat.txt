@@ -1,0 +1,1163 @@
+12-25 05:44:17.779  5072  5132 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:44:18.449   523   551 I ActivityManager: Start proc 5139:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:44:18.508  5139  5139 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:44:18.614  5072  5135 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:44:18.614  5072  5135 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:44:18.615  5072  5158 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:44:18.615  5072  5158 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:44:18.752   523   551 I ActivityManager: Start proc 5185:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-25 05:44:19.468  5072  5135 I MrEye   : Request /page/1.html
+12-25 05:44:19.974  5185  5232 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-25 05:44:22.696  5072  5132 I MrEye   : Request /page/2.html
+12-25 05:44:24.004  5072  5133 I MrEye   : Request /pdf/0.png
+12-25 05:44:24.007  5072  5135 I MrEye   : Request /pdf/1.png
+12-25 05:44:24.021  5072  5132 I MrEye   : Request /pdf/2.png
+12-25 05:44:37.107  5484  5484 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 05:44:37.199  5484  5484 I AndroidRuntime: Using default boot image
+12-25 05:44:37.199  5484  5484 I AndroidRuntime: Leaving lock profiling enabled
+12-25 05:44:37.864  5484  5484 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 05:44:38.554  5484  5484 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 05:44:42.131  5484  5484 D AndroidRuntime: Shutting down VM
+12-25 05:44:44.430  4840  5542 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@b5ab57e
+12-25 05:44:49.827  5586  5586 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 05:44:49.902  5586  5586 I AndroidRuntime: Using default boot image
+12-25 05:44:49.908  5586  5586 I AndroidRuntime: Leaving lock profiling enabled
+12-25 05:44:50.327  5586  5586 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 05:44:50.520  5586  5586 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 05:44:54.435  5586  5586 D AndroidRuntime: Shutting down VM
+12-25 05:45:07.715  5712  5712 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 05:45:07.760  5712  5712 I AndroidRuntime: Using default boot image
+12-25 05:45:07.761  5712  5712 I AndroidRuntime: Leaving lock profiling enabled
+12-25 05:45:08.075  5712  5712 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 05:45:08.467  5712  5712 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 05:45:10.190  5712  5712 D AndroidRuntime: Shutting down VM
+12-25 05:45:19.939  5802  5802 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 05:45:19.947  5802  5802 I AndroidRuntime: Using default boot image
+12-25 05:45:19.993  5802  5802 I AndroidRuntime: Leaving lock profiling enabled
+12-25 05:45:20.354  5802  5802 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 05:45:20.495  5802  5802 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 05:45:23.013  5802  5802 D AndroidRuntime: Shutting down VM
+12-25 05:45:32.277  5883  5883 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 05:45:32.295  5883  5883 I AndroidRuntime: Using default boot image
+12-25 05:45:32.305  5883  5883 I AndroidRuntime: Leaving lock profiling enabled
+12-25 05:45:32.533  5883  5883 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 05:45:32.670  5883  5883 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 05:45:35.011  5883  5883 D AndroidRuntime: Shutting down VM
+12-25 05:46:00.750  6052  6052 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 05:46:00.802  6052  6052 I AndroidRuntime: Using default boot image
+12-25 05:46:00.802  6052  6052 I AndroidRuntime: Leaving lock profiling enabled
+12-25 05:46:01.564  6052  6052 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 05:46:01.915  6052  6052 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 05:46:03.272  6052  6052 D AndroidRuntime: Shutting down VM
+12-25 05:46:14.912  6232  6232 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 05:46:14.975  6232  6232 I AndroidRuntime: Using default boot image
+12-25 05:46:14.975  6232  6232 I AndroidRuntime: Leaving lock profiling enabled
+12-25 05:46:15.575  6232  6232 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 05:46:15.881  6232  6232 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 05:46:18.525  6232  6232 D AndroidRuntime: Shutting down VM
+12-25 05:46:21.215  6317  6317 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 05:46:21.224  6317  6317 I AndroidRuntime: Using default boot image
+12-25 05:46:21.224  6317  6317 I AndroidRuntime: Leaving lock profiling enabled
+12-25 05:46:21.714  6317  6317 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 05:46:21.887  6317  6317 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 05:46:24.455  6317  6317 D AndroidRuntime: Shutting down VM
+12-25 05:46:48.801  6486  6486 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 05:46:48.865  6486  6486 I AndroidRuntime: Using default boot image
+12-25 05:46:48.865  6486  6486 I AndroidRuntime: Leaving lock profiling enabled
+12-25 05:46:49.252  6486  6486 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 05:46:49.472  6486  6486 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 05:46:51.124  6486  6486 D AndroidRuntime: Shutting down VM
+12-25 05:46:59.596  6697  6697 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 05:46:59.644  6697  6697 I AndroidRuntime: Using default boot image
+12-25 05:46:59.654  6697  6697 I AndroidRuntime: Leaving lock profiling enabled
+12-25 05:46:59.917  6697  6697 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 05:47:00.132  6697  6697 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 05:47:02.301  6697  6697 D AndroidRuntime: Shutting down VM
+12-25 05:47:13.364  6945  6945 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 05:47:13.390  6945  6945 I AndroidRuntime: Using default boot image
+12-25 05:47:13.391  6945  6945 I AndroidRuntime: Leaving lock profiling enabled
+12-25 05:47:13.626  6945  6945 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 05:47:13.756  6945  6945 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 05:47:15.242  6945  6945 D AndroidRuntime: Shutting down VM
+12-25 05:47:33.938   523  2141 I ActivityManager: Killing 5139:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-25 05:47:38.054   523   551 I ActivityManager: Start proc 7072:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:47:38.119  7072  7072 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:47:38.590  7022  7088 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:47:39.606  7022  7092 I MrEye   : Request /page/1.html
+12-25 05:47:42.627  7022  7086 I MrEye   : Request /page/2.html
+12-25 05:47:44.543  7022  7085 I MrEye   : Request /pdf/0.png
+12-25 05:47:44.556  7022  7086 I MrEye   : Request /pdf/1.png
+12-25 05:47:44.565  7022  7087 I MrEye   : Request /pdf/2.png
+12-25 05:47:47.802  7022  7085 I MrEye   : Request /page/1.html
+12-25 05:47:48.680  7022  7086 I MrEye   : Request /page/2.html
+12-25 05:47:57.127  7072  7072 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 05:47:57.128   523  1925 I ActivityManager: Killing 7072:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i1 (adj 0): isolated not needed
+12-25 05:47:59.959  7323  7369 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:48:00.070   523   551 I ActivityManager: Start proc 7367:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:48:00.081  7367  7367 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:48:01.375  7323  7384 I MrEye   : Request /page/1.html
+12-25 05:48:04.707  7323  7381 I MrEye   : Request /page/2.html
+12-25 05:48:15.048   523  1863 I ActivityManager: Killing 7367:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i2 (adj 0): isolated not needed
+12-25 05:48:17.210   523   551 I ActivityManager: Start proc 7594:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:48:17.230  7594  7594 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:48:17.283  7563  7606 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:48:18.087  7563  7616 I MrEye   : Request /page/1.html
+12-25 05:48:21.047  7563  7606 I MrEye   : Request /page/2.html
+12-25 05:48:21.252  7563  7609 I MrEye   : Request /res/image.gif
+12-25 05:48:27.813   523   916 I ActivityManager: Killing 7594:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i3 (adj 0): isolated not needed
+12-25 05:48:29.565   523   551 I ActivityManager: Start proc 7712:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:48:29.625  7712  7712 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:48:29.696  7680  7727 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:48:30.627  7680  7725 I MrEye   : Request /page/1.html
+12-25 05:48:33.363  7680  7724 I MrEye   : Request /page/2.html
+12-25 05:48:33.558  7680  7724 I MrEye   : Request /res/appicon.png
+12-25 05:48:44.013   523   595 I ActivityManager: Killing 7712:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i4 (adj 0): isolated not needed
+12-25 05:48:45.788   523   551 I ActivityManager: Start proc 7834:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:48:45.855  7834  7834 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:48:45.923  7801  7850 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:48:46.778  7801  7850 I MrEye   : Request /page/1.html
+12-25 05:48:49.662  7801  7847 I MrEye   : Request /page/2.html
+12-25 05:48:56.163   523  2141 I ActivityManager: Killing 7834:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i5 (adj 0): isolated not needed
+12-25 05:48:58.347   523   551 I ActivityManager: Start proc 8002:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:48:58.384  7943  7998 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:48:58.450  8002  8002 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:48:58.483  7943  7995 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:48:58.487  7943  7995 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:48:59.380  7943  7996 I MrEye   : Request /page/1.html
+12-25 05:49:02.134  7943  7995 I MrEye   : Request /page/2.html
+12-25 05:49:02.263  7943  7995 I MrEye   : Request /res/image.png
+12-25 05:49:08.898   523   982 I ActivityManager: Killing 8002:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i6 (adj 0): isolated not needed
+12-25 05:49:10.405   523   551 I ActivityManager: Start proc 8124:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:49:10.470  8085  8119 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:49:10.622  8124  8124 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:49:11.584  8085  8120 I MrEye   : Request /page/1.html
+12-25 05:49:14.179  8085  8118 I MrEye   : Request /page/2.html
+12-25 05:49:14.458  8085  8118 I MrEye   : Request /res/EPUB/style/book.css
+12-25 05:49:14.462  8085  8118 I MrEye   : Request /res/EPUB/images/pic.png
+12-25 05:49:25.082   523  2125 I ActivityManager: Killing 8124:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i7 (adj 0): isolated not needed
+12-25 05:49:26.905   523   551 I ActivityManager: Start proc 8234:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:49:26.928  8234  8234 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:49:26.974  8203  8245 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:49:28.027  8203  8247 I MrEye   : Request /page/1.html
+12-25 05:49:30.513  8203  8245 I MrEye   : Request /page/2.html
+12-25 05:49:37.602   523   895 I ActivityManager: Killing 8234:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i8 (adj 0): isolated not needed
+12-25 05:49:39.516  8318  8362 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:49:39.574   523   551 I ActivityManager: Start proc 8369:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i9 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:49:39.636  8369  8369 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:49:40.586  8318  8355 I MrEye   : Request /page/1.html
+12-25 05:49:43.642  8318  8353 I MrEye   : Request /page/2.html
+12-25 05:49:49.894   523  1725 I ActivityManager: Killing 8369:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i9 (adj 0): isolated not needed
+12-25 05:49:49.895  8369  8369 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 05:49:51.591   523   551 I ActivityManager: Start proc 8468:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i10 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:49:51.637  8468  8468 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:49:51.703  8434  8483 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:49:52.669  8434  8482 I MrEye   : Request /page/1.html
+12-25 05:49:55.228  8434  8470 I MrEye   : Request /page/2.html
+12-25 05:49:56.256  8434  8434 I chromium: [INFO:CONSOLE(0)] "Access to fetch at 'https://example.com/' from origin 'https://mreye.local' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.", source: https://mreye.local/page/2.html (0)
+12-25 05:50:01.655   523  2284 I ActivityManager: Killing 8468:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i10 (adj 0): isolated not needed
+12-25 05:50:03.609   523   551 I ActivityManager: Start proc 8605:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i11 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:50:03.624  8567  8600 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:50:03.630  8605  8605 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:50:03.686  8567  8601 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:50:03.686  8567  8601 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:50:03.687  8567  8601 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:50:03.688  8567  8601 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:50:04.425  8567  8599 I MrEye   : Request /page/1.html
+12-25 05:50:06.950  8567  8599 I MrEye   : Request /page/2.html
+12-25 05:50:13.900   523  1925 I ActivityManager: Killing 8605:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i11 (adj 0): isolated not needed
+12-25 05:50:15.823   523   551 I ActivityManager: Start proc 8718:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i12 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:50:15.874  8718  8718 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:50:15.938  8686  8731 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:50:16.005  8686  8733 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:50:16.018  8686  8733 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:50:16.019  8686  8733 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:50:17.059  8686  8733 I MrEye   : Request /page/1.html
+12-25 05:50:19.729  8686  8731 I MrEye   : Request /page/2.html
+12-25 05:50:26.587   523   600 I ActivityManager: Killing 8718:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i12 (adj 0): isolated not needed
+12-25 05:50:28.408   523  2349 I ActivityManager: Start proc 8841:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i13 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:50:28.424  8841  8841 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:50:28.438  8804  8835 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:50:28.508  8804  8835 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:50:28.508  8804  8835 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:50:28.546  8804  8854 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:50:29.311  8804  8836 I MrEye   : Request /page/1.html
+12-25 05:50:31.779  8804  8835 I MrEye   : Request /page/2.html
+12-25 05:50:32.712  8804  8835 I MrEye   : Request /res/image.png
+12-25 05:50:33.274  8804  8804 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(178)] Invalid first_paint (unset) for first_image_paint 1.504 s
+12-25 05:50:38.580  8841  8841 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 05:50:38.580   523  2349 I ActivityManager: Killing 8841:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i13 (adj 0): isolated not needed
+12-25 05:50:40.083  8919  8952 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:50:40.093   523   551 I ActivityManager: Start proc 8957:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i14 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:50:40.179  8957  8957 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:50:40.953  8919  8951 I MrEye   : Request /page/1.html
+12-25 05:50:43.904  8919  8950 I MrEye   : Request /page/2.html
+12-25 05:50:50.515   523  2349 I ActivityManager: Killing 8957:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i14 (adj 0): isolated not needed
+12-25 05:50:52.090   523   551 I ActivityManager: Start proc 9069:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i15 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:50:52.168  9069  9069 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:50:52.225  9034  9067 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:50:53.147  9034  9066 I MrEye   : Request /page/1.html
+12-25 05:50:56.271  9034  9065 I MrEye   : Request /page/2.html
+12-25 05:50:56.952  9034  9065 I MrEye   : Request /pdf/0.png
+12-25 05:50:56.981  9034  9066 I MrEye   : Request /pdf/1.png
+12-25 05:50:56.982  9034  9067 I MrEye   : Request /pdf/2.png
+12-25 05:51:02.303  9069  9069 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 05:51:02.304   523   916 I ActivityManager: Killing 9069:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i15 (adj 0): isolated not needed
+12-25 05:51:03.817   523   551 I ActivityManager: Start proc 9178:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i16 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:51:03.868  9178  9178 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:51:03.923  9148  9191 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:51:04.889  9148  9192 I MrEye   : Request /page/1.html
+12-25 05:51:07.369  9148  9191 I MrEye   : Request /page/2.html
+12-25 05:51:07.808  9148  9191 I MrEye   : Request /res/image.svg
+12-25 05:51:14.341  9178  9178 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 05:51:14.350   523   824 I ActivityManager: Killing 9178:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i16 (adj 0): isolated not needed
+12-25 05:51:16.027   523   551 I ActivityManager: Start proc 9297:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i17 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:51:16.042  9297  9297 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:51:16.061  9266  9304 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:51:16.092  9266  9299 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:51:16.092  9266  9299 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:51:16.093  9266  9299 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:51:16.093  9266  9299 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:51:17.032  9266  9303 I MrEye   : Request /page/1.html
+12-25 05:51:19.656  9266  9299 I MrEye   : Request /page/2.html
+12-25 05:51:26.546   523  1231 I ActivityManager: Killing 9297:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i17 (adj 0): isolated not needed
+12-25 05:51:27.934   523   551 I ActivityManager: Start proc 9410:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i18 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:51:28.111  9381  9412 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:51:28.123  9410  9410 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:51:28.176  9381  9424 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:51:28.200  9381  9422 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:51:28.202  9381  9422 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:51:29.401  9381  9430 I MrEye   : Request /page/1.html
+12-25 05:51:31.987  9381  9412 I MrEye   : Request /page/2.html
+12-25 05:51:32.236  9381  9412 I MrEye   : Request /res/image.jpg
+12-25 05:51:38.658   523  2350 I ActivityManager: Killing 9410:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i18 (adj 0): isolated not needed
+12-25 05:51:40.311   523   551 I ActivityManager: Start proc 9528:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i19 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:51:40.338  9528  9528 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:51:40.358  9494  9530 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:51:40.452  9494  9554 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:51:40.452  9494  9554 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:51:40.453  9494  9554 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:51:41.399  9494  9531 I MrEye   : Request /page/1.html
+12-25 05:51:44.339  9494  9530 I MrEye   : Request /page/2.html
+12-25 05:51:44.386  9494  9530 I MrEye   : Request /res/PSP_GAME/ICON0.PNG
+12-25 05:51:50.694   523   536 I ActivityManager: Killing 9528:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i19 (adj 0): isolated not needed
+12-25 05:51:52.638   523   551 I ActivityManager: Start proc 9641:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i20 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:51:52.800  9610  9644 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:51:52.820  9641  9641 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:51:54.167  9610  9644 I MrEye   : Request /page/1.html
+12-25 05:51:56.824  9610  9643 I MrEye   : Request /page/2.html
+12-25 05:52:03.735   523   536 I ActivityManager: Killing 9641:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i20 (adj 0): isolated not needed
+12-25 05:52:05.330  9743  9777 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:52:05.409   523   551 I ActivityManager: Start proc 9787:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i21 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:52:05.474  9787  9787 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:52:06.407  9743  9776 I MrEye   : Request /page/1.html
+12-25 05:52:08.780  9743  9776 I MrEye   : Request /page/2.html
+12-25 05:52:15.835  9787  9787 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 05:52:15.837   523   824 I ActivityManager: Killing 9787:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i21 (adj 0): isolated not needed
+12-25 05:52:17.854   523   551 I ActivityManager: Start proc 9915:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i22 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:52:17.922  9875  9930 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:52:18.026  9915  9915 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:52:19.297  9875  9908 I MrEye   : Request /page/1.html
+12-25 05:52:21.604  9875  9907 I MrEye   : Request /page/2.html
+12-25 05:52:28.705   523  2352 I ActivityManager: Killing 9915:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i22 (adj 0): isolated not needed
+12-25 05:52:30.297   523   551 I ActivityManager: Start proc 10048:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i23 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:52:30.304 10005 10037 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:52:30.482 10048 10048 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:52:31.689 10005 10042 I MrEye   : Request /page/1.html
+12-25 05:52:34.624 10005 10037 I MrEye   : Request /page/2.html
+12-25 05:52:41.243   523   595 I ActivityManager: Killing 10048:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i23 (adj 0): isolated not needed
+12-25 05:52:42.814   523   551 I ActivityManager: Start proc 10156:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i24 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:52:42.841 10156 10156 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:52:42.866 10118 10149 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:52:42.896 10118 10149 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:52:42.896 10118 10149 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:52:42.896 10118 10149 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:52:42.896 10118 10149 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:52:44.300 10118 10152 I MrEye   : Request /page/1.html
+12-25 05:52:46.602 10118 10149 I MrEye   : Request /page/2.html
+12-25 05:52:46.981 10118 10149 I MrEye   : Request /res/icon.png
+12-25 05:52:53.502   523  2284 I ActivityManager: Killing 10156:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i24 (adj 0): isolated not needed
+12-25 05:52:55.378   523   551 I ActivityManager: Start proc 10265:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i25 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:52:55.412 10232 10263 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:52:55.438 10265 10265 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:52:56.741 10232 10263 I MrEye   : Request /page/1.html
+12-25 05:52:59.285 10232 10278 I MrEye   : Request /page/2.html
+12-25 05:53:06.140   523   895 I ActivityManager: Killing 10265:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i25 (adj 0): isolated not needed
+12-25 05:53:07.928   523   551 I ActivityManager: Start proc 10374:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i26 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:53:08.037 10374 10374 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:53:08.168 10343 10385 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:53:08.245 10343 10397 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:53:08.246 10343 10396 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:53:09.479 10343 10395 I MrEye   : Request /page/1.html
+12-25 05:53:12.257 10343 10385 I MrEye   : Request /page/2.html
+12-25 05:53:18.978   523  2352 I ActivityManager: Killing 10374:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i26 (adj 0): isolated not needed
+12-25 05:53:21.063 10457 10491 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:53:21.150   523   551 I ActivityManager: Start proc 10499:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i27 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:53:21.243 10457 10489 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:53:21.252 10499 10499 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:53:21.266 10457 10488 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:53:21.266 10457 10488 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:53:22.367 10457 10489 I MrEye   : Request /page/1.html
+12-25 05:53:24.898 10457 10488 I MrEye   : Request /page/2.html
+12-25 05:53:31.802   523   895 I ActivityManager: Killing 10499:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i27 (adj 0): isolated not needed
+12-25 05:53:33.173   523   551 I ActivityManager: Start proc 10600:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i28 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:53:33.293 10600 10600 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:53:33.375 10570 10613 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:53:33.455 10570 10620 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:53:33.458 10570 10612 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:53:33.458 10570 10612 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:53:34.583 10570 10612 I MrEye   : Request /page/1.html
+12-25 05:53:36.937 10570 10611 I MrEye   : Request /page/2.html
+12-25 05:53:44.203   523  1699 I ActivityManager: Killing 10600:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i28 (adj 0): isolated not needed
+12-25 05:53:45.846   523   551 I ActivityManager: Start proc 10714:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i29 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:53:45.904 10714 10714 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:53:46.031 10683 10726 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:53:47.134 10683 10730 I MrEye   : Request /page/1.html
+12-25 05:53:50.303 10683 10726 I MrEye   : Request /page/2.html
+12-25 05:53:56.773   523   896 I ActivityManager: Killing 10714:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i29 (adj 0): isolated not needed
+12-25 05:53:58.830   523   551 I ActivityManager: Start proc 10832:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i30 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:53:58.870 10795 10826 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:53:58.874 10832 10832 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:53:58.922 10795 10826 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:53:58.922 10795 10826 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:53:58.923 10795 10826 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:53:58.923 10795 10826 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:54:00.280 10795 10827 I MrEye   : Request /page/1.html
+12-25 05:54:02.733 10795 10826 I MrEye   : Request /page/2.html
+12-25 05:54:09.865   523   595 I ActivityManager: Killing 10832:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i30 (adj 0): isolated not needed
+12-25 05:54:11.443   523   551 I ActivityManager: Start proc 10950:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i31 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:54:11.467 10912 10947 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:54:11.608 10950 10950 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:54:12.772 10912 10946 I MrEye   : Request /page/1.html
+12-25 05:54:15.728 10912 10946 I MrEye   : Request /page/2.html
+12-25 05:54:15.960 10912 10944 I MrEye   : Request /res/image.png
+12-25 05:54:22.269   523   536 I ActivityManager: Killing 10950:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i31 (adj 0): isolated not needed
+12-25 05:54:23.890   523   551 I ActivityManager: Start proc 11061:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i32 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:54:23.920 11061 11061 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:54:23.979 11026 11059 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:54:25.166 11026 11058 I MrEye   : Request /page/1.html
+12-25 05:54:28.111 11026 11057 I MrEye   : Request /page/2.html
+12-25 05:54:34.593   523   894 I ActivityManager: Killing 11061:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i32 (adj 0): isolated not needed
+12-25 05:54:36.093   523   551 I ActivityManager: Start proc 11173:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i33 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:54:36.312 11173 11173 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:54:36.332 11144 11175 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:54:36.397 11144 11176 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:54:36.399 11144 11195 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:54:37.621 11144 11178 I MrEye   : Request /page/1.html
+12-25 05:54:37.925 11144 11209 W MrEye   : Couldn't open locked-pw.pdf
+12-25 05:54:37.925 11144 11209 W MrEye   : java.io.IOException: This PDF is password-protected. Protected PDFs can be opened on Android 15 and later.
+12-25 05:54:37.925 11144 11209 W MrEye   : 	at com.clintghosn.mreye.DocLoader.openPdf(DocLoader.java:359)
+12-25 05:54:37.925 11144 11209 W MrEye   : 	at com.clintghosn.mreye.DocLoader.load(DocLoader.java:44)
+12-25 05:54:37.925 11144 11209 W MrEye   : 	at com.clintghosn.mreye.MainActivity.lambda$load$10(MainActivity.java:421)
+12-25 05:54:37.925 11144 11209 W MrEye   : 	at com.clintghosn.mreye.MainActivity.$r8$lambda$HelkF6m4yodUqmilE2LmrkY12YU(Unknown Source:0)
+12-25 05:54:37.925 11144 11209 W MrEye   : 	at com.clintghosn.mreye.MainActivity$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+12-25 05:54:37.925 11144 11209 W MrEye   : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 05:54:37.925 11144 11209 W MrEye   : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 05:54:37.925 11144 11209 W MrEye   : 	at java.lang.Thread.run(Thread.java:1012)
+12-25 05:54:40.125 11144 11175 I MrEye   : Request /page/2.html
+12-25 05:54:47.170   523  1725 I ActivityManager: Killing 11173:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i33 (adj 0): isolated not needed
+12-25 05:54:47.171 11173 11173 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 05:54:48.725   523   551 I ActivityManager: Start proc 11288:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i34 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:54:48.784 11288 11288 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:54:48.815 11260 11291 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:54:50.056 11260 11291 I MrEye   : Request /page/1.html
+12-25 05:54:50.484 11260 11330 W MrEye   : Couldn't open locked.pdf
+12-25 05:54:50.484 11260 11330 W MrEye   : java.io.IOException: This PDF is password-protected. Protected PDFs can be opened on Android 15 and later.
+12-25 05:54:50.484 11260 11330 W MrEye   : 	at com.clintghosn.mreye.DocLoader.openPdf(DocLoader.java:359)
+12-25 05:54:50.484 11260 11330 W MrEye   : 	at com.clintghosn.mreye.DocLoader.load(DocLoader.java:44)
+12-25 05:54:50.484 11260 11330 W MrEye   : 	at com.clintghosn.mreye.MainActivity.lambda$load$10(MainActivity.java:421)
+12-25 05:54:50.484 11260 11330 W MrEye   : 	at com.clintghosn.mreye.MainActivity.$r8$lambda$HelkF6m4yodUqmilE2LmrkY12YU(Unknown Source:0)
+12-25 05:54:50.484 11260 11330 W MrEye   : 	at com.clintghosn.mreye.MainActivity$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+12-25 05:54:50.484 11260 11330 W MrEye   : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 05:54:50.484 11260 11330 W MrEye   : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 05:54:50.484 11260 11330 W MrEye   : 	at java.lang.Thread.run(Thread.java:1012)
+12-25 05:54:52.874 11260 11292 I MrEye   : Request /page/2.html
+12-25 05:54:59.634   523   536 I ActivityManager: Killing 11288:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i34 (adj 0): isolated not needed
+12-25 05:55:01.130   523   551 I ActivityManager: Start proc 11404:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i35 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:55:01.187 11404 11404 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:55:01.335 11372 11417 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:55:01.388 11372 11410 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:55:01.389 11372 11410 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:55:01.389 11372 11410 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:55:01.389 11372 11410 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:55:02.346 11372 11417 I MrEye   : Request /page/1.html
+12-25 05:55:05.338 11372 11410 I MrEye   : Request /page/2.html
+12-25 05:55:05.442 11372 11410 I MrEye   : Request /res/att/0/attachment.png
+12-25 05:55:11.650   523   536 I ActivityManager: Killing 11404:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i35 (adj 0): isolated not needed
+12-25 05:55:13.069   523   551 I ActivityManager: Start proc 11517:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i36 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:55:13.255 11517 11517 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:55:13.323 11488 11530 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:55:13.361 11488 11519 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:55:13.362 11488 11536 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:55:14.263 11488 11529 I MrEye   : Request /page/1.html
+12-25 05:55:17.244 11488 11519 I MrEye   : Request /page/2.html
+12-25 05:55:17.569 11488 11529 I MrEye   : Request /pdf/0.png
+12-25 05:55:17.576 11488 11530 I MrEye   : Request /pdf/1.png
+12-25 05:55:17.580 11488 11519 I MrEye   : Request /pdf/2.png
+12-25 05:55:23.486   523  1231 I ActivityManager: Killing 11517:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i36 (adj 0): isolated not needed
+12-25 05:55:25.124   523   551 I ActivityManager: Start proc 11631:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i37 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:55:25.199 11631 11631 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:55:25.251 11600 11643 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:55:26.396 11600 11644 I MrEye   : Request /page/1.html
+12-25 05:55:29.519 11600 11645 I MrEye   : Request /page/2.html
+12-25 05:55:35.922   523  1231 I ActivityManager: Killing 11631:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i37 (adj 0): isolated not needed
+12-25 05:55:37.696   523   551 I ActivityManager: Start proc 11744:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i38 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:55:37.736 11713 11749 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:55:37.781 11713 11749 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:55:37.785 11713 11746 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:55:37.785 11713 11746 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:55:37.815 11744 11744 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:55:39.096 11713 11747 I MrEye   : Request /page/1.html
+12-25 05:55:42.065 11713 11746 I MrEye   : Request /page/2.html
+12-25 05:55:42.201 11713 11746 I MrEye   : Request /res/image.jpg
+12-25 05:55:52.818   523   982 I ActivityManager: Killing 11744:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i38 (adj 0): isolated not needed
+12-25 05:55:54.605   523   551 I ActivityManager: Start proc 11857:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i39 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:55:54.737 11857 11857 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:55:54.761 11827 11871 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:55:56.302 11827 11860 I MrEye   : Request /page/1.html
+12-25 05:55:58.772 11827 11859 I MrEye   : Request /page/2.html
+12-25 05:55:58.919 11827 11860 I MrEye   : Request /res/image.jpg
+12-25 05:56:09.620   523  2057 I ActivityManager: Killing 11857:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i39 (adj 0): isolated not needed
+12-25 05:56:11.308   523   551 I ActivityManager: Start proc 11974:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i40 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:56:11.352 11974 11974 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:56:11.379 11943 11979 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:56:11.442 11943 11988 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:56:11.445 11943 11992 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:56:13.031 11943 11988 I MrEye   : Request /page/1.html
+12-25 05:56:15.422 11943 11979 I MrEye   : Request /page/2.html
+12-25 05:56:22.378   523  2353 I ActivityManager: Killing 11974:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i40 (adj 0): isolated not needed
+12-25 05:56:23.941   523   551 I ActivityManager: Start proc 12095:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i41 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:56:24.006 12095 12095 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:56:24.086 12058 12089 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:56:24.149 12058 12088 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:56:24.149 12058 12091 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:56:25.692 12058 12088 I MrEye   : Request /page/1.html
+12-25 05:56:28.626 12058 12089 I MrEye   : Request /page/2.html
+12-25 05:56:35.142   523  2284 I ActivityManager: Killing 12095:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i41 (adj 0): isolated not needed
+12-25 05:56:36.624   523   551 I ActivityManager: Start proc 12203:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i42 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:56:36.650 12203 12203 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:56:36.793 12173 12219 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:56:36.848 12173 12219 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:56:36.848 12173 12219 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:56:36.848 12173 12219 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:56:36.848 12173 12219 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:56:38.072 12173 12219 I MrEye   : Request /page/1.html
+12-25 05:56:40.337 12173 12219 I MrEye   : Request /page/2.html
+12-25 05:56:47.310   523   916 I ActivityManager: Killing 12203:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i42 (adj 0): isolated not needed
+12-25 05:56:48.817   523   551 I ActivityManager: Start proc 12334:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i43 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:56:48.841 12334 12334 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:56:48.952 12302 12349 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:56:48.981 12302 12357 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:56:49.019 12302 12354 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:56:50.212 12302 12349 I MrEye   : Request /page/1.html
+12-25 05:56:52.832 12302 12351 I MrEye   : Request /page/2.html
+12-25 05:56:59.626   523   894 I ActivityManager: Killing 12334:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i43 (adj 0): isolated not needed
+12-25 05:57:01.845   523   551 I ActivityManager: Start proc 12454:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i44 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:57:01.854 12417 12448 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:57:02.033 12417 12455 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:57:02.045 12417 12455 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:57:02.054 12417 12455 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:57:02.119 12454 12454 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:57:03.636 12417 12449 I MrEye   : Request /page/1.html
+12-25 05:57:06.003 12417 12448 I MrEye   : Request /page/2.html
+12-25 05:57:12.714   523   895 I ActivityManager: Killing 12454:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i44 (adj 0): isolated not needed
+12-25 05:57:14.574   523   551 I ActivityManager: Start proc 12569:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i45 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:57:14.578 12530 12566 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:57:14.607 12569 12569 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:57:16.386 12530 12564 I MrEye   : Request /page/1.html
+12-25 05:57:19.077 12530 12565 I MrEye   : Request /page/2.html
+12-25 05:57:19.210 12530 12563 I MrEye   : Request /res/image.png
+12-25 05:57:25.878   523   916 I ActivityManager: Killing 12569:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i45 (adj 0): isolated not needed
+12-25 05:57:27.597   523   551 I ActivityManager: Start proc 12676:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i46 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:57:27.724 12646 12678 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:57:27.748 12676 12676 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:57:27.762 12646 12679 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:57:27.762 12646 12678 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:57:29.197 12646 12681 I MrEye   : Request /page/1.html
+12-25 05:57:31.866 12646 12678 I MrEye   : Request /page/2.html
+12-25 05:57:32.191 12646 12678 I MrEye   : Request /res/image.jpg
+12-25 05:57:38.519   523   894 I ActivityManager: Killing 12676:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i46 (adj 0): isolated not needed
+12-25 05:57:40.341   523   551 I ActivityManager: Start proc 12795:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i47 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:57:40.400 12795 12795 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:57:40.406 12756 12789 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:57:40.484 12756 12790 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:57:40.485 12756 12792 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:57:41.789 12756 12789 I MrEye   : Request /page/1.html
+12-25 05:57:44.049 12756 12789 I MrEye   : Request /page/2.html
+12-25 05:57:44.134 12756 12788 I MrEye   : Request /res/image.webp
+12-25 05:57:51.059   523  2313 I ActivityManager: Killing 12795:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i47 (adj 0): isolated not needed
+12-25 05:57:52.769   523   551 I ActivityManager: Start proc 12903:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i48 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:57:52.827 12903 12903 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:57:52.871 12874 12915 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:57:52.907 12874 12924 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:57:52.992 12874 12915 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:57:52.993 12874 12915 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:57:54.577 12874 12918 I MrEye   : Request /page/1.html
+12-25 05:57:56.795 12874 12918 I MrEye   : Request /page/2.html
+12-25 05:58:03.899   523  2057 I ActivityManager: Killing 12903:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i48 (adj 0): isolated not needed
+12-25 05:58:05.554   523   551 I ActivityManager: Start proc 13016:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i49 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:58:05.720 13016 13016 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:58:05.750 12987 13022 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:58:05.814 12987 13023 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:58:05.814 12987 13023 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:58:05.814 12987 13022 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:58:05.814 12987 13022 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:58:07.397 12987 13023 I MrEye   : Request /page/1.html
+12-25 05:58:09.894 12987 13022 I MrEye   : Request /page/2.html
+12-25 05:58:09.903 12987 13022 I MrEye   : Request /res/image.png
+12-25 05:58:16.942   523   536 I ActivityManager: Killing 13016:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i49 (adj 0): isolated not needed
+12-25 05:58:18.690   523   551 I ActivityManager: Start proc 13132:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i50 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:58:18.787 13132 13132 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:58:18.807 13103 13144 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:58:20.329 13103 13144 I MrEye   : Request /page/1.html
+12-25 05:58:22.686 13103 13137 I MrEye   : Request /page/2.html
+12-25 05:58:22.753 13103 13137 I MrEye   : Request /res/image.jpg
+12-25 05:58:29.578   523  2141 I ActivityManager: Killing 13132:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i50 (adj 0): isolated not needed
+12-25 05:58:31.285   523   551 I ActivityManager: Start proc 13246:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i51 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:58:31.365 13246 13246 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:58:31.426 13216 13252 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:58:31.455 13216 13260 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:58:31.460 13216 13259 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:58:32.946 13216 13259 I MrEye   : Request /page/1.html
+12-25 05:58:35.314 13216 13252 I MrEye   : Request /page/2.html
+12-25 05:58:35.487 13216 13252 I MrEye   : Request /res/pic/0.jpg
+12-25 05:58:35.487 13216 13252 I MrEye   : Request /res/pic/1.jpg
+12-25 05:58:35.488 13216 13252 I MrEye   : Request /res/pic/2.png
+12-25 05:58:35.488 13216 13252 I MrEye   : Request /res/pic/3.png
+12-25 05:58:35.488 13216 13252 I MrEye   : Request /res/pic/4.jpg
+12-25 05:58:42.757   523   916 I ActivityManager: Killing 13246:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i51 (adj 0): isolated not needed
+12-25 05:58:44.548   523   551 I ActivityManager: Start proc 13360:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i52 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:58:44.654 13360 13360 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:58:44.758 13329 13383 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:58:44.791 13329 13381 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:58:44.793 13329 13362 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:58:44.794 13329 13362 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:58:46.106 13329 13381 I MrEye   : Request /page/1.html
+12-25 05:58:48.300 13329 13362 I MrEye   : Request /page/2.html
+12-25 05:58:55.074   523  2077 I ActivityManager: Killing 13360:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i52 (adj 0): isolated not needed
+12-25 05:58:56.476 13444 13476 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:58:56.550   523   551 I ActivityManager: Start proc 13486:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i53 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:58:56.592 13486 13486 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:58:56.598 13444 13474 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:58:56.599 13444 13474 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:58:56.600 13444 13474 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:58:56.600 13444 13474 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:58:58.480 13444 13475 I MrEye   : Request /page/1.html
+12-25 05:59:01.173 13444 13474 I MrEye   : Request /page/2.html
+12-25 05:59:01.316 13444 13474 I MrEye   : Request /res/image.jpg
+12-25 05:59:08.034   523  2356 I ActivityManager: Killing 13486:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i53 (adj 0): isolated not needed
+12-25 05:59:09.645   523   551 I ActivityManager: Start proc 13587:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i54 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:59:09.733 13587 13587 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:59:09.801 13558 13600 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:59:09.900 13558 13603 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 05:59:09.900 13558 13603 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:59:09.900 13558 13603 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:59:11.523 13558 13601 I MrEye   : Request /page/1.html
+12-25 05:59:13.841 13558 13601 I MrEye   : Request /page/2.html
+12-25 05:59:13.935 13558 13600 I MrEye   : Request /res/pic/0.png
+12-25 05:59:20.766   523   595 I ActivityManager: Killing 13587:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i54 (adj 0): isolated not needed
+12-25 05:59:22.400   523   551 I ActivityManager: Start proc 13700:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i55 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:59:22.598 13700 13700 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:59:22.653 13672 13706 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:59:24.311 13672 13707 I MrEye   : Request /page/1.html
+12-25 05:59:27.356 13672 13706 I MrEye   : Request /page/2.html
+12-25 05:59:27.604 13672 13706 I MrEye   : Request /res/word/media/image1.png
+12-25 05:59:33.742   523  2351 I ActivityManager: Killing 13700:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i55 (adj 0): isolated not needed
+12-25 05:59:35.464   523   551 I ActivityManager: Start proc 13821:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i56 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:59:35.519 13821 13821 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:59:35.569 13787 13820 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:59:35.618 13787 13822 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:59:35.619 13787 13822 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:59:35.619 13787 13822 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:59:35.619 13787 13822 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:59:37.054 13787 13826 I MrEye   : Request /page/1.html
+12-25 05:59:39.746 13787 13820 I MrEye   : Request /page/2.html
+12-25 05:59:40.033 13787 13820 I MrEye   : Request /res/Pictures/10000000000000780000003C864B3EF6.png
+12-25 05:59:46.730   523  1863 I ActivityManager: Killing 13821:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i56 (adj 0): isolated not needed
+12-25 05:59:48.888 13902 13934 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 05:59:48.900   523   551 I ActivityManager: Start proc 13935:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i57 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 05:59:49.003 13902 13939 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 05:59:49.006 13902 13939 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:59:49.007 13902 13950 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 05:59:49.007 13902 13950 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 05:59:49.030 13935 13935 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 05:59:50.789 13902 13959 I MrEye   : Request /page/1.html
+12-25 05:59:53.016 13902 13934 I MrEye   : Request /page/2.html
+12-25 06:00:00.266   523   917 I ActivityManager: Killing 13935:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i57 (adj 0): isolated not needed
+12-25 06:00:02.341   523   551 I ActivityManager: Start proc 14074:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i58 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:00:02.372 14074 14074 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:00:02.428 14037 14070 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:00:02.489 14037 14088 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:00:02.490 14037 14087 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:00:04.315 14037 14070 I MrEye   : Request /page/1.html
+12-25 06:00:06.614 14037 14068 I MrEye   : Request /page/2.html
+12-25 06:00:06.649 14037 14068 I MrEye   : Request /res/Pictures/10000000000000780000003C864B3EF6.png
+12-25 06:00:13.603   523   917 I ActivityManager: Killing 14074:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i58 (adj 0): isolated not needed
+12-25 06:00:15.206   523   551 I ActivityManager: Start proc 14184:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i59 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:00:15.305 14184 14184 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:00:15.354 14155 14195 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:00:15.388 14155 14197 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:00:15.389 14155 14197 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:00:15.389 14155 14195 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:00:15.389 14155 14195 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:00:16.956 14155 14198 I MrEye   : Request /page/1.html
+12-25 06:00:19.421 14155 14195 I MrEye   : Request /page/2.html
+12-25 06:00:19.554 14155 14195 I MrEye   : Request /res/pic/0.png
+12-25 06:00:26.198   523   917 I ActivityManager: Killing 14184:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i59 (adj 0): isolated not needed
+12-25 06:00:27.841   523   551 I ActivityManager: Start proc 14329:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i60 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:00:27.893 14329 14329 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:00:28.110 14296 14328 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:00:28.146 14296 14345 E chromium: [ERROR:simple_backend_impl.cc(749)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm
+12-25 06:00:28.146 14296 14350 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:00:28.148 14296 14354 E chromium: [ERROR:disk_cache.cc(205)] Unable to create cache
+12-25 06:00:29.485 14296 14350 I MrEye   : Request /page/1.html
+12-25 06:00:31.750 14296 14328 I MrEye   : Request /page/2.html
+12-25 06:00:31.866 14296 14328 I MrEye   : Request /res/ppt/media/image1.png
+12-25 06:00:38.735 14329 14329 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 06:00:38.735   523  2334 I ActivityManager: Killing 14329:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i60 (adj 0): isolated not needed
+12-25 06:00:40.293   523   551 I ActivityManager: Start proc 14441:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i61 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:00:40.352 14441 14441 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:00:40.509 14413 14446 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:00:40.563 14413 14446 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:00:40.567 14413 14443 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:00:40.567 14413 14443 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:00:42.488 14413 14444 I MrEye   : Request /page/1.html
+12-25 06:00:44.876 14413 14443 I MrEye   : Request /page/2.html
+12-25 06:00:51.954   523  2125 I ActivityManager: Killing 14441:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i61 (adj 0): isolated not needed
+12-25 06:00:54.021   523   551 I ActivityManager: Start proc 14562:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i62 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:00:54.086 14562 14562 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:00:54.218 14524 14558 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:00:56.050 14524 14557 I MrEye   : Request /page/1.html
+12-25 06:00:58.241 14524 14556 I MrEye   : Request /page/2.html
+12-25 06:01:05.422   523   894 I ActivityManager: Killing 14562:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i62 (adj 0): isolated not needed
+12-25 06:01:06.987   523   551 I ActivityManager: Start proc 14668:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i63 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:01:07.055 14668 14668 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:01:07.141 14638 14680 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:01:08.799 14638 14683 I MrEye   : Request /page/1.html
+12-25 06:01:10.928 14638 14679 I MrEye   : Request /page/2.html
+12-25 06:01:11.133 14638 14680 I MrEye   : Request /res/font.ttf
+12-25 06:01:17.882   523   917 I ActivityManager: Killing 14668:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i63 (adj 0): isolated not needed
+12-25 06:01:19.555   523   551 I ActivityManager: Start proc 14782:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i64 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:01:19.700 14782 14782 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:01:19.772 14749 14797 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:01:21.509 14749 14795 I MrEye   : Request /page/1.html
+12-25 06:01:23.852 14749 14797 I MrEye   : Request /page/2.html
+12-25 06:01:30.876   523  2349 I ActivityManager: Killing 14782:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i64 (adj 0): isolated not needed
+12-25 06:01:32.824 14865 14899 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:01:32.963   523   551 I ActivityManager: Start proc 14911:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i65 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:01:33.109 14911 14911 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:01:34.749 14865 14899 I MrEye   : Request /page/1.html
+12-25 06:01:37.133 14865 14898 I MrEye   : Request /page/2.html
+12-25 06:01:44.046   523  2125 I ActivityManager: Killing 14911:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i65 (adj 0): isolated not needed
+12-25 06:01:45.745   523   551 I ActivityManager: Start proc 15014:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i66 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:01:45.751 14976 15009 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:01:45.813 14976 15008 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:01:45.813 14976 15011 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:01:45.917 15014 15014 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:01:47.580 14976 15009 I MrEye   : Request /page/1.html
+12-25 06:01:49.870 14976 15008 I MrEye   : Request /page/2.html
+12-25 06:01:49.907 14976 15008 I MrEye   : Request /res/写真.jpg
+12-25 06:01:57.149   523  2352 I ActivityManager: Killing 15014:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i66 (adj 0): isolated not needed
+12-25 06:01:59.072   523   551 I ActivityManager: Start proc 15125:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i67 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:01:59.108 15125 15125 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:01:59.237 15093 15139 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:01:59.273 15093 15146 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:01:59.313 15093 15145 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:02:00.753 15093 15138 I MrEye   : Request /page/1.html
+12-25 06:02:11.037   523   917 I ActivityManager: Killing 15125:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i67 (adj 0): isolated not needed
+12-25 06:02:12.862   523   551 I ActivityManager: Start proc 15262:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i68 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:02:12.899 15262 15262 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:02:12.950 15231 15266 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:02:13.018 15231 15266 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:02:13.022 15231 15264 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:02:13.022 15231 15264 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:02:14.613 15231 15265 I MrEye   : Request /page/1.html
+12-25 06:02:24.534   523   917 I ActivityManager: Killing 15262:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i68 (adj 0): isolated not needed
+12-25 06:02:24.535 15262 15262 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 06:02:26.353   523   551 I ActivityManager: Start proc 15401:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i69 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:02:26.431 15401 15401 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:02:26.515 15370 15415 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:02:26.536 15370 15415 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:02:26.556 15370 15414 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:02:27.951 15370 15415 I MrEye   : Request /page/1.html
+12-25 06:02:37.910   523  1231 I ActivityManager: Killing 15401:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i69 (adj 0): isolated not needed
+12-25 06:02:39.731   523  2137 I ActivityManager: Start proc 15539:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i70 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:02:39.822 15508 15558 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:02:39.839 15539 15539 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:02:41.640 15508 15555 I MrEye   : Request /page/1.html
+12-25 06:02:51.754   523   896 I ActivityManager: Killing 15539:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i70 (adj 0): isolated not needed
+12-25 06:02:53.270   523   551 I ActivityManager: Start proc 15684:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i71 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:02:53.293 15649 15679 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:02:53.338 15684 15684 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:02:53.383 15649 15698 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:02:53.384 15649 15697 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:02:55.438 15649 15678 I MrEye   : Request /page/1.html
+12-25 06:03:05.279   523  2356 I ActivityManager: Killing 15684:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i71 (adj 0): isolated not needed
+12-25 06:03:07.150 15783 15816 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:03:07.177 15783 15825 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:03:07.183 15783 15819 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:03:07.459   523  2125 I ActivityManager: Start proc 15835:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i72 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:03:07.602 15835 15835 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:03:09.140 15783 15817 I MrEye   : Request /page/1.html
+12-25 06:03:19.465   523  2137 I ActivityManager: Killing 15835:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i72 (adj 0): isolated not needed
+12-25 06:03:21.369   523   551 I ActivityManager: Start proc 15957:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i73 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:03:21.373 15919 15953 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:03:21.470 15957 15957 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:03:23.163 15919 15953 I MrEye   : Request /page/1.html
+12-25 06:03:25.834 15919 15951 I MrEye   : Request /page/2.html
+12-25 06:03:26.035 15919 15951 I MrEye   : Request /res/image.jpg
+12-25 06:03:36.793   523  2125 I ActivityManager: Killing 15957:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i73 (adj 0): isolated not needed
+12-25 06:03:38.427   523   551 I ActivityManager: Start proc 16062:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i74 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:03:38.523 16062 16062 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:03:38.547 16032 16064 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:03:38.614 16032 16066 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:03:38.614 16032 16066 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:03:38.614 16032 16066 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:03:38.614 16032 16066 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:03:40.468 16032 16091 I MrEye   : Request /page/1.html
+12-25 06:03:42.747 16032 16064 I MrEye   : Request /page/2.html
+12-25 06:03:49.770   523  2125 I ActivityManager: Killing 16062:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i74 (adj 0): isolated not needed
+12-25 06:03:51.506   523   551 I ActivityManager: Start proc 16183:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i75 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:03:51.559 16183 16183 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:03:51.604 16149 16179 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:03:51.653 16149 16200 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:03:51.655 16149 16180 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:03:51.656 16149 16180 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:03:53.452 16149 16180 I MrEye   : Request /page/1.html
+12-25 06:04:06.041 16183 16183 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 06:04:06.041   523  2284 I ActivityManager: Killing 16183:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i75 (adj 0): isolated not needed
+12-25 06:04:08.096 16304 16341 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:04:08.114   523   551 I ActivityManager: Start proc 16344:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i76 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:04:08.160 16304 16339 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:04:08.162 16304 16339 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:04:08.164 16304 16339 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:04:08.164 16304 16339 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:04:08.187 16344 16344 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:04:09.950 16304 16338 I MrEye   : Request /page/1.html
+12-25 06:04:23.090   523   896 I ActivityManager: Killing 16344:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i76 (adj 0): isolated not needed
+12-25 06:04:24.933   523   551 I ActivityManager: Start proc 16497:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i77 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:04:25.007 16460 16493 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:04:25.020 16497 16497 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:04:26.776 16460 16493 I MrEye   : Request /page/1.html
+12-25 06:04:37.475 16497 16497 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 06:04:37.479   523   896 I ActivityManager: Killing 16497:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i77 (adj 0): isolated not needed
+12-25 06:04:39.216   523   551 I ActivityManager: Start proc 16674:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i78 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:04:39.324 16674 16674 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:04:39.373 16643 16680 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:04:39.421 16643 16694 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:04:39.421 16643 16694 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:04:39.421 16643 16693 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:04:41.070 16643 16681 I MrEye   : Request /page/1.html
+12-25 06:04:43.524 16643 16681 I MrEye   : Request /page/2.html
+12-25 06:04:50.374   523  2077 I ActivityManager: Killing 16674:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i78 (adj 0): isolated not needed
+12-25 06:04:52.611 16759 16797 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:04:52.773   523   551 I ActivityManager: Start proc 16801:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i79 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:04:53.052 16801 16801 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:04:54.990 16759 16792 I MrEye   : Request /page/1.html
+12-25 06:04:57.403 16759 16791 I MrEye   : Request /page/2.html
+12-25 06:04:58.421 16759 16759 I chromium: [INFO:CONSOLE(0)] "Access to fetch at 'https://example.com/' from origin 'https://mreye.local' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.", source: https://mreye.local/page/2.html (0)
+12-25 06:05:05.994   523   896 I ActivityManager: Killing 16801:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i79 (adj 0): isolated not needed
+12-25 06:05:07.743   523   551 I ActivityManager: Start proc 16911:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i80 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:05:07.795 16911 16911 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:05:07.797 16880 16917 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:05:07.859 16880 16928 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:05:07.907 16880 16913 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:05:07.908 16880 16913 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:05:09.449 16880 16913 I MrEye   : Request /page/1.html
+12-25 06:05:11.681 16880 16913 I MrEye   : Request /page/2.html
+12-25 06:05:16.694 16880 16913 I MrEye   : Request /page/3.html
+12-25 06:05:25.836 16880 16913 I MrEye   : Request /page/4.html
+12-25 06:05:32.953   523  2057 I ActivityManager: Killing 16911:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i80 (adj 0): isolated not needed
+12-25 06:05:34.673   523   551 I ActivityManager: Start proc 17047:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i81 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:05:34.722 17047 17047 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:05:34.796 17016 17059 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:05:34.859 17016 17063 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:05:34.860 17016 17062 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:05:36.254 17016 17062 I MrEye   : Request /page/1.html
+12-25 06:05:38.847 17016 17059 I MrEye   : Request /page/2.html
+12-25 06:05:39.046 17016 17059 I MrEye   : Request /res/att/0/attachment.png
+12-25 06:05:43.452 17016 17059 I MrEye   : Request /page/3.html
+12-25 06:05:43.726 17016 17059 I MrEye   : Request /page/4.html
+12-25 06:05:43.955 17016 17062 I MrEye   : Request /pdf/1.png
+12-25 06:05:43.957 17016 17060 I MrEye   : Request /pdf/2.png
+12-25 06:05:43.968 17016 17059 I MrEye   : Request /pdf/0.png
+12-25 06:05:52.296 17016 17059 I MrEye   : Request /page/5.html
+12-25 06:05:52.363 17016 17059 I MrEye   : Request /page/6.html
+12-25 06:05:52.531 17016 17059 I MrEye   : Request /res/att/0/attachment.png
+12-25 06:05:59.317   523   895 I ActivityManager: Killing 17047:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i81 (adj 0): isolated not needed
+12-25 06:06:01.167 17154 17191 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:06:01.218   523   551 I ActivityManager: Start proc 17199:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i82 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:06:01.229 17154 17191 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:06:01.229 17154 17188 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:06:01.271 17199 17199 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:06:03.025 17154 17186 I MrEye   : Request /page/1.html
+12-25 06:06:10.988 17199 17199 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 06:06:10.989   523  1725 I ActivityManager: Killing 17199:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i82 (adj 0): isolated not needed
+12-25 06:06:11.964 17282 17311 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:06:12.028   523   551 I ActivityManager: Start proc 17323:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i83 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:06:12.195 17323 17323 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:06:14.036 17282 17311 I MrEye   : Request /page/1.html
+12-25 06:06:16.817 17282 17311 I MrEye   : Request /page/2.html
+12-25 06:06:17.128 17282 17311 I MrEye   : Request /pdf/0.png
+12-25 06:06:17.161 17282 17312 I MrEye   : Request /pdf/1.png
+12-25 06:06:17.209 17282 17313 I MrEye   : Request /pdf/2.png
+12-25 06:06:27.302   523   896 I ActivityManager: Killing 17323:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i83 (adj 0): isolated not needed
+12-25 06:06:27.302 17323 17323 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 06:06:29.001 17408 17438 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:06:29.004   523   551 I ActivityManager: Start proc 17445:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i84 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:06:29.055 17445 17445 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:06:29.070 17408 17439 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:06:29.070 17408 17439 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:06:30.757 17408 17458 I MrEye   : Request /page/1.html
+12-25 06:06:33.439 17408 17438 I MrEye   : Request /page/2.html
+12-25 06:06:33.786 17408 17438 I MrEye   : Request /pdf/0.png
+12-25 06:06:33.792 17408 17439 I MrEye   : Request /pdf/1.png
+12-25 06:06:33.799 17408 17440 I MrEye   : Request /pdf/2.png
+12-25 06:06:39.805   523  2351 I ActivityManager: Killing 17445:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i84 (adj 0): isolated not needed
+12-25 06:06:41.034   523   896 I ActivityManager: Start proc 17556:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i85 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:06:41.066 17556 17556 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:06:41.088 17523 17554 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:06:41.170 17523 17554 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:06:41.170 17523 17552 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:06:51.881 17606 17606 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:06:51.896 17606 17606 I AndroidRuntime: Using default boot image
+12-25 06:06:51.901 17606 17606 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:06:52.877 17606 17606 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:06:53.088 17606 17606 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:06:56.043 17606 17606 D AndroidRuntime: Shutting down VM
+12-25 06:07:08.154 17661 17661 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:07:08.165 17661 17661 I AndroidRuntime: Using default boot image
+12-25 06:07:08.166 17661 17661 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:07:08.356 17661 17661 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:07:08.524 17661 17661 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:07:11.974 17661 17661 D AndroidRuntime: Shutting down VM
+12-25 06:07:14.490 17686 17686 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:07:14.496 17686 17686 I AndroidRuntime: Using default boot image
+12-25 06:07:14.496 17686 17686 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:07:14.673 17686 17686 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:07:14.734 17686 17686 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:07:17.017 17686 17686 D AndroidRuntime: Shutting down VM
+12-25 06:07:18.360 17523 17552 I MrEye   : Request /page/1.html
+12-25 06:07:34.357 17784 17784 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:07:34.363 17784 17784 I AndroidRuntime: Using default boot image
+12-25 06:07:34.363 17784 17784 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:07:34.524 17784 17784 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:07:34.643 17784 17784 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:07:36.857 17784 17784 D AndroidRuntime: Shutting down VM
+12-25 06:07:41.971 17818 17818 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:07:41.976 17818 17818 I AndroidRuntime: Using default boot image
+12-25 06:07:41.976 17818 17818 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:07:42.039 17818 17818 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:07:42.068 17818 17818 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:07:43.273 17818 17818 D AndroidRuntime: Shutting down VM
+12-25 06:07:48.365 17854 17854 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:07:48.368 17854 17854 I AndroidRuntime: Using default boot image
+12-25 06:07:48.368 17854 17854 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:07:48.432 17854 17854 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:07:48.462 17854 17854 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:07:49.501 17854 17854 D AndroidRuntime: Shutting down VM
+12-25 06:07:54.398 17889 17889 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:07:54.402 17889 17889 I AndroidRuntime: Using default boot image
+12-25 06:07:54.402 17889 17889 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:07:54.465 17889 17889 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:07:54.494 17889 17889 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:07:55.738 17889 17889 D AndroidRuntime: Shutting down VM
+12-25 06:07:56.680 17523 17552 I MrEye   : Request /page/2.html
+12-25 06:07:57.113 17523 17552 I MrEye   : Request /page/3.html
+12-25 06:07:57.190 17523 17552 I MrEye   : Request /pdf/0.png
+12-25 06:07:57.217 17523 17553 I MrEye   : Request /pdf/1.png
+12-25 06:07:57.225 17523 17554 I MrEye   : Request /pdf/2.png
+12-25 06:08:03.559 17925 17925 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:08:03.563 17925 17925 I AndroidRuntime: Using default boot image
+12-25 06:08:03.563 17925 17925 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:08:03.626 17925 17925 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:08:03.655 17925 17925 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:08:04.716 17925 17925 D AndroidRuntime: Shutting down VM
+12-25 06:08:10.008 17981 17981 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:08:10.013 17981 17981 I AndroidRuntime: Using default boot image
+12-25 06:08:10.013 17981 17981 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:08:10.437 17981 17981 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:08:10.493 17981 17981 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:08:11.566 17981 17981 D AndroidRuntime: Shutting down VM
+12-25 06:08:17.366 18015 18015 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:08:17.370 18015 18015 I AndroidRuntime: Using default boot image
+12-25 06:08:17.370 18015 18015 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:08:17.436 18015 18015 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:08:17.469 18015 18015 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:08:18.552 18015 18015 D AndroidRuntime: Shutting down VM
+12-25 06:08:19.593 17523 17552 I MrEye   : Request /page/4.html
+12-25 06:08:19.707 17523 17552 I MrEye   : Request /thumb/0.png
+12-25 06:08:19.710 17523 17554 I MrEye   : Request /thumb/2.png
+12-25 06:08:19.713 17523 17553 I MrEye   : Request /thumb/1.png
+12-25 06:08:25.576 17523 17552 I MrEye   : Request /page/5.html
+12-25 06:08:25.626 17523 17552 I MrEye   : Request /pdf/0.png
+12-25 06:08:25.635 17523 17553 I MrEye   : Request /pdf/1.png
+12-25 06:08:25.638 17523 17554 I MrEye   : Request /pdf/2.png
+12-25 06:08:30.496 18063 18063 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:08:30.500 18063 18063 I AndroidRuntime: Using default boot image
+12-25 06:08:30.500 18063 18063 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:08:30.565 18063 18063 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:08:30.598 18063 18063 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:08:31.655 18063 18063 D AndroidRuntime: Shutting down VM
+12-25 06:08:40.091 18108 18108 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:08:40.105 18108 18108 I AndroidRuntime: Using default boot image
+12-25 06:08:40.109 18108 18108 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:08:40.337 18108 18108 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:08:40.463 18108 18108 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:08:43.281 18108 18108 D AndroidRuntime: Shutting down VM
+12-25 06:08:45.539 18135 18135 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:08:45.543 18135 18135 I AndroidRuntime: Using default boot image
+12-25 06:08:45.543 18135 18135 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:08:45.615 18135 18135 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:08:45.659 18135 18135 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:08:46.879 18135 18135 D AndroidRuntime: Shutting down VM
+12-25 06:08:47.819 17523 17552 I MrEye   : Request /page/6.html
+12-25 06:08:48.564 17523 17552 I MrEye   : Request /page/7.html
+12-25 06:08:48.907 17523 17552 I MrEye   : Request /pdf/0.png
+12-25 06:08:48.921 17523 17553 I MrEye   : Request /pdf/1.png
+12-25 06:08:48.921 17523 17554 I MrEye   : Request /pdf/2.png
+12-25 06:08:53.628   523  2137 I ActivityManager: Killing 17556:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i85 (adj 0): isolated not needed
+12-25 06:08:55.550   523   551 I ActivityManager: Start proc 18221:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i86 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:08:55.612 18221 18221 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:08:55.810 18185 18234 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:08:57.598 18185 18234 I MrEye   : Request /page/1.html
+12-25 06:09:00.120 18185 18234 I MrEye   : Request /page/2.html
+12-25 06:09:05.877 18185 18234 I MrEye   : Request /page/3.html
+12-25 06:09:05.904 18185 18234 I MrEye   : Request /res/trip/day-1/IMG_1001.jpg
+12-25 06:09:05.905 18185 18234 I MrEye   : Request /res/trip/day-1/IMG_1002.jpg
+12-25 06:09:05.907 18185 18234 I MrEye   : Request /res/trip/day-1/IMG_1003.jpg
+12-25 06:09:12.066 18185 18234 I MrEye   : Request /page/4.html
+12-25 06:09:12.069 18185 18234 I MrEye   : Request /page/5.html
+12-25 06:09:12.079 18185 18234 I MrEye   : Request /res/image.jpg
+12-25 06:09:18.153 18319 18319 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:09:18.158 18319 18319 I AndroidRuntime: Using default boot image
+12-25 06:09:18.158 18319 18319 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:09:18.233 18319 18319 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:09:18.264 18319 18319 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:09:19.320 18319 18319 D AndroidRuntime: Shutting down VM
+12-25 06:09:20.220 18185 18234 I MrEye   : Request /page/6.html
+12-25 06:09:20.518 18185 18235 I MrEye   : Request /page/7.html
+12-25 06:09:20.717 18185 18234 I MrEye   : Request /res/image.jpg
+12-25 06:09:35.022 18185 18234 I MrEye   : Request /page/8.html
+12-25 06:09:35.083 18185 18234 I MrEye   : Request /page/9.html
+12-25 06:09:35.160 18185 18235 I MrEye   : Request /res/trip/day-1/IMG_1001.jpg
+12-25 06:09:35.164 18185 18238 I MrEye   : Request /res/trip/day-1/IMG_1002.jpg
+12-25 06:09:35.164 18185 18239 I MrEye   : Request /res/trip/day-1/IMG_1003.jpg
+12-25 06:09:41.141 18185 18234 I MrEye   : Request /page/10.html
+12-25 06:09:50.288   523  2351 I ActivityManager: Killing 18221:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i86 (adj 0): isolated not needed
+12-25 06:09:51.989   523   551 I ActivityManager: Start proc 18483:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i87 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:09:52.028 18483 18483 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:09:52.154 18451 18497 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:09:53.776 18451 18501 I MrEye   : Request /page/1.html
+12-25 06:09:56.346 18451 18496 I MrEye   : Request /page/2.html
+12-25 06:09:56.600 18451 18496 I MrEye   : Request /res/word/media/image1.png
+12-25 06:10:01.074 18542 18542 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:10:01.077 18542 18542 I AndroidRuntime: Using default boot image
+12-25 06:10:01.077 18542 18542 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:10:01.141 18542 18542 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:10:01.169 18542 18542 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:10:02.237 18542 18542 D AndroidRuntime: Shutting down VM
+12-25 06:10:10.432   523  2057 I ActivityManager: Killing 18483:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i87 (adj 0): isolated not needed
+12-25 06:10:12.906   523   551 I ActivityManager: Start proc 18658:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i88 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:10:13.014 18658 18658 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:10:13.056 18624 18657 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:10:13.109 18624 18657 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:10:13.113 18624 18676 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:10:14.464 18624 18670 I MrEye   : Request /page/1.html
+12-25 06:10:14.604 18624 18697 W MrEye   : Couldn't open locked.pdf
+12-25 06:10:14.604 18624 18697 W MrEye   : java.io.IOException: This PDF is password-protected. Protected PDFs can be opened on Android 15 and later.
+12-25 06:10:14.604 18624 18697 W MrEye   : 	at com.clintghosn.mreye.DocLoader.openPdf(DocLoader.java:359)
+12-25 06:10:14.604 18624 18697 W MrEye   : 	at com.clintghosn.mreye.DocLoader.load(DocLoader.java:44)
+12-25 06:10:14.604 18624 18697 W MrEye   : 	at com.clintghosn.mreye.MainActivity.lambda$load$10(MainActivity.java:421)
+12-25 06:10:14.604 18624 18697 W MrEye   : 	at com.clintghosn.mreye.MainActivity.$r8$lambda$HelkF6m4yodUqmilE2LmrkY12YU(Unknown Source:0)
+12-25 06:10:14.604 18624 18697 W MrEye   : 	at com.clintghosn.mreye.MainActivity$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+12-25 06:10:14.604 18624 18697 W MrEye   : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 06:10:14.604 18624 18697 W MrEye   : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 06:10:14.604 18624 18697 W MrEye   : 	at java.lang.Thread.run(Thread.java:1012)
+12-25 06:10:16.834 18624 18676 I MrEye   : Request /page/2.html
+12-25 06:10:22.762   523   896 I ActivityManager: Killing 18658:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i88 (adj 0): isolated not needed
+12-25 06:10:27.237   523   551 I ActivityManager: Start proc 18808:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i89 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:10:27.320 18808 18808 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:10:27.398 18778 18823 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:10:29.267 18778 18823 I MrEye   : Request /page/1.html
+12-25 06:10:36.092 18778 18823 I MrEye   : Request /page/2.html
+12-25 06:10:36.103 18778 18823 I MrEye   : Request /res/image.jpg
+12-25 06:10:40.894   523  2284 I ActivityManager: Killing 18808:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i89 (adj 0): isolated not needed
+12-25 06:10:42.657   523   551 I ActivityManager: Start proc 18991:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i90 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:10:42.671 18991 18991 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:10:42.817 18960 19006 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:10:44.487 18960 19002 I MrEye   : Request /page/1.html
+12-25 06:10:46.925 18960 19002 I MrEye   : Request /page/2.html
+12-25 06:10:53.794   523  2351 I ActivityManager: Killing 18991:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i90 (adj 0): isolated not needed
+12-25 06:10:55.529   523   551 I ActivityManager: Start proc 19111:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i91 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:10:55.630 19111 19111 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:10:55.706 19078 19125 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:10:55.740 19078 19125 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:10:55.744 19078 19124 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:10:55.744 19078 19124 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:10:57.214 19078 19126 I MrEye   : Request /page/1.html
+12-25 06:10:59.574 19078 19124 I MrEye   : Request /page/2.html
+12-25 06:11:05.427 19078 19124 I MrEye   : Request /page/3.html
+12-25 06:11:11.560 19078 19124 I MrEye   : Request /page/4.html
+12-25 06:11:18.033   523   537 I ActivityManager: Killing 19111:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i91 (adj 0): isolated not needed
+12-25 06:11:19.705   523   551 I ActivityManager: Start proc 19259:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i92 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:11:19.759 19259 19259 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:11:19.865 19230 19270 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:11:21.532 19230 19271 I MrEye   : Request /page/1.html
+12-25 06:11:24.072 19230 19270 I MrEye   : Request /page/2.html
+12-25 06:11:35.828   523   600 I ActivityManager: Killing 19259:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i92 (adj 0): isolated not needed
+12-25 06:11:38.707   523   551 I ActivityManager: Start proc 19372:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i93 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:11:38.775 19372 19372 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:11:38.866 19342 19387 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:11:38.901 19342 19384 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:11:38.902 19342 19384 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:11:38.902 19342 19385 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:11:38.903 19342 19385 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:11:40.545 19342 19385 I MrEye   : Request /page/1.html
+12-25 06:11:43.099 19342 19384 I MrEye   : Request /page/2.html
+12-25 06:12:02.924   523   917 I ActivityManager: Killing 19372:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i93 (adj 0): isolated not needed
+12-25 06:12:04.897   523   551 I ActivityManager: Start proc 19494:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i94 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:12:04.933 19494 19494 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:12:05.006 19462 19506 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:12:05.052 19462 19506 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:12:05.054 19462 19506 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:12:05.055 19462 19506 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:12:05.055 19462 19506 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:12:06.701 19462 19509 I MrEye   : Request /page/1.html
+12-25 06:12:09.129 19462 19506 I MrEye   : Request /page/2.html
+12-25 06:12:14.957 19462 19506 I MrEye   : Request /page/3.html
+12-25 06:12:14.973 19462 19506 I MrEye   : Request /page/4.html
+12-25 06:12:23.066 19462 19506 I MrEye   : Request /page/5.html
+12-25 06:12:23.223 19462 19506 I MrEye   : Request /page/6.html
+12-25 06:12:29.142   523   917 I ActivityManager: Killing 19494:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i94 (adj 0): isolated not needed
+12-25 06:12:30.582   523   551 I ActivityManager: Start proc 19641:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i95 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:12:30.671 19641 19641 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:12:30.751 19605 19638 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:12:33.076 19605 19655 I MrEye   : Request /page/1.html
+12-25 06:12:33.283 19605 19670 W MrEye   : Couldn't open locked-pw.pdf
+12-25 06:12:33.283 19605 19670 W MrEye   : java.io.IOException: This PDF is password-protected. Protected PDFs can be opened on Android 15 and later.
+12-25 06:12:33.283 19605 19670 W MrEye   : 	at com.clintghosn.mreye.DocLoader.openPdf(DocLoader.java:359)
+12-25 06:12:33.283 19605 19670 W MrEye   : 	at com.clintghosn.mreye.DocLoader.load(DocLoader.java:44)
+12-25 06:12:33.283 19605 19670 W MrEye   : 	at com.clintghosn.mreye.MainActivity.lambda$load$10(MainActivity.java:421)
+12-25 06:12:33.283 19605 19670 W MrEye   : 	at com.clintghosn.mreye.MainActivity.$r8$lambda$HelkF6m4yodUqmilE2LmrkY12YU(Unknown Source:0)
+12-25 06:12:33.283 19605 19670 W MrEye   : 	at com.clintghosn.mreye.MainActivity$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+12-25 06:12:33.283 19605 19670 W MrEye   : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 06:12:33.283 19605 19670 W MrEye   : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 06:12:33.283 19605 19670 W MrEye   : 	at java.lang.Thread.run(Thread.java:1012)
+12-25 06:12:35.605 19605 19635 I MrEye   : Request /page/2.html
+12-25 06:12:41.555   523  2137 I ActivityManager: Killing 19641:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i95 (adj 0): isolated not needed
+12-25 06:12:43.075 19725 19762 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:12:43.081   523   551 I ActivityManager: Start proc 19768:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i96 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:12:43.099 19768 19768 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:12:43.770 19725 19763 I MrEye   : Request /page/1.html
+12-25 06:12:45.874 19725 19762 I MrEye   : Request /page/2.html
+12-25 06:12:53.031   523   916 I ActivityManager: Killing 19768:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i96 (adj 0): isolated not needed
+12-25 06:12:54.521   523   551 I ActivityManager: Start proc 19904:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i97 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:12:54.653 19904 19904 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:12:54.667 19869 19902 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:12:54.703 19869 19900 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:12:54.703 19869 19900 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:12:54.703 19869 19900 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:12:54.703 19869 19900 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:12:55.282 19869 19901 I MrEye   : Request /page/1.html
+12-25 06:12:57.383 19869 19900 I MrEye   : Request /page/2.html
+12-25 06:13:04.502   523  1925 I ActivityManager: Killing 19904:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i97 (adj 0): isolated not needed
+12-25 06:13:05.910   523   551 I ActivityManager: Start proc 20033:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i98 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:13:05.953 20033 20033 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:13:05.965 20001 20045 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:13:06.643 20001 20045 I MrEye   : Request /page/1.html
+12-25 06:13:08.780 20001 20043 I MrEye   : Request /page/2.html
+12-25 06:13:08.819 20001 20043 I MrEye   : Request /res/att/0/attachment.png
+12-25 06:13:15.823   523  2356 I ActivityManager: Killing 20033:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i98 (adj 0): isolated not needed
+12-25 06:13:17.397   523   551 I ActivityManager: Start proc 20146:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i99 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:13:17.409 20146 20146 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:13:17.417 20113 20152 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:13:18.101 20113 20167 I MrEye   : Request /page/1.html
+12-25 06:13:20.214 20113 20159 I MrEye   : Request /page/2.html
+12-25 06:13:27.330   523  2352 I ActivityManager: Killing 20146:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i99 (adj 0): isolated not needed
+12-25 06:13:28.949   523   551 I ActivityManager: Start proc 20261:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i100 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:13:28.958 20261 20261 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:13:28.978 20230 20274 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:13:29.002 20230 20273 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:13:29.002 20230 20273 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:13:29.002 20230 20273 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:13:29.002 20230 20273 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:13:29.618 20230 20277 I MrEye   : Request /page/1.html
+12-25 06:13:31.769 20230 20273 I MrEye   : Request /page/2.html
+12-25 06:13:31.898 20230 20273 I MrEye   : Request /res/EPUB/style/book.css
+12-25 06:13:31.900 20230 20273 I MrEye   : Request /res/EPUB/images/pic.png
+12-25 06:13:38.896   523  2351 I ActivityManager: Killing 20261:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i100 (adj 0): isolated not needed
+12-25 06:13:40.390   523   551 I ActivityManager: Start proc 20374:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i101 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:13:40.430 20374 20374 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:13:40.452 20342 20376 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:13:40.479 20342 20376 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:13:40.479 20342 20376 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:13:40.479 20342 20376 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:13:40.480 20342 20376 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:13:41.128 20342 20382 I MrEye   : Request /page/1.html
+12-25 06:13:50.408   523  2313 I ActivityManager: Killing 20374:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i101 (adj 0): isolated not needed
+12-25 06:13:52.654   523   551 I ActivityManager: Start proc 20498:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i102 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:13:52.725 20498 20498 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:13:52.795 20469 20517 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:13:52.822 20469 20520 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:13:52.826 20469 20523 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:13:53.442 20469 20520 I MrEye   : Request /page/1.html
+12-25 06:13:55.630 20469 20515 I MrEye   : Request /page/2.html
+12-25 06:13:56.742 20469 20516 I MrEye   : Request /pdf/0.png
+12-25 06:13:56.755 20469 20517 I MrEye   : Request /pdf/1.png
+12-25 06:13:56.758 20469 20515 I MrEye   : Request /pdf/2.png
+12-25 06:14:02.514   523   536 I ActivityManager: Killing 20498:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i102 (adj 0): isolated not needed
+12-25 06:14:04.294   523   551 I ActivityManager: Start proc 20624:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i103 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:14:04.328 20624 20624 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:14:04.336 20585 20619 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:14:04.369 20585 20618 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:14:04.372 20585 20621 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:14:04.989 20585 20618 I MrEye   : Request /page/1.html
+12-25 06:14:07.271 20585 20618 I MrEye   : Request /page/2.html
+12-25 06:14:14.262   523  2137 I ActivityManager: Killing 20624:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i103 (adj 0): isolated not needed
+12-25 06:14:15.787   523   551 I ActivityManager: Start proc 20734:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i104 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:14:15.906 20734 20734 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:14:15.990 20701 20735 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:14:16.057 20701 20732 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:14:16.061 20701 20732 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:14:16.062 20701 20732 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:14:16.062 20701 20732 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:14:16.834 20701 20735 I MrEye   : Request /page/1.html
+12-25 06:14:18.929 20701 20732 I MrEye   : Request /page/2.html
+12-25 06:14:19.105 20701 20732 I MrEye   : Request /res/pic/0.png
+12-25 06:14:25.926   523   536 I ActivityManager: Killing 20734:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i104 (adj 0): isolated not needed
+12-25 06:14:27.558   523   551 I ActivityManager: Start proc 20844:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i105 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:14:27.574 20844 20844 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:14:27.589 20813 20857 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:14:27.605 20813 20866 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:14:27.606 20813 20857 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:14:27.606 20813 20857 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:14:28.197 20813 20857 I MrEye   : Request /page/1.html
+12-25 06:14:30.459 20813 20857 I MrEye   : Request /page/2.html
+12-25 06:14:30.470 20813 20857 I MrEye   : Request /res/icon.png
+12-25 06:14:37.426   523   595 I ActivityManager: Killing 20844:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i105 (adj 0): isolated not needed
+12-25 06:14:39.117   523   551 I ActivityManager: Start proc 20956:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i106 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:14:39.188 20956 20956 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:14:39.230 20926 20969 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:14:39.265 20926 20968 E chromium: [ERROR:simple_file_enumerator.cc(43)] readdir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 06:14:39.266 20926 20968 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:14:39.933 20926 20969 I MrEye   : Request /page/1.html
+12-25 06:14:42.062 20926 20967 I MrEye   : Request /page/2.html
+12-25 06:14:49.233   523   916 I ActivityManager: Killing 20956:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i106 (adj 0): isolated not needed
+12-25 06:14:49.275   523  1925 E ActivityTaskManager: Failed to schedule configuration change: ProcessRecord{b6ca89f 20956:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i106}
+12-25 06:14:50.389   523   551 I ActivityManager: Start proc 21110:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i107 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:14:50.702 21067 21112 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:14:50.831 21110 21110 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:14:50.874 21067 21114 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 06:14:50.885 21067 21112 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.clintghosn.mreye/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-25 06:14:50.885 21067 21112 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 06:15:00.418   523  1925 I ActivityManager: Killing 21110:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i107 (adj 0): isolated not needed
+12-25 06:15:00.443   523  1725 E ActivityTaskManager: Failed to schedule configuration change: ProcessRecord{cc8ab96 21110:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i107}
+12-25 06:15:01.823   523   551 I ActivityManager: Start proc 21214:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i108 for  {com.clintghosn.mreye/org.chromium.content.app.SandboxedProcessService0:0}
+12-25 06:15:01.909 21214 21214 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-25 06:15:01.944 21183 21229 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 06:15:08.126 21259 21259 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 06:15:08.240 21259 21259 I AndroidRuntime: Using default boot image
+12-25 06:15:08.240 21259 21259 I AndroidRuntime: Leaving lock profiling enabled
+12-25 06:15:09.147 21259 21259 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-25 06:15:09.472 21259 21259 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 06:15:11.687 21259 21259 D AndroidRuntime: Shutting down VM
