@@ -4,7 +4,7 @@
     <application>
         <provider
             android:name=".TestFilesProvider"
-            android:authorities="io.github.clintghosn.mreye.testfiles"
+            android:authorities="com.clintghosn.mreye.testfiles"
             android:exported="false" />
     </application>
 </manifest>

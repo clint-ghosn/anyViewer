@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs inside the emulator job: installs the debug app, opens every file in testdata/, takes screenshots.
 set -x
-PKG=io.github.clintghosn.mreye
+PKG=com.clintghosn.mreye
 OUT=results
 mkdir -p $OUT
 adb install -r app/build/outputs/apk/debug/app-debug.apk

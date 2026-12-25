@@ -5,7 +5,7 @@
 **Short description (80 max):** Opens PDF, Office, photos, video, email, archives and more. Read-only.
 
 **Category:** Tools
-**Package:** io.github.clintghosn.mreye
+**Package:** com.clintghosn.mreye
 **Privacy policy:** https://clint-ghosn.github.io/anyViewer/privacy.html
 
 ## Full description (4,000 max)

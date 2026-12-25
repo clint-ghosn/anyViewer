@@ -1,7 +1,7 @@
 #!/bin/bash
 # Android 15 emulator: opening a password-protected PDF with a wrong, then the right password.
 set -x
-PKG=io.github.clintghosn.mreye
+PKG=com.clintghosn.mreye
 OUT=results/api35
 mkdir -p $OUT
 adb install -r app/build/outputs/apk/debug/app-debug.apk

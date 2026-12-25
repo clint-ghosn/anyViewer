@@ -1,7 +1,7 @@
 #!/bin/bash
 # Android 16 emulator: system bars, back navigation, the minified release build, and the store screenshots.
 set -x
-PKG=io.github.clintghosn.mreye
+PKG=com.clintghosn.mreye
 OUT=results36
 mkdir -p $OUT/store
 adb shell svc power stayon true

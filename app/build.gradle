@@ -6,11 +6,11 @@ plugins {
 def uploadKey = System.getenv('ANDROID_KEYSTORE_PATH')
 
 android {
-    namespace 'io.github.clintghosn.mreye'
+    namespace 'com.clintghosn.mreye'
     compileSdk 36
 
     defaultConfig {
-        applicationId 'io.github.clintghosn.mreye'
+        applicationId 'com.clintghosn.mreye'
         minSdk 26
         targetSdk 36
         versionCode 10400
