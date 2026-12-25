@@ -1,0 +1,10 @@
+36
+home open: com.clintghosn.mreye/.MainActivity
+gestural: back closed the sheet: com.clintghosn.mreye/.MainActivity
+threebutton: back closed the sheet: com.clintghosn.mreye/.MainActivity
+back closed All files: com.clintghosn.mreye/.MainActivity
+back let go of PDF: com.clintghosn.mreye/.MainActivity
+back from home (should have left the app): com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+back from folder to root: com.clintghosn.mreye/.MainActivity
+back from a file opened by another app (should have left): com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+crashes: 0 0 
